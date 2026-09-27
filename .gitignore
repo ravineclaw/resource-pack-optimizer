@@ -43,6 +43,6 @@ replay_*.log
 *.hprof
 *.jfr
 
-README.md
+# local notes
 docs/
 tools/
