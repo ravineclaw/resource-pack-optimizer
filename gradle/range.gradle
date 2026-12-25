@@ -69,7 +69,7 @@ repositories {
 }
 
 dependencies {
-	minecraft "com.mojang:minecraft:${project.ext.minecraft}"
+	minecraft "com.mojang:minecraft:${project.findProperty('rpoMinecraft') ?: project.ext.minecraft}"
 	if (obfuscated) {
 		mappings loom.officialMojangMappings()
 		compileOnly 'org.jspecify:jspecify:1.0.0'
@@ -173,7 +173,8 @@ loom.runs.client {
 }
 
 // Starts the built jar on the real game without the development environment: the in-world self-test, or the benchmark
-// with -PrpoBench. -PrpoOuter installs the published jar with all modules instead of this module alone.
+// with -PrpoBench. -PrpoOuter installs the published jar with all modules instead of this module alone,
+// -PrpoJar=<file> an already built one, and -PrpoMinecraft=<release> starts another release of the range with it.
 def bundle = obfuscated ? ':bundles:1.21.x' : ':bundles:26.x'
 def productionRun = loom.class.classLoader.loadClass('net.fabricmc.loom.task.prod.ClientProductionRunTask')
 configurations {
@@ -187,7 +188,7 @@ if (project.hasProperty('rpoOuter')) {
 	dependencies.add('outerJar', dependencies.project(path: bundle, configuration: 'outerJar'))
 }
 tasks.register('rpoProdClient', productionRun) {
-	mods.setFrom(project.hasProperty('rpoOuter') ? configurations.outerJar : moduleJarTask)
+	mods.setFrom(project.hasProperty('rpoJar') ? files(project.property('rpoJar')) : project.hasProperty('rpoOuter') ? configurations.outerJar : moduleJarTask)
 	runDir = file(flag('rpoRunDir', 'run'))
 	javaLauncher = javaToolchains.launcherFor(java.toolchain)
 	jvmArgs.add '-Xmx4G'

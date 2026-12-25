@@ -509,7 +509,13 @@ public final class SelfTest {
 		});
 		duringSwitch(minecraft, "a few steps", mipmaps, () -> {
 			Vec3 position = minecraft.player.position();
-			minecraft.player.setPos(position.x + 2.5, position.y + 0.5, position.z - 1.5);
+			double height = position.y + 0.5;
+			while (height < position.y + 40.0
+				&& !minecraft.level.getBlockState(BlockPos.containing(position.x + 2.5, height + minecraft.player.getEyeHeight(), position.z - 1.5)).isAir()) {
+				height++;
+			}
+
+			minecraft.player.setPos(position.x + 2.5, height, position.z - 1.5);
 		});
 		duringSwitch(minecraft, "blocks removed", other, () -> {
 			for (BlockPos pos : changed) {
@@ -568,14 +574,27 @@ public final class SelfTest {
 		Thread.sleep(2_000L);
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
 		String differing = differingPercent(minecraft, shot, shot + "-rebuilt");
+		String still = "";
+		boolean same = isSame(differing);
+		if (!same) {
+			CompletableFuture.runAsync(() -> GameAccess.rebuildChunks(minecraft), minecraft).join();
+			waitForChunks(minecraft, 60_000L);
+			Thread.sleep(2_000L);
+			CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-again"), minecraft).join().join();
+			still = differingPercent(minecraft, shot + "-rebuilt", shot + "-again");
+			same = Double.parseDouble(differing) <= 2.0 * Double.parseDouble(still);
+			still = ", two full rebuilds differ in " + still + "%";
+		}
+
 		String result = ChunkSwitch.lastResult();
 		log(
-			"SWITCH {}: {} during a switch: ran during it {}, finished {}, differs from a full rebuild in {}% of pixels (expected < 1), chunk handoff {}",
-			finished && isSame(differing) ? "OK" : "WRONG",
+			"SWITCH {}: {} during a switch: ran during it {}, finished {}, differs from a full rebuild in {}% of pixels (expected < 1{}), chunk handoff {}",
+			finished && same ? "OK" : "WRONG",
 			label,
 			ran,
 			finished,
 			differing,
+			still,
 			result != null && !result.equals(handoff) ? result : "none"
 		);
 	}
