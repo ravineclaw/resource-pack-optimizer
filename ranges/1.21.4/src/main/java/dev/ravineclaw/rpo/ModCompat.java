@@ -95,6 +95,8 @@ public final class ModCompat {
 			)
 		),
 		Map.entry("net.fabricmc.fabric.mixin.client.sound.SoundSystemMixin", new Rule(Set.of("getStream"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.render.world.clouds.LevelRendererMixin", new Rule(Set.of("onReload"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.gui.hooks.console.GameRendererMixin", new Rule(Set.of("onRender"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.world.LevelRendererMixin", new Rule(Set.of("nullifyBuiltChunkStorage", "onReload"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.scan.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.mipmaps.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
@@ -291,8 +293,7 @@ public final class ModCompat {
 	private static boolean noInvalidateListeners() throws ReflectiveOperationException {
 		Class<?> callback = Class.forName("net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback", false, ModCompat.class.getClassLoader());
 		Object event = staticField(callback, "EVENT");
-		Field handlers = event.getClass().getDeclaredField("handlers");
-		handlers.setAccessible(true);
+		Field handlers = FabricEvents.handlers(event);
 		Object array = handlers.get(event);
 		return array != null && array.getClass().isArray() && Array.getLength(array) == 0;
 	}

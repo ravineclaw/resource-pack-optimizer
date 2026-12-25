@@ -271,8 +271,7 @@ public final class ModCompat {
 	private static boolean noInvalidateListeners() throws ReflectiveOperationException {
 		Class<?> callback = Class.forName("net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback", false, ModCompat.class.getClassLoader());
 		Object event = staticField(callback, "EVENT");
-		Field handlers = event.getClass().getDeclaredField("handlers");
-		handlers.setAccessible(true);
+		Field handlers = FabricEvents.handlers(event);
 		Object array = handlers.get(event);
 		return array != null && array.getClass().isArray() && Array.getLength(array) == 0;
 	}

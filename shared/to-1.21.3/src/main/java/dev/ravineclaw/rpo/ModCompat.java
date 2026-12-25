@@ -108,6 +108,8 @@ public final class ModCompat {
 		Map.entry("net.fabricmc.fabric.mixin.client.rendering.shader.ShaderProgramMixin", new Rule(Set.of("allowNoneMinecraftId", "modifyId", "modifyStageId"), () -> true)),
 		Map.entry("net.fabricmc.fabric.mixin.screen.GameRendererMixin", new Rule(Set.of("onRenderScreen"), () -> true)),
 		Map.entry("net.fabricmc.fabric.mixin.client.sound.SoundSystemMixin", new Rule(Set.of("getStream"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.render.world.clouds.LevelRendererMixin", new Rule(Set.of("onReload"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.gui.hooks.console.GameRendererMixin", new Rule(Set.of("onRender"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.world.LevelRendererMixin", new Rule(Set.of("nullifyBuiltChunkStorage", "onReload"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.scan.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.mipmaps.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
@@ -324,8 +326,7 @@ public final class ModCompat {
 	private static Object[] listeners(final String type) throws ReflectiveOperationException {
 		Class<?> callback = Class.forName(type, false, ModCompat.class.getClassLoader());
 		Object event = staticField(callback, "EVENT");
-		Field handlers = event.getClass().getDeclaredField("handlers");
-		handlers.setAccessible(true);
+		Field handlers = FabricEvents.handlers(event);
 		if (!(handlers.get(event) instanceof Object[] array)) {
 			throw new ReflectiveOperationException("no handler array");
 		}

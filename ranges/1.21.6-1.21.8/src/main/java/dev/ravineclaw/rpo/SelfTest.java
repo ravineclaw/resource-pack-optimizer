@@ -659,24 +659,26 @@ public final class SelfTest {
 	private static void waitForChunks(final Minecraft minecraft, final long timeoutMillis) throws InterruptedException {
 		long deadline = System.currentTimeMillis() + timeoutMillis;
 		int quietChecks = 0;
+		String before = "";
+		long unchangedSince = System.currentTimeMillis();
 		while (quietChecks < 5 && System.currentTimeMillis() < deadline) {
-			boolean done = CompletableFuture.supplyAsync(
-				() -> minecraft.levelRenderer.countRenderedSections() > 0 && minecraft.levelRenderer.hasRenderedAllSections(), minecraft
-			).join();
-			quietChecks = done ? quietChecks + 1 : 0;
+			String[] stats = new String[1];
+			boolean done = CompletableFuture.supplyAsync(() -> {
+				stats[0] = minecraft.levelRenderer.getSectionRenderDispatcher().getStats();
+				return minecraft.levelRenderer.countRenderedSections() > 0 && minecraft.levelRenderer.hasRenderedAllSections();
+			}, minecraft).join();
+			if (!stats[0].equals(before) || !stats[0].contains("pU: 00")) {
+				before = stats[0];
+				unchangedSince = System.currentTimeMillis();
+			}
+
+			boolean onlyCounted = System.currentTimeMillis() - unchangedSince > 1_500L;
+			quietChecks = done || onlyCounted ? quietChecks + 1 : 0;
 			Thread.sleep(done ? 2L : 5L);
 		}
 
 		if (quietChecks < 5) {
-			for (int i = 0; i < 8; i++) {
-				log(
-					"chunks still not built after {} ms: {}, {} sections shown",
-					timeoutMillis,
-					CompletableFuture.supplyAsync(() -> minecraft.levelRenderer.getSectionRenderDispatcher().getStats(), minecraft).join(),
-					CompletableFuture.supplyAsync(() -> minecraft.levelRenderer.countRenderedSections(), minecraft).join()
-				);
-				Thread.sleep(50L);
-			}
+			log("chunks still not built after {} ms: {}", timeoutMillis, before);
 		}
 	}
 
