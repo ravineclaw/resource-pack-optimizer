@@ -1,62 +1,89 @@
 # Resource Pack Optimizer
 
-A mod that significantly speeds up resource pack loading/reloading and removes the red loading screen in favor of a small bar at the top of the screen.
+Resource Pack Optimizer makes resource packs load much faster and keeps the game playable while they load. Instead of the red loading screen you get a small bar at the top of the screen.
 
-Download on [Modrinth](https://modrinth.com/mod/resource-pack-optimizer).
-
-## Changing packs in a world
+For Fabric, Minecraft 1.21 to 26.4.1. It only runs on your side, so servers don't need it.
 
 ![Changing packs in a world: Vanilla vs Resource Pack Optimizer](https://cdn.modrinth.com/data/obeVHS2b/images/380b169855f58eb2cb17ca1ea0a07734ab00643c.gif)
 
-| | Vanilla | Resource Pack Optimizer |
-|---|---|---|
-| Turn a pack on | 3.04 s | **0.23 s** |
-| Turn a pack off | 3.06 s | **0.21 s** |
-| Time you can't play | 3.05 s | **0.02 s** |
-
-## Changing packs in the main menu
-
-![Main menu: Vanilla vs Resource Pack Optimizer](https://cdn.modrinth.com/data/obeVHS2b/images/bceb594a6dfc77e454407fbfa60921b47cdebcdc.gif)
+## Benchmarks
 
 | | Vanilla | Resource Pack Optimizer |
 |---|---|---|
-| Turn a pack on | 3.08 s | **0.30 s** |
-| Turn a pack off | 3.08 s | **0.24 s** |
+| Turn a pack on in a world, first time | 3.06 s | **0.53 s** |
+| Turn it on again | 3.06 s | **0.22 s** |
+| Turn it off | 3.04 s | **0.22 s** |
+| Time you can't play | 3.06 s | **0.02 s** |
+| Turn a pack on in the main menu, first time | 3.08 s | **0.41 s** |
+| Join a server with a pack, first time | 3.28 s | **1.38 s** |
+| Join it again | 3.21 s | **0.61 s** |
+| Leave it | 3.06 s | **0.24 s** |
 
-## Joining a server with a resource pack for the first time
-
-![Joining a server for the first time: Vanilla vs Resource Pack Optimizer](https://cdn.modrinth.com/data/obeVHS2b/images/6a325b5bb68ed08d8000408e73be66e4943df0c1.gif)
-
-| | Vanilla | Resource Pack Optimizer |
-|---|---|---|
-| Join (first time this session) | 3.32 s | **2.07 s** |
+<sub>Resource Pack Optimizer 1.5.0 on Minecraft 26.2 with the Prime 32x pack (about 2,600 textures) and no other mods. Medians of 3 to 18 runs, measured from clicking Done, Join or Disconnect until the pack is fully loaded. "First time" means nothing was saved from that pack yet. Vanilla is the same setup with the mod's changes turned off. Server times include joining the world, and the server ran on the same PC. i5-13600K, RTX 3060 Ti, NVMe SSD, 4 GB for the game.</sub>
 
 ## Joining the same server again
 
 ![Joining the same server again: Vanilla vs Resource Pack Optimizer](https://cdn.modrinth.com/data/obeVHS2b/images/f5d00f8802d3c7703caea44d71557deeb084deac.gif)
 
-| | Vanilla | Resource Pack Optimizer |
-|---|---|---|
-| Join again | 3.19 s | **0.92 s** |
-| Leave | 3.06 s | **0.34 s** |
+## Older packs
 
-<sub>Tested with Resource Pack Optimizer 1.4.0 on Minecraft 26.3 with the Prime 32x pack (about 2,600 textures). Each number is the median of 6 to 18 runs, measured from clicking Done or Join until the pack is fully loaded. Server times include joining the world; the server ran on the same PC. i5-13600K, RTX 3060 Ti, NVMe SSD.</sub>
+![A pack made for Minecraft 1.8.9 on Minecraft 26.2, without and with Resource Pack Optimizer](https://cdn.modrinth.com/data/obeVHS2b/images/ea102d70211ac5706b42efd8911e0d2784ef6570.png)
+
+Packs made for older versions, back to 1.8.9, load as if they were made for yours. Renamed and moved textures, old GUI sheets, models, sounds and language files are translated while loading. The pack file itself isn't changed. Things that have no match in your version use the default look. Server packs are left as they are.
+
+<sub>Bare Bones for 1.8.9 on Minecraft 26.2.</sub>
 
 ## What it does
 
-- Reloads happen in the background with a small progress bar at the top, so you can keep moving, looking around and using menus
-- No forced 1 second minimum or 2 second fade on the loading screen
-- Only reloads what actually changed: textures, models, fonts, shaders, sounds and chunk rebuilds are kept when their files didn't change
-- Parsed models are kept when only a texture atlas changed
-- Chunks keep drawing with the old textures until the rebuilt ones are ready, so they no longer disappear and fade back in after a texture change
-- Texture atlases are built off the main thread, with tiles built in parallel, and uploaded over several frames, so there's no freeze
-- Mipmaps are generated on all CPU cores
-- Decoded textures and mipmaps are cached in memory and on disk, so switching back to a pack or restarting the game skips decoding files that didn't change
-- Compiled shaders are cached on disk between restarts, and identical shaders are only compiled once
-- Zip packs are indexed, and vanilla assets and pack info are cached, so looking up files is much faster
-- Languages are loaded in the background, and changing language only reloads translations
-- Changing mipmap levels only rebuilds textures and models
-- The audio device stays open across reloads, and sounds keep playing when no sound files changed
-- Server pack checks are cached for the session
-- Works alongside Fabric API, Sodium, Sodium Extra and Iris without turning its speedups off
+- Keeps moving, looking around and menus working while packs load
+- Only loads what changed. Textures, models, fonts, shaders, sounds and chunks are kept when their files are the same
+- Chunks stay as they are when a pack only changes how textures look
+- When chunks do have to be rebuilt, the old ones stay visible and all of them switch in one frame (Minecraft 1.21.6 and newer)
+- Loads textures, models, fonts and languages on all CPU cores, and uploads them in small steps so the game doesn't freeze
+- Remembers loaded textures and compiled shaders on disk, so restarting the game skips what didn't change
+- Skips the pack check and the reload when a server sends the packs you already have
+- No built-in wait or fade on the loading screen
+- Music and sounds keep playing if the pack doesn't change them
 - Can be turned on and off from Mod Menu without restarting the game
+
+## Other mods
+
+Tested with Fabric API and Sodium on every version group from 1.21 to 26.4.1, and on 26.2 with a pack of 63 mods including Sodium Extra, ImmediatelyFast, ModernFix, MoreCulling, FerriteCore and Entity Texture Features.
+
+With Sodium, the switch in one frame works on Minecraft 26.2 with Sodium 0.9.4. On other versions chunks that have to be rebuilt disappear for a moment, like without this mod.
+
+If another mod changes the same part of the game, that part loads the normal way and the rest stays fast. The log then has a line starting with `Not reusing` that names the mod.
+
+## Install
+
+1. Install [Fabric Loader](https://fabricmc.net/use/) 0.19.5 or newer.
+2. Put the file for your version in your `mods` folder. There is nothing to set up, and Fabric API is not needed.
+
+| Minecraft | Java | File |
+|---|---|---|
+| 26.1 to 26.4.1 | 25 | `resource-pack-optimizer-1.5.0+mc26.x.jar` |
+| 1.21 to 1.21.11 | 21 | `resource-pack-optimizer-1.5.0+mc1.21.x.jar` |
+
+## Build
+
+You need JDK 25 and JDK 21.
+
+```
+./gradlew build
+```
+
+The two jars end up in `build/release`. Every group of Minecraft versions has its own module in `ranges`, and code used by several of them is in `common` and `shared`.
+
+## Test
+
+`./gradlew build` also runs the unit tests. They load the real game classes of every version and check that each mixin finds its target.
+
+```
+python testing/ingame.py 1.21.1 26.4
+```
+
+starts the built jars in the real game, changes packs in a world and compares screenshots. Without versions it runs all of them. Add `--mods` to test with Sodium and Fabric API. You need Python 3.10 or newer.
+
+## License
+
+[MIT](LICENSE)
