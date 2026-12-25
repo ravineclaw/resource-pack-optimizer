@@ -81,6 +81,10 @@ public final class ModCompat {
 					"beforeRenderBlockOutline",
 					"beforeCollectGizmos",
 					"wrapRenderTranslucentTerrain",
+					"wrapRenderOitTranslucentTerrain",
+					"beforeMainRenderPass",
+					"afterMainRenderPass",
+					"frameHasAlwaysOnTopSubmits",
 					"endMainRender"
 				),
 				() -> true

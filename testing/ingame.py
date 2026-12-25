@@ -3,6 +3,7 @@
 python testing/ingame.py                    every release
 python testing/ingame.py 1.21.1 26.4        only these
 python testing/ingame.py --mods 26.4        with the newest Sodium and Fabric API from Modrinth, add --loader if they need a newer one
+python testing/ingame.py --api 26.4         with Fabric API alone
 python testing/ingame.py --off 26.3         with all changes of the mod turned off, to compare
 python testing/ingame.py --repeat 5 26.1    several times, for problems that don't always happen
 
@@ -83,10 +84,10 @@ def fetch(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'mod-test/1.0'}), timeout=60).read()
 
 
-def add_mods(release, folder):
+def add_mods(release, folder, projects):
     folder.mkdir(parents=True, exist_ok=True)
     names = []
-    for project in ('fabric-api', 'sodium'):
+    for project in projects:
         query = urllib.parse.urlencode({'loaders': '["fabric"]', 'game_versions': json.dumps([release])})
         versions = json.loads(fetch(f'https://api.modrinth.com/v2/project/{project}/version?{query}'))
         if not versions:
@@ -108,8 +109,9 @@ def run(release, module, jar, name, arguments, extra):
     options = directory / 'options.txt'
     if not options.exists():
         options.write_text('onboardAccessibility:false\nskipMultiplayerWarning:true\npauseOnLostFocus:false\n')
-    if arguments.mods:
-        print('  ' + ', '.join(add_mods(release, directory / 'mods')))
+    projects = ['fabric-api', 'sodium'] if arguments.mods else ['fabric-api'] if arguments.api else []
+    if projects:
+        print('  ' + ', '.join(add_mods(release, directory / 'mods', projects)))
 
     log = OUT / f'{name}.log'
     threads = OUT / f'{name}-threads.txt'
@@ -155,6 +157,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('releases', nargs='*', metavar='release', help='all if left out')
     parser.add_argument('--mods', action='store_true')
+    parser.add_argument('--api', action='store_true')
     parser.add_argument('--off', action='store_true')
     parser.add_argument('--repeat', type=int, default=1)
     parser.add_argument('--loader', help='Fabric Loader version')
@@ -174,7 +177,7 @@ def main():
     for release in arguments.releases or known:
         line = '1.21.x' if release.startswith('1.21') else '26.x'
         jar = ROOT / 'build' / 'release' / f'resource-pack-optimizer-{version}+mc{line}.jar'
-        name = release + ('-mods' if arguments.mods else '') + ('-off' if arguments.off else '')
+        name = release + ('-mods' if arguments.mods else '-api' if arguments.api else '') + ('-off' if arguments.off else '')
         for _ in range(arguments.repeat):
             passed.append(run(release, known[release], jar, name, arguments, extra))
     print(f'{sum(passed)} of {len(passed)} passed')

@@ -164,6 +164,8 @@ public final class SelfTest {
 		waitUntil(minecraft, () -> minecraft.level != null && minecraft.player != null && GameAccess.screen(minecraft) == null && GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
 		command(minecraft, "weather clear 1000000");
 		command(minecraft, "time set noon");
+		command(minecraft, "gamerule spawn_mobs false");
+		command(minecraft, "kill @e[type=!player]");
 		Thread.sleep(500L);
 		waitForChunks(minecraft, 180_000L);
 		log("world open with all chunks built: {} ms ({} sections)", (System.nanoTime() - start) / 1_000_000L, sections(minecraft));
