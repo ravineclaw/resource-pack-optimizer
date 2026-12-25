@@ -666,6 +666,18 @@ public final class SelfTest {
 			quietChecks = done ? quietChecks + 1 : 0;
 			Thread.sleep(done ? 2L : 5L);
 		}
+
+		if (quietChecks < 5) {
+			for (int i = 0; i < 8; i++) {
+				log(
+					"chunks still not built after {} ms: {}, {} sections shown",
+					timeoutMillis,
+					CompletableFuture.supplyAsync(() -> minecraft.levelRenderer.getSectionRenderDispatcher().getStats(), minecraft).join(),
+					CompletableFuture.supplyAsync(() -> minecraft.levelRenderer.countRenderedSections(), minecraft).join()
+				);
+				Thread.sleep(50L);
+			}
+		}
 	}
 
 	private static int sections(final Minecraft minecraft) {

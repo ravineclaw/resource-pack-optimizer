@@ -1,0 +1,12 @@
+{
+	"required": false,
+	"package": "dev.ravineclaw.rpo.sodium.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"plugin": "dev.ravineclaw.rpo.sodium.mixin.SodiumMixinPlugin",
+	"client": [
+		"SpriteUtilImplMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -94,7 +94,7 @@ public final class SpriteDiskCache {
 	}
 
 	private static String version() {
-		return SharedConstants.getCurrentVersion().getId() + "/" + FORMAT;
+		return SharedConstants.getCurrentVersion().getId() + "/" + FORMAT + "/" + MipmapSource.id();
 	}
 
 	public static void prefetch() {

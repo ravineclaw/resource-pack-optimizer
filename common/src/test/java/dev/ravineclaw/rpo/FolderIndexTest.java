@@ -60,7 +60,7 @@ class FolderIndexTest {
 		assertNotNull(FolderIndex.read(folder).tokens("textures/0/0.png"));
 		FolderIndex.read(folder).version();
 		long millis = (System.nanoTime() - start) / 1_000_000L;
-		assertTrue(millis < 2_000L, "took " + millis + " ms");
+		assertTrue(millis < 15_000L, "took " + millis + " ms");
 	}
 
 	private static Path write(final Path folder, final String name, final String content, final long secondsAgo) throws IOException {

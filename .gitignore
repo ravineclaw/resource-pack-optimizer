@@ -46,3 +46,7 @@ replay_*.log
 # local notes
 docs/
 tools/
+
+# python
+
+__pycache__/

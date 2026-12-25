@@ -90,7 +90,10 @@ public final class ModCompat {
 			)
 		),
 		Map.entry("net.fabricmc.fabric.mixin.client.sound.SoundSystemMixin", new Rule(Set.of("getStream"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.world.LevelRendererMixin", new Rule(Set.of("nullifyBuiltChunkStorage", "onReload"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.scan.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.mipmaps.SpriteContentsMixin", new Rule(Set.of("beforeGenerateMipLevels"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.mipmaps.MipmapGeneratorMixin", new Rule(Set.of(), Set.of("alphaBlend", "method_24101"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.TextureAtlasMixin", new Rule(Set.of("deleteSpriteFinder"), () -> sodiumSpriteFinder() != null)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.animations.tracking.TextureAtlasMixin", new Rule(Set.of("preReturnSprite"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.animations.tracking.AtlasManagerMixin", new Rule(Set.of("catchUsedSprites"), () -> true)),
@@ -111,7 +114,7 @@ public final class ModCompat {
 		),
 		Map.entry("me.flashyreese.mods.sodiumextra.mixin.animation.MixinSpriteAtlasTexture", new Rule(Set.of("tickAnimatedSprites"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.texture.TextureAtlasAccessor", new Rule(Set.of(), Set.of("getWidth", "getHeight"), () -> true)),
-		Map.entry("net.caffeinemc.mods.sodium.mixin.core.model.TextureAtlasSpriteMixin", new Rule(Set.of(), Set.of("uvShrinkRatio"), () -> true)),
+		Map.entry("net.caffeinemc.mods.sodium.mixin.core.model.TextureAtlasSpriteMixin", new Rule(Set.of(), Set.of("uvShrinkRatio", "method_23842"), () -> true)),
 		Map.entry(
 			"org.embeddedt.modernfix.common.mixin.perf.faster_texture_stitching.StitcherMixin",
 			new Rule(Set.of("stitchFast", "gatherSpritesFast"), () -> true)
