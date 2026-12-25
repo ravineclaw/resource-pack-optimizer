@@ -1,0 +1,21 @@
+{
+	"required": false,
+	"package": "dev.ravineclaw.rpo.sodium.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"plugin": "dev.ravineclaw.rpo.sodium.mixin.SodiumSwitchPlugin",
+	"client": [
+		"SpriteUtilImplMixin",
+		"v09.RenderRegionAccessor",
+		"v09.RenderSectionAccessor",
+		"v09.RenderSectionManagerAccessor",
+		"v09.RenderSectionManagerMixin",
+		"v09.ShaderChunkRendererAccessor",
+		"v09.SodiumWorldRendererAccessor",
+		"v09.SodiumWorldRendererMixin",
+		"v09.TerrainRenderPassMixin",
+		"v09.UniformBufferManagerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

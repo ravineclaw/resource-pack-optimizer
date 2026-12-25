@@ -2,6 +2,7 @@
 //   minecraft  release to compile against
 //   depends    releases the module may load on, as written in fabric.mod.json
 //   modmenu    Mod Menu version to compile against
+//   sodium     Sodium version to compile against, only where the module hooks its chunk renderer
 //   obfuscated true for 1.21.x (Mojang mappings, Java 21), absent for 26.x (Java 25)
 //   renames    [name in common and shared: name in this release], only for old releases
 //
@@ -76,6 +77,11 @@ dependencies {
 	add(obfuscated ? 'modImplementation' : 'implementation', "net.fabricmc:fabric-loader:${loader_version}")
 	add(obfuscated ? 'modCompileOnly' : 'compileOnly', "com.terraformersmc:modmenu:${project.ext.modmenu}") {
 		transitive = false
+	}
+	if (project.ext.has('sodium')) {
+		add(obfuscated ? 'modCompileOnly' : 'compileOnly', "maven.modrinth:sodium:${project.ext.sodium}") {
+			transitive = false
+		}
 	}
 	[
 		rpoSodium: 'maven.modrinth:sodium',

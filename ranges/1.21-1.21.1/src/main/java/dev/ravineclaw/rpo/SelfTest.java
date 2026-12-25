@@ -521,8 +521,8 @@ public final class SelfTest {
 
 	private static String differingPercent(final Minecraft minecraft, final String first, final String second) {
 		Path directory = minecraft.gameDirectory.toPath().resolve("rpo-dump");
-		try (NativeImage a = NativeImage.read(Files.readAllBytes(directory.resolve(first + ".png")));
-			NativeImage b = NativeImage.read(Files.readAllBytes(directory.resolve(second + ".png")))) {
+		try (NativeImage a = NativeImage.read(Files.newInputStream(directory.resolve(first + ".png")));
+			NativeImage b = NativeImage.read(Files.newInputStream(directory.resolve(second + ".png")))) {
 			if (a.getWidth() != b.getWidth() || a.getHeight() != b.getHeight()) {
 				return "100 (size differs)";
 			}

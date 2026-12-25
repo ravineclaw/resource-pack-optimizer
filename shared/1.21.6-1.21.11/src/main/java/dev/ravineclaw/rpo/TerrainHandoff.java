@@ -226,6 +226,11 @@ public final class TerrainHandoff {
 	}
 
 	public static void tick() {
+		if (Minecraft.getInstance().level == null && (epoch != null || offeredView != null)) {
+			abort();
+			return;
+		}
+
 		if (offeredView != null && epoch == null && System.nanoTime() - offeredAt > OFFER_NANOS) {
 			closeOffer();
 		}

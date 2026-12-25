@@ -78,6 +78,10 @@ public final class ModCompat {
 			new Rule(Set.of("cycleAnimationFrames", "upload"), () -> sodiumExtraSetSprite() != null)
 		),
 		Map.entry(
+			"me.flashyreese.mods.sodiumextra.mixin.fog.MixinRenderSectionManager",
+			new Rule(Set.of("expandCylindricalFogCullDistance", "expandCylindricalFogCullTypeDistance", "expandCylindricalFogSearchDistance"), () -> true)
+		),
+		Map.entry(
 			"org.embeddedt.modernfix.common.mixin.perf.faster_texture_stitching.StitcherMixin",
 			new Rule(Set.of("stitchFast", "gatherSpritesFast"), () -> true)
 		),

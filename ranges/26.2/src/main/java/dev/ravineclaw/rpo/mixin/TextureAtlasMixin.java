@@ -11,6 +11,7 @@ import dev.ravineclaw.rpo.AtlasBuilder;
 import dev.ravineclaw.rpo.AtlasReuse;
 import dev.ravineclaw.rpo.AtlasStaging;
 import dev.ravineclaw.rpo.BlockTextures;
+import dev.ravineclaw.rpo.ChunkSwitch;
 import dev.ravineclaw.rpo.FramePump;
 import dev.ravineclaw.rpo.ModCompat;
 import dev.ravineclaw.rpo.ReloadChanges;
@@ -18,7 +19,6 @@ import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.SpriteSuccessor;
 import dev.ravineclaw.rpo.StableAtlas;
-import dev.ravineclaw.rpo.TerrainHandoff;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -80,6 +80,7 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 
 		if (!RpoSettings.active()) {
 			AtlasReuse.forget(this.location);
+			this.rpo$atlasReplaced();
 			return;
 		}
 
@@ -104,7 +105,16 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 			AtlasStaging.release(staged);
 		}
 
+		this.rpo$atlasReplaced();
 		this.rpo$prebuilt = AtlasBuilder.take(this.location, preparations.regions());
+	}
+
+	@Unique
+	@SuppressWarnings("deprecation")
+	private void rpo$atlasReplaced() {
+		if (this.location.equals(TextureAtlas.LOCATION_BLOCKS)) {
+			ChunkSwitch.atlasReplaced();
+		}
 	}
 
 	@Unique
@@ -126,7 +136,7 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 		boolean handedOff = this.location.equals(TextureAtlas.LOCATION_BLOCKS)
 			&& this.texture != null
 			&& this.textureView != null
-			&& TerrainHandoff.offer(this.texture, this.textureView);
+			&& ChunkSwitch.offer(this.texture, this.textureView);
 		if (!handedOff) {
 			if (this.textureView != null) {
 				old.add(this.textureView);

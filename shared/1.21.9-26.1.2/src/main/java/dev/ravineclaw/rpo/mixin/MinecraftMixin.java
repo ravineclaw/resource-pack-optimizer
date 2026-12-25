@@ -5,13 +5,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.ravineclaw.rpo.BackgroundReload;
 import dev.ravineclaw.rpo.FramePump;
-import dev.ravineclaw.rpo.ReloadOrigin;
-import dev.ravineclaw.rpo.ReloadTasks;
 import dev.ravineclaw.rpo.ReloadTimeline;
-import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.TerrainHandoff;
-import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Overlay;
@@ -20,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Minecraft.class)
 public abstract class MinecraftMixin {
@@ -43,23 +38,6 @@ public abstract class MinecraftMixin {
 	)
 	private boolean rpo$backgroundReloadCounts(final Object overlay, final Operation<Boolean> original) {
 		return original.call(overlay) || BackgroundReload.current() != null;
-	}
-
-	@Inject(method = {"reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;", "delayTextureReload"}, at = @At("HEAD"))
-	private void rpo$rememberCaller(final CallbackInfoReturnable<CompletableFuture<Void>> cir) {
-		ReloadOrigin.requested(Minecraft.class.getName());
-	}
-
-	@Inject(
-		method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V",
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;dropAllTasks()V", shift = At.Shift.AFTER)
-	)
-	private void rpo$keepReloadTasks(final CallbackInfo ci) {
-		Minecraft self = (Minecraft)(Object)this;
-		int restored = ReloadTasks.restoreDropped(task -> self.schedule(self.wrapRunnable(task)));
-		if (restored > 0) {
-			ResourcePackOptimizer.LOGGER.debug("Kept {} reload steps that disconnecting would have dropped", restored);
-		}
 	}
 
 	@Inject(method = "runTick", at = @At("HEAD"))

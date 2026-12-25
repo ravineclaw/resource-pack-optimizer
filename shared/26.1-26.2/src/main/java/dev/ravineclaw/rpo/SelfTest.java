@@ -27,14 +27,17 @@ import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.resources.SimpleReloadInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.minecraft.world.phys.Vec3;
 import org.apache.logging.log4j.Level;
@@ -106,6 +109,7 @@ public final class SelfTest {
 			log("dumped atlases to {}", dumpDir);
 
 			if (minecraft.level != null) {
+				disconnectDuringSwitch(minecraft);
 				disconnectDuringReload(minecraft);
 			}
 
@@ -146,6 +150,7 @@ public final class SelfTest {
 	private static void inWorld(final Minecraft minecraft) throws Exception {
 		long start = System.nanoTime();
 		CompletableFuture.runAsync(() -> {
+			minecraft.options.pauseOnLostFocus = false;
 			if (minecraft.getLevelSource().levelExists(WORLD)) {
 				minecraft.createWorldOpenFlows().openWorld(WORLD, () -> GameAccess.setScreen(minecraft, new TitleScreen()));
 			} else {
@@ -155,6 +160,9 @@ public final class SelfTest {
 			}
 		}, minecraft).join();
 		waitUntil(minecraft, () -> minecraft.level != null && minecraft.player != null && GameAccess.screen(minecraft) == null && GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
+		command(minecraft, "weather clear 1000000");
+		command(minecraft, "time set noon");
+		Thread.sleep(500L);
 		waitForChunks(minecraft, 180_000L);
 		log("world open with all chunks built: {} ms ({} sections)", (System.nanoTime() - start) / 1_000_000L, sections(minecraft));
 
@@ -194,11 +202,16 @@ public final class SelfTest {
 
 		int mipmaps = minecraft.options.mipmapLevels().get();
 		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
-		reload(minecraft, "world mipmap change", true, System.getProperty("rpo.selftest.tag", "run") + "-world-mip-switch", TerrainHandoff::active);
+		reload(minecraft, "world mipmap change", true, System.getProperty("rpo.selftest.tag", "run") + "-world-mip-switch", ChunkSwitch::active);
 		setMipmaps(minecraft, mipmaps);
 		reload(minecraft, "world mipmap restore", true);
+		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
+		reload(minecraft, "world mipmap change without pictures", true);
+		setMipmaps(minecraft, mipmaps);
+		reload(minecraft, "world mipmap restore without pictures", true);
 
 		moveDuringHandoff(minecraft, mipmaps);
+		interruptSwitches(minecraft, mipmaps);
 		reload(minecraft, "world final reload", true);
 		screenshot(minecraft, System.getProperty("rpo.selftest.tag", "run") + "-world");
 	}
@@ -259,7 +272,7 @@ public final class SelfTest {
 			"world without " + packId,
 			true,
 			packId.equals(TEXTURE_PACK) ? System.getProperty("rpo.selftest.tag", "run") + "-world-swapped" : null,
-			() -> TerrainHandoff.offered() && !TerrainHandoff.active()
+			() -> ChunkSwitch.offered() && !ChunkSwitch.active() && ChunkSwitch.shown()
 		);
 		CompletableFuture.runAsync(() -> repository.setSelected(selected), minecraft).join();
 		reload(minecraft, "world with " + packId, true);
@@ -351,9 +364,9 @@ public final class SelfTest {
 	}
 
 	private static void probeReload(final Minecraft minecraft, final String label, final boolean keep) throws Exception {
-		reload(minecraft, label, true);
-		boolean kept = ReloadChanges.wereChunksKept();
 		String shot = System.getProperty("rpo.selftest.tag", "run") + "-probe-" + label.replace(' ', '-');
+		reload(minecraft, label, true, keep ? null : shot + "-switch", () -> ChunkSwitch.active() && ChunkSwitch.shown());
+		boolean kept = ReloadChanges.wereChunksKept();
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
 		CompletableFuture.runAsync(() -> GameAccess.rebuildChunks(minecraft), minecraft).join();
 		waitForChunks(minecraft, 60_000L);
@@ -416,20 +429,138 @@ public final class SelfTest {
 		}
 	}
 
+	private static void command(final Minecraft minecraft, final String command) {
+		MinecraftServer server = minecraft.getSingleplayerServer();
+		if (server != null) {
+			server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command));
+		}
+	}
+
+	private static void interruptSwitches(final Minecraft minecraft, final int mipmaps) throws Exception {
+		int other = mipmaps == 4 ? 2 : 4;
+		duringSwitch(minecraft, "second reload", other, () -> {
+			minecraft.options.mipmapLevels().set(mipmaps);
+			minecraft.updateMaxMipLevel(mipmaps);
+			minecraft.reloadResourcePacks();
+		});
+		duringSwitch(minecraft, "same reload again", other, minecraft::reloadResourcePacks);
+		duringSwitch(minecraft, "F3+A", mipmaps, () -> GameAccess.rebuildChunks(minecraft));
+		int distance = minecraft.options.renderDistance().get();
+		duringSwitch(minecraft, "smaller render distance", other, () -> minecraft.options.renderDistance().set(distance - 2));
+		duringSwitch(minecraft, "old render distance", mipmaps, () -> minecraft.options.renderDistance().set(distance));
+		List<BlockPos> changed = new ArrayList<>();
+		duringSwitch(minecraft, "blocks placed", other, () -> {
+			Vec3 eye = minecraft.player.getEyePosition();
+			Vec3 look = minecraft.player.getLookAngle();
+			Vec3 side = new Vec3(-look.z, 0.0, look.x);
+			for (int i = -9; i <= 9; i++) {
+				BlockPos pos = BlockPos.containing(eye.add(look.scale(i % 3 == 0 ? 5.0 : 7.0)).add(side.scale(i / 3)));
+				if (minecraft.level.getBlockState(pos).isAir()) {
+					minecraft.level.setBlock(pos, (i % 3 != 0 ? Blocks.STONE : i % 2 == 0 ? Blocks.TINTED_GLASS : Blocks.ICE).defaultBlockState(), 3);
+					changed.add(pos);
+				}
+			}
+		});
+		duringSwitch(minecraft, "a few steps", mipmaps, () -> {
+			Vec3 position = minecraft.player.position();
+			minecraft.player.setPos(position.x + 2.5, position.y + 0.5, position.z - 1.5);
+		});
+		duringSwitch(minecraft, "blocks removed", other, () -> {
+			for (BlockPos pos : changed) {
+				minecraft.level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+			}
+		});
+		log("{} blocks changed during a switch", changed.size());
+		duringSwitch(minecraft, "turned off", mipmaps, () -> {
+			RpoSettings.request(false);
+			minecraft.reloadResourcePacks();
+		});
+		RpoSettings.request(true);
+		setMipmaps(minecraft, mipmaps);
+		reload(minecraft, "turned on after a switch", true);
+	}
+
+	private static boolean whileSwitching(final Minecraft minecraft, final int mipmaps, final Runnable action) throws InterruptedException {
+		setMipmaps(minecraft, mipmaps);
+		CompletableFuture.runAsync(minecraft::reloadResourcePacks, minecraft).join();
+		long start = System.nanoTime();
+		boolean ran = false;
+		while (!ran && System.nanoTime() - start < 5_000_000_000L) {
+			ran = CompletableFuture.supplyAsync(() -> {
+				if (!ChunkSwitch.active()) {
+					return false;
+				}
+
+				action.run();
+				return true;
+			}, minecraft).join();
+		}
+
+		if (!ran) {
+			CompletableFuture.runAsync(action, minecraft).join();
+		}
+
+		return ran;
+	}
+
+	private static void duringSwitch(final Minecraft minecraft, final String label, final int mipmaps, final Runnable action) throws Exception {
+		String handoff = ChunkSwitch.lastResult();
+		boolean ran = whileSwitching(minecraft, mipmaps, action);
+		waitUntil(minecraft, () -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
+		long deadline = System.currentTimeMillis() + 10_000L;
+		while (ChunkSwitch.busy() && System.currentTimeMillis() < deadline) {
+			Thread.sleep(5L);
+		}
+
+		boolean finished = !ChunkSwitch.busy();
+		waitForChunks(minecraft, 60_000L);
+		Thread.sleep(1_500L);
+		String shot = System.getProperty("rpo.selftest.tag", "run") + "-during-" + label.replace(' ', '-').replace('+', '-');
+		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
+		CompletableFuture.runAsync(() -> GameAccess.rebuildChunks(minecraft), minecraft).join();
+		waitForChunks(minecraft, 60_000L);
+		Thread.sleep(2_000L);
+		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
+		String differing = differingPercent(minecraft, shot, shot + "-rebuilt");
+		String result = ChunkSwitch.lastResult();
+		log(
+			"SWITCH {}: {} during a switch: ran during it {}, finished {}, differs from a full rebuild in {}% of pixels (expected < 1), chunk handoff {}",
+			finished && isSame(differing) ? "OK" : "WRONG",
+			label,
+			ran,
+			finished,
+			differing,
+			result != null && !result.equals(handoff) ? result : "none"
+		);
+	}
+
+	private static void disconnectDuringSwitch(final Minecraft minecraft) throws InterruptedException {
+		int mipmaps = minecraft.options.mipmapLevels().get();
+		boolean ran = whileSwitching(minecraft, mipmaps == 4 ? 2 : 4, minecraft::disconnectWithSavingScreen);
+		waitUntil(minecraft, () -> minecraft.level == null && GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
+		Thread.sleep(200L);
+		log("SWITCH {}: disconnecting during a switch: ran during it {}", ChunkSwitch.busy() ? "WRONG" : "OK", ran);
+		setMipmaps(minecraft, mipmaps);
+		reload(minecraft, "reload after disconnecting during a switch", false);
+		CompletableFuture.runAsync(() -> minecraft.createWorldOpenFlows().openWorld(WORLD, () -> GameAccess.setScreen(minecraft, new TitleScreen())), minecraft).join();
+		waitUntil(minecraft, () -> minecraft.level != null && minecraft.player != null && GameAccess.screen(minecraft) == null && GameAccess.overlay(minecraft) == null);
+		waitForChunks(minecraft, 60_000L);
+	}
+
 	private static void moveDuringHandoff(final Minecraft minecraft, final int mipmaps) throws InterruptedException {
 		Vec3 home = CompletableFuture.supplyAsync(() -> minecraft.player != null ? minecraft.player.position() : null, minecraft).join();
 		if (home == null) {
 			return;
 		}
 
-		String handoff = TerrainHandoff.lastResult();
+		String handoff = ChunkSwitch.lastResult();
 		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
 		CompletableFuture.runAsync(minecraft::reloadResourcePacks, minecraft).join();
 		long start = System.nanoTime();
 		boolean moved = false;
 		while (!moved && System.nanoTime() - start < 10_000_000_000L) {
 			moved = CompletableFuture.supplyAsync(() -> {
-				if (!TerrainHandoff.active() || minecraft.player == null) {
+				if (!ChunkSwitch.active() || minecraft.player == null) {
 					return false;
 				}
 
@@ -444,17 +575,19 @@ public final class SelfTest {
 		waitUntil(minecraft, () -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
 		waitForChunks(minecraft, 60_000L);
 		long deadline = System.currentTimeMillis() + 10_000L;
-		while (TerrainHandoff.active() && System.currentTimeMillis() < deadline) {
+		while (ChunkSwitch.busy() && System.currentTimeMillis() < deadline) {
 			Thread.sleep(5L);
 		}
 
-		String result = TerrainHandoff.lastResult();
+		String result = ChunkSwitch.lastResult();
 		log("world moved 160 blocks during the chunk handoff: moved = {}, chunk handoff {}", moved, result != null && !result.equals(handoff) ? result : "none");
 		CompletableFuture.runAsync(() -> {
 			if (minecraft.player != null) {
 				minecraft.player.setPos(home.x, home.y, home.z);
 			}
 		}, minecraft).join();
+		Thread.sleep(1_000L);
+		waitForChunks(minecraft, 60_000L);
 		setMipmaps(minecraft, mipmaps);
 		reload(minecraft, "world mipmap restore after moving", true);
 	}
@@ -502,14 +635,22 @@ public final class SelfTest {
 	}
 
 	private static void reload(final Minecraft minecraft, final String label, final boolean waitForChunks) throws InterruptedException {
-		reload(minecraft, label, waitForChunks, null, TerrainHandoff::active);
+		reload(minecraft, label, waitForChunks, null, ChunkSwitch::active);
 	}
 
 	private static void reload(
 		final Minecraft minecraft, final String label, final boolean waitForChunks, final @Nullable String shot, final BooleanSupplier state
 	) throws InterruptedException {
-		CompletableFuture.runAsync(ReloadTimeline::resetFrames, minecraft).join();
-		String handoff = TerrainHandoff.lastResult();
+		String before = shot != null ? shot + "-before" : null;
+		if (before != null && minecraft.level != null) {
+			CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, before), minecraft).join().join();
+		}
+
+		CompletableFuture.runAsync(() -> {
+			ReloadTimeline.resetFrames();
+			ChunkSwitch.watch();
+		}, minecraft).join();
+		String handoff = ChunkSwitch.lastResult();
 		long start = System.nanoTime();
 		boolean blocking = CompletableFuture.supplyAsync(() -> {
 			minecraft.reloadResourcePacks();
@@ -523,7 +664,7 @@ public final class SelfTest {
 		while (shot != null) {
 			shotWritten = CompletableFuture.supplyAsync(() -> state.getAsBoolean() ? screenshotNow(minecraft, shot) : null, minecraft).join();
 			boolean finished = CompletableFuture.supplyAsync(
-				() -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null && !TerrainHandoff.offered() && !TerrainHandoff.active(), minecraft
+				() -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null && !ChunkSwitch.busy(), minecraft
 			).join();
 			if (shotWritten != null || finished || System.nanoTime() - start > 10_000_000_000L) {
 				break;
@@ -552,19 +693,40 @@ public final class SelfTest {
 		waitForChunks(minecraft, 60_000L);
 		log("{}: until overlay gone {} ms, until all chunks built {} ms, longest frame {} ms", label, overlay, (System.nanoTime() - start) / 1_000_000L, frame);
 		long deadline = System.currentTimeMillis() + 10_000L;
-		while (TerrainHandoff.active() && System.currentTimeMillis() < deadline) {
+		while ((ChunkSwitch.busy() || !ChunkSwitch.filled()) && System.currentTimeMillis() < deadline) {
 			Thread.sleep(5L);
 		}
 
-		String result = TerrainHandoff.lastResult();
+		String result = ChunkSwitch.lastResult();
 		if (result != null && !result.equals(handoff)) {
 			log("{}: chunk handoff {}", label, result);
+		}
+
+		String gaps = ChunkSwitch.gaps();
+		if (gaps != null) {
+			log("{}: {}", label, gaps);
 		}
 
 		if (shotWritten != null) {
 			String after = shot + "-after";
 			CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, after), minecraft).join().join();
-			log("{}: {} differs from the rebuilt frame in {}% of pixels (expected < 1)", label, shot, differingPercent(minecraft, shot, after));
+			String changed = differingPercent(minecraft, shot, before);
+			log(
+				"SHOT {}: {} {} differs from the frame before the reload in {}% (expected < 1) and from the rebuilt frame in {}% of pixels",
+				isSame(changed) ? "OK" : "WRONG",
+				label,
+				shot,
+				changed,
+				differingPercent(minecraft, shot, after)
+			);
+		}
+	}
+
+	private static boolean isSame(final String percent) {
+		try {
+			return Double.parseDouble(percent) < 1.0;
+		} catch (NumberFormatException e) {
+			return false;
 		}
 	}
 

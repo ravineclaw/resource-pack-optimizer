@@ -21,7 +21,7 @@ public final class ReuseGuard {
 	private record Foreign(String mixin, @Nullable String method, boolean overwrite, @Nullable String merged) {
 	}
 
-	private static final String OWN_MIXINS = "dev.ravineclaw.rpo.mixin.";
+	private static final String OWN_MIXINS = "dev.ravineclaw.rpo.";
 	private static final Pattern INJECTED_HANDLER = Pattern.compile("^[A-Za-z]+\\$[a-z]{3}[0-9a-f]{3}\\$");
 	private static final Set<String> REPORTED = ConcurrentHashMap.newKeySet();
 	private static final Map<String, List<Foreign>> FOREIGN = new ConcurrentHashMap<>();

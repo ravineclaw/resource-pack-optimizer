@@ -1,12 +1,12 @@
 package dev.ravineclaw.rpo.mixin;
 
 import dev.ravineclaw.rpo.ChunkGuard;
+import dev.ravineclaw.rpo.ChunkSwitch;
 import dev.ravineclaw.rpo.MeshKeeper;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.StableAtlas;
-import dev.ravineclaw.rpo.TerrainHandoff;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import org.spongepowered.asm.mixin.Final;
@@ -24,14 +24,14 @@ public abstract class LevelExtractorMixin {
 
 	@Inject(method = "allChanged", at = @At("HEAD"), cancellable = true)
 	private void rpo$skipUnneededRebuild(final CallbackInfo ci) {
-		TerrainHandoff.request(false);
+		ChunkSwitch.request(false);
 		if (RpoSettings.active()
 			&& ReloadChanges.isFinishingReload()
-			&& !TerrainHandoff.active()
+			&& !ChunkSwitch.active()
 			&& ReloadChanges.meshInputsUnchanged()
 			&& ChunkGuard.canKeepChunks()) {
 			ResourcePackOptimizer.LOGGER.debug("Nothing chunk meshes depend on changed; keeping the built chunks");
-			TerrainHandoff.withdraw();
+			ChunkSwitch.withdraw();
 			((MeshKeeper)this.levelRenderer).rpo$keepMeshes();
 			StableAtlas.meshesRebuilt();
 			ReloadChanges.chunksKept();
@@ -39,8 +39,8 @@ public abstract class LevelExtractorMixin {
 			return;
 		}
 
-		TerrainHandoff.request(ReloadChanges.isFinishingReload());
-		if (!TerrainHandoff.requested()) {
+		ChunkSwitch.request(ReloadChanges.isFinishingReload());
+		if (!ChunkSwitch.requested()) {
 			StableAtlas.meshesRebuilt();
 		}
 	}

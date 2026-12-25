@@ -11,6 +11,8 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -25,6 +27,7 @@ import org.objectweb.asm.tree.ClassNode;
 
 class MixinTargetsTest {
 	private static final ClassLoader LOADER = MixinTargetsTest.class.getClassLoader();
+	private static final String MIXIN = "Lorg/spongepowered/asm/mixin/Mixin;";
 
 	@Test
 	void everyMixinFitsTheGame() throws IOException {
@@ -50,6 +53,27 @@ class MixinTargetsTest {
 		assertEquals("", String.join("\n", failed));
 	}
 
+	@Test
+	void everyMixinIsListed() throws Exception {
+		JsonObject config = config();
+		Set<String> listed = new TreeSet<>();
+		config.getAsJsonArray("client").forEach(mixin -> listed.add(mixin.getAsString()));
+		String folder = config.get("package").getAsString().replace('.', '/') + "/";
+		Path classes = Path.of(LOADER.getResource(folder + listed.iterator().next() + ".class").toURI()).getParent();
+		Set<String> found = new TreeSet<>();
+		try (Stream<Path> files = Files.list(classes)) {
+			for (Path file : files.filter(path -> path.toString().endsWith(".class")).toList()) {
+				ClassNode node = new ClassNode();
+				new ClassReader(Files.readAllBytes(file)).accept(node, ClassReader.SKIP_CODE);
+				if (node.invisibleAnnotations != null && node.invisibleAnnotations.stream().anyMatch(annotation -> annotation.desc.equals(MIXIN))) {
+					found.add(node.name.substring(folder.length()));
+				}
+			}
+		}
+
+		assertEquals(found, listed);
+	}
+
 	private static boolean isChanged(final Class<?> loaded) {
 		return Stream.concat(Arrays.stream(loaded.getDeclaredMethods()).map(Method::getName), Arrays.stream(loaded.getInterfaces()).map(Class::getName))
 			.anyMatch(name -> name.contains("rpo$") || name.startsWith("dev.ravineclaw.rpo."));
@@ -57,18 +81,14 @@ class MixinTargetsTest {
 
 	private static Set<String> targets() throws IOException {
 		Set<String> targets = new TreeSet<>();
-		JsonObject config;
-		try (InputStream stream = LOADER.getResourceAsStream("resource_pack_optimizer.mixins.json")) {
-			config = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
-		}
-
+		JsonObject config = config();
 		String folder = config.get("package").getAsString().replace('.', '/') + "/";
 		for (JsonElement mixin : config.getAsJsonArray("client")) {
 			try (InputStream stream = LOADER.getResourceAsStream(folder + mixin.getAsString() + ".class")) {
 				ClassNode node = new ClassNode();
 				new ClassReader(stream).accept(node, ClassReader.SKIP_CODE);
 				for (AnnotationNode annotation : node.invisibleAnnotations) {
-					if (annotation.desc.equals("Lorg/spongepowered/asm/mixin/Mixin;")) {
+					if (annotation.desc.equals(MIXIN)) {
 						addTargets(annotation.values, targets);
 					}
 				}
@@ -76,6 +96,12 @@ class MixinTargetsTest {
 		}
 
 		return targets;
+	}
+
+	private static JsonObject config() throws IOException {
+		try (InputStream stream = LOADER.getResourceAsStream("resource_pack_optimizer.mixins.json")) {
+			return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+		}
 	}
 
 	private static void addTargets(final List<Object> values, final Set<String> targets) {

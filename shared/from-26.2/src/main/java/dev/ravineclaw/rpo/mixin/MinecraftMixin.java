@@ -4,10 +4,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.ravineclaw.rpo.BackgroundReload;
+import dev.ravineclaw.rpo.ChunkSwitch;
 import dev.ravineclaw.rpo.FramePump;
 import dev.ravineclaw.rpo.ReloadTimeline;
 import dev.ravineclaw.rpo.RpoSettings;
-import dev.ravineclaw.rpo.TerrainHandoff;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.LoadingOverlay;
@@ -51,6 +51,6 @@ public abstract class MinecraftMixin {
 	@Inject(method = {"runTick", "doWorldLoad"}, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;runAllTasks()V"))
 	private void rpo$pumpFrameWork(final CallbackInfo ci) {
 		FramePump.pump();
-		TerrainHandoff.tick();
+		ChunkSwitch.tick();
 	}
 }
