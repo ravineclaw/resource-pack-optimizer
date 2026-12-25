@@ -12,7 +12,7 @@ pluginManagement {
 rootProject.name = 'resource-pack-optimizer'
 
 // One module per group of Minecraft releases that share a binary, oldest first.
-// New group: add it here, add ranges/<range>/ with a build.gradle, and list it in bundles/1.21.x or bundles/26.x.
+// New group: add it here, add ranges/<range>/ with a build.gradle, and list it in bundles/1.21.x.
 [
 	'1.21-1.21.1',
 	'1.21.2-1.21.3',
@@ -21,15 +21,9 @@ rootProject.name = 'resource-pack-optimizer'
 	'1.21.6-1.21.8',
 	'1.21.9-1.21.10',
 	'1.21.11',
-	'26.1-26.1.2',
-	'26.2',
-	'26.3',
-	'26.4-26.4.1',
 ].each {
 	include "ranges:$it"
 }
 
-// The published jars, each with several modules inside.
-['1.21.x', '26.x'].each {
-	include "bundles:$it"
-}
+// The published jar with all modules inside.
+include 'bundles:1.21.x'

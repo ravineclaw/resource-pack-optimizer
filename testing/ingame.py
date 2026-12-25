@@ -1,11 +1,11 @@
-"""Starts the built jars in the real game, runs the self-test and prints one line per run.
+"""Starts the built jar in the real game, runs the self-test and prints one line per run.
 
 python testing/ingame.py                    every release
-python testing/ingame.py 1.21.1 26.4        only these
-python testing/ingame.py --mods 26.4        with the newest Sodium and Fabric API from Modrinth, add --loader if they need a newer one
-python testing/ingame.py --api 26.4         with Fabric API alone
-python testing/ingame.py --off 26.3         with all changes of the mod turned off, to compare
-python testing/ingame.py --repeat 5 26.1    several times, for problems that don't always happen
+python testing/ingame.py 1.21.1 1.21.8      only these
+python testing/ingame.py --mods 1.21.8      with the newest Sodium and Fabric API from Modrinth, add --loader if they need a newer one
+python testing/ingame.py --api 1.21.8       with Fabric API alone
+python testing/ingame.py --off 1.21.8       with all changes of the mod turned off, to compare
+python testing/ingame.py --repeat 5 1.21.8  several times, for problems that don't always happen
 
 The game opens a window, makes a world, changes packs, compares screenshots, leaves and quits. That takes about 2 minutes.
 Logs are in build/ingame. If a game stops responding, its threads are saved next to the log before it is closed.
@@ -168,15 +168,15 @@ def main():
 
     jdk('jps')
     OUT.mkdir(parents=True, exist_ok=True)
-    if gradle(':bundles:1.21.x:bundle', ':bundles:26.x:bundle', '--quiet').wait():
+    line = next(folder.name for folder in (ROOT / 'bundles').iterdir() if (folder / 'build.gradle').is_file())
+    if gradle(f':bundles:{line}:bundle', '--quiet').wait():
         sys.exit('The build failed')
 
     version = re.search(r'^mod_version=(.+)$', (ROOT / 'gradle.properties').read_text(), re.M)[1].strip()
     extra = (['-PrpoDisable'] if arguments.off else []) + ([f'-Ploader_version={arguments.loader}'] if arguments.loader else [])
+    jar = ROOT / 'build' / 'release' / f'resource-pack-optimizer-{version}+mc{line}.jar'
     passed = []
     for release in arguments.releases or known:
-        line = '1.21.x' if release.startswith('1.21') else '26.x'
-        jar = ROOT / 'build' / 'release' / f'resource-pack-optimizer-{version}+mc{line}.jar'
         name = release + ('-mods' if arguments.mods else '-api' if arguments.api else '') + ('-off' if arguments.off else '')
         for _ in range(arguments.repeat):
             passed.append(run(release, known[release], jar, name, arguments, extra))
