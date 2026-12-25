@@ -174,7 +174,7 @@ if (project.hasProperty('rpoOuter')) {
 	dependencies.add('outerJar', dependencies.project(path: bundle, configuration: 'outerJar'))
 }
 tasks.register('rpoProdClient', productionRun) {
-	mods.from(project.hasProperty('rpoOuter') ? configurations.outerJar : moduleJarTask)
+	mods.setFrom(project.hasProperty('rpoOuter') ? configurations.outerJar : moduleJarTask)
 	runDir = file(flag('rpoRunDir', 'run'))
 	javaLauncher = javaToolchains.launcherFor(java.toolchain)
 	jvmArgs.add '-Xmx4G'
