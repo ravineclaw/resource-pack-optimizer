@@ -70,28 +70,13 @@ public final class ReuseGuard {
 		"net.minecraft.client.renderer.extract.LevelExtractor"
 	};
 
-	private static final Map<String, List<String>> SKIPPED_METHODS = Map.of(
-		"net.minecraft.client.renderer.extract.LevelExtractor",
-		List.of("allChanged"),
-		"net.minecraft.client.sounds.SoundManager",
-		List.of("<init>", "prepare", "apply"),
-		"net.minecraft.client.sounds.SoundEngine",
-		List.of("<init>", "reload", "loadLibrary", "destroy"),
-		"net.minecraft.client.renderer.texture.TextureManager",
-		List.of("<init>", "reload", "loadContents")
-	);
-
 	private ReuseGuard() {
-	}
-
-	public static boolean checksSingleMethods(final String className) {
-		return SKIPPED_METHODS.containsKey(className);
 	}
 
 	public static boolean untouched(final String what, final String... classNames) {
 		try {
 			for (String className : classNames) {
-				List<String> skipped = SKIPPED_METHODS.get(className);
+				List<String> skipped = SkippedMethods.of(className);
 				Set<String> used = skipped != null ? MergedCalls.reachable(className, skipped) : null;
 				for (Foreign foreign : FOREIGN.computeIfAbsent(className, ReuseGuard::findForeignMixins)) {
 					if (used != null && foreign.merged() != null && !used.contains(foreign.merged())) {

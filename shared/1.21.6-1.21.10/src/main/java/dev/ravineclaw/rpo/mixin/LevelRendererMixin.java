@@ -1,5 +1,6 @@
 package dev.ravineclaw.rpo.mixin;
 
+<<<<<<< mine
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.ReuseGuard;
@@ -7,6 +8,16 @@ import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
+=======
+import dev.ravineclaw.rpo.MeshKeeper;
+import dev.ravineclaw.rpo.TerrainHandoff;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
+import net.minecraft.client.color.block.BlockColors;
+>>>>>>> v1.5-26.2
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.CloudRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -23,7 +34,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin {
+public abstract class LevelRendererMixin implements MeshKeeper {
 	@Shadow
 	@Final
 	private Minecraft minecraft;
@@ -75,7 +86,30 @@ public abstract class LevelRendererMixin {
 		ci.cancel();
 	}
 
+<<<<<<< mine
 	@Inject(method = "setLevel", at = @At("HEAD"))
+=======
+	@Override
+	public void rpo$keepMeshes() {
+		if (this.sectionRenderDispatcher == null || FabricLoader.getInstance().isModLoaded("sodium")) {
+			return;
+		}
+
+		Minecraft minecraft = Minecraft.getInstance();
+		this.sectionRenderDispatcher.setCompiler(
+			new SectionCompiler(
+				minecraft.options.ambientOcclusion().get(),
+				minecraft.options.cutoutLeaves().get(),
+				this.modelManager.getBlockStateModelSet(),
+				this.modelManager.getFluidStateModelSet(),
+				minecraft.getBlockColors()
+			)
+		);
+		this.cloudRenderer().markForRebuild();
+	}
+
+	@Inject(method = "resetLevelRenderData", at = @At("HEAD"))
+>>>>>>> v1.5-26.2
 	private void rpo$abortHandoff(final CallbackInfo ci) {
 		TerrainHandoff.abort();
 	}

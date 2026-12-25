@@ -9,10 +9,12 @@
 		"CompilationCacheMixin",
 		"CompositePackResourcesAccessor",
 		"CompiledSectionMeshMixin",
+		"DownloadedPackSourceMixin",
 		"FilePackResourcesMixin",
 		"FileResourcesSupplierAccessor",
 		"FontAccessor",
 		"FontManagerMixin",
+		"FontSetMixin",
 		"GameRendererReloadMixin",
 		"HttpUtilMixin",
 		"I18nInvoker",
@@ -45,7 +47,9 @@
 		"TextureAtlasAccessor",
 		"TextureAtlasMixin",
 		"TextureAtlasSpriteAccessor",
+		"TextureAtlasSpriteMixin",
 		"TextureManagerMixin",
+		"TextureSlotValueAccessor",
 		"VanillaPackResourcesMixin"
 	],
 	"injectors": {

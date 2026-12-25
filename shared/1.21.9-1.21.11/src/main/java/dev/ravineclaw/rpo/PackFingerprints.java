@@ -3,30 +3,21 @@ package dev.ravineclaw.rpo;
 import dev.ravineclaw.rpo.mixin.CompositePackResourcesAccessor;
 import dev.ravineclaw.rpo.mixin.PathPackResourcesAccessor;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
 import java.lang.ref.WeakReference;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.nio.file.FileSystems;
-import java.nio.file.FileVisitOption;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.stream.Stream;
-import java.util.zip.CRC32C;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import net.fabricmc.loader.api.FabricLoader;
@@ -59,9 +50,7 @@ public final class PackFingerprints {
 			return UNKNOWN;
 		}
 	};
-	private static final Map<Path, FileToken> FILE_TOKENS = new ConcurrentHashMap<>();
-	private static final long RACY_MILLIS = 3000L;
-	private static final Map<String, List<Path>> FAILED_INDEX = new HashMap<>();
+	private static final AtomicInteger NEXT_IMMUTABLE_ID = new AtomicInteger();
 
 	private PackFingerprints() {
 	}
@@ -294,7 +283,7 @@ public final class PackFingerprints {
 	}
 
 	private static Source immutable(final PackResources pack) {
-		int index = IMMUTABLE_IDS.computeIfAbsent(pack.getClass().getName() + "\n" + pack.packId(), key -> IMMUTABLE_IDS.size());
+		int index = IMMUTABLE_IDS.computeIfAbsent(pack.getClass().getName() + "\n" + pack.packId(), key -> NEXT_IMMUTABLE_ID.getAndIncrement());
 		return new ImmutableSource(new WeakReference<>(pack), IMMUTABLE_BASE - index);
 	}
 
@@ -304,14 +293,10 @@ public final class PackFingerprints {
 		long version(PackType type);
 	}
 
-	private record FileToken(long size, long modified, long created, long hashedAt, long token) {
-	}
-
 	private record ImmutableSource(WeakReference<PackResources> pack, long present) implements Source {
 		@Override
 		public void append(final PackType type, final Identifier id, final String path, final LongArrayList out) {
-			PackResources pack = this.pack.get();
-			out.add(pack == null ? UNKNOWN : pack.getResource(type, id) != null ? this.present : ABSENT);
+			out.add(this.pack.get() == null ? UNKNOWN : this.present);
 		}
 
 		@Override
@@ -425,7 +410,8 @@ public final class PackFingerprints {
 				return hashMix(hashStart(), ABSENT);
 			}
 
-			return hashMix(hashString(this.prefix), this.index(zipFile).contentHash());
+			long content = this.index(zipFile).contentHash();
+			return content == UNKNOWN ? UNKNOWN : hashMix(hashString(this.prefix), content);
 		}
 
 		@Override
@@ -444,9 +430,12 @@ public final class PackFingerprints {
 			}
 
 			String name = type.getDirectory() + "/" + path;
-			ZipEntry entry = this.index(zipFile).entry(zipFile, this.prefix.isEmpty() ? name : this.prefix + "/" + name);
+			ZipIndex index = this.index(zipFile);
+			ZipEntry entry = index.entry(zipFile, this.prefix.isEmpty() ? name : this.prefix + "/" + name);
 			if (entry == null) {
 				out.add(ABSENT);
+			} else if (index.isMisleading()) {
+				out.add(index.contentHash());
 			} else if (entry.isDirectory()) {
 				out.add(DIRECTORY);
 			} else {
@@ -457,139 +446,32 @@ public final class PackFingerprints {
 
 	private static final class FolderSource implements Source {
 		private final Path root;
-		private final Map<PackType, Map<String, List<Path>>> indexes = new ConcurrentHashMap<>();
-		private final Map<Path, Long> tokens = new ConcurrentHashMap<>();
+		private final Map<PackType, FolderIndex> indexes = new ConcurrentHashMap<>();
 
 		private FolderSource(final Path root) {
 			this.root = root;
 		}
 
+		private FolderIndex index(final PackType type) {
+			return this.indexes.computeIfAbsent(type, key -> FolderIndex.read(this.root.resolve(key.getDirectory())));
+		}
+
 		@Override
 		public void append(final PackType type, final Identifier id, final String path, final LongArrayList out) {
-			Map<String, List<Path>> index = this.indexes.computeIfAbsent(type, this::walk);
-			if (index == FAILED_INDEX) {
-				out.add(UNKNOWN);
-				return;
-			}
-
-			List<Path> files = index.get(path.toLowerCase(Locale.ROOT));
-			if (files == null) {
+			long[] tokens = this.index(type).tokens(path);
+			if (tokens == null) {
 				out.add(ABSENT);
 				return;
 			}
 
-			for (Path file : files) {
-				out.add(this.token(file));
+			for (long token : tokens) {
+				out.add(token);
 			}
 		}
 
 		@Override
 		public long version(final PackType type) {
-			Map<String, List<Path>> index = this.indexes.computeIfAbsent(type, this::walk);
-			if (index == FAILED_INDEX) {
-				return UNKNOWN;
-			}
-
-			String[] keys = index.keySet().toArray(String[]::new);
-			Arrays.sort(keys);
-			long hash = hashStart();
-			for (String key : keys) {
-				hash = hashMix(hash, hashString(key));
-				for (Path file : index.get(key)) {
-					long token = this.token(file);
-					if (token == UNKNOWN) {
-						return UNKNOWN;
-					}
-
-					hash = hashMix(hash, hashString(file.getFileName().toString()));
-					hash = hashMix(hash, token);
-				}
-			}
-
-			return hash;
-		}
-
-		private long token(final Path file) {
-			return this.tokens.computeIfAbsent(file, FolderSource::cachedHash);
-		}
-
-		private static long cachedHash(final Path file) {
-			BasicFileAttributes attributes;
-			try {
-				attributes = Files.readAttributes(file, BasicFileAttributes.class);
-			} catch (IOException | SecurityException e) {
-				FILE_TOKENS.remove(file);
-				return UNKNOWN;
-			}
-
-			if (attributes.isDirectory()) {
-				return DIRECTORY;
-			}
-
-			long size = attributes.size();
-			long modified = attributes.lastModifiedTime().toMillis();
-			long created = attributes.creationTime().toMillis();
-			FileToken known = FILE_TOKENS.get(file);
-			if (known != null
-				&& known.size() == size
-				&& known.modified() == modified
-				&& known.created() == created
-				&& known.hashedAt() - modified > RACY_MILLIS) {
-				return known.token();
-			}
-
-			long hashedAt = System.currentTimeMillis();
-			long token = hash(file);
-			if (token == UNKNOWN) {
-				FILE_TOKENS.remove(file);
-			} else {
-				FILE_TOKENS.put(file, new FileToken(size, modified, created, hashedAt, token));
-			}
-
-			return token;
-		}
-
-		private Map<String, List<Path>> walk(final PackType type) {
-			Path top = this.root.resolve(type.getDirectory());
-			Map<String, List<Path>> index = new HashMap<>();
-			if (!Files.isDirectory(top)) {
-				return index;
-			}
-
-			try (Stream<Path> files = Files.walk(top, FileVisitOption.FOLLOW_LINKS)) {
-				files.forEach(file -> {
-					if (!file.equals(top)) {
-						String key = top.relativize(file).toString().replace('\\', '/').toLowerCase(Locale.ROOT);
-						index.computeIfAbsent(key, k -> new ArrayList<>(1)).add(file);
-					}
-				});
-			} catch (IOException | UncheckedIOException | SecurityException e) {
-				ResourcePackOptimizer.LOGGER.debug("Couldn't index folder pack {}", this.root, e);
-				return FAILED_INDEX;
-			}
-
-			return index;
-		}
-
-		private static long hash(final Path file) {
-			if (Files.isDirectory(file)) {
-				return DIRECTORY;
-			}
-
-			try (InputStream in = Files.newInputStream(file)) {
-				CRC32C crc = new CRC32C();
-				byte[] buffer = new byte[16384];
-				long size = 0L;
-				int read;
-				while ((read = in.read(buffer)) > 0) {
-					crc.update(buffer, 0, read);
-					size += read;
-				}
-
-				return PackFingerprints.token(crc.getValue(), size);
-			} catch (IOException | SecurityException e) {
-				return UNKNOWN;
-			}
+			return this.index(type).version();
 		}
 	}
 }

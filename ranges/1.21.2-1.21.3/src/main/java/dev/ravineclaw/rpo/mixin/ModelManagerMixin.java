@@ -4,10 +4,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.ravineclaw.rpo.InputRecording;
 import dev.ravineclaw.rpo.ListenerReuse;
+import dev.ravineclaw.rpo.MeshFootprint;
 import dev.ravineclaw.rpo.ParsedModels;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
+import java.lang.ref.SoftReference;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -30,6 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ModelManager.class)
+<<<<<<< mine
 public abstract class ModelManagerMixin {
 	@Shadow
 	@Final
@@ -37,6 +40,9 @@ public abstract class ModelManagerMixin {
 	@Shadow
 	private int maxMipmapLevels;
 
+=======
+public abstract class ModelManagerMixin implements ParsedModels.Holder {
+>>>>>>> v1.5-26.2
 	@Unique
 	private volatile @Nullable InputRecording rpo$applied;
 	@Unique
@@ -46,7 +52,7 @@ public abstract class ModelManagerMixin {
 	@Unique
 	private volatile boolean rpo$runVanilla;
 	@Unique
-	private volatile @Nullable ParsedModels rpo$appliedParsed;
+	private volatile @Nullable SoftReference<ParsedModels> rpo$appliedParsed;
 	@Unique
 	private volatile @Nullable ParsedModels rpo$reuseParsed;
 	@Unique
@@ -76,11 +82,17 @@ public abstract class ModelManagerMixin {
 			return;
 		}
 
+		MeshFootprint.compare(manager, taskExecutor);
 		ModelManager self = (ModelManager)(Object)this;
 		Map<ResourceLocation, CompletableFuture<AtlasSet.StitchResult>> atlasFutures = this.atlases.scheduleLoad(manager, this.maxMipmapLevels, taskExecutor);
 		InputRecording applied = this.rpo$applied;
+<<<<<<< mine
 		ParsedModels parsed = this.rpo$appliedParsed;
 		cir.setReturnValue(ListenerReuse.inputsMatch(applied, manager, taskExecutor).thenCompose(same -> {
+=======
+		ParsedModels parsed = this.rpo$parsedModels();
+		cir.setReturnValue(ListenerReuse.inputsMatch(applied, currentReload, taskExecutor).thenCompose(same -> {
+>>>>>>> v1.5-26.2
 			if (!same) {
 				return CompletableFuture.completedFuture(Boolean.FALSE);
 			}
@@ -169,6 +181,12 @@ public abstract class ModelManagerMixin {
 		return result;
 	}
 
+	@Override
+	public @Nullable ParsedModels rpo$parsedModels() {
+		SoftReference<ParsedModels> parsed = this.rpo$appliedParsed;
+		return parsed != null ? parsed.get() : null;
+	}
+
 	@Inject(method = "apply", at = @At("HEAD"))
 	private void rpo$forgetApplied(final CallbackInfo ci) {
 		this.rpo$applied = null;
@@ -178,7 +196,12 @@ public abstract class ModelManagerMixin {
 	@Inject(method = "apply", at = @At("RETURN"))
 	private void rpo$rememberApplied(final CallbackInfo ci) {
 		this.rpo$applied = this.rpo$pending;
+<<<<<<< mine
 		this.rpo$appliedParsed = this.rpo$pending != null ? ParsedModels.of(this.rpo$pendingModels, this.rpo$pendingBlockStates) : null;
+=======
+		ParsedModels parsed = this.rpo$pending != null ? ParsedModels.of(this.rpo$pendingModels, this.rpo$pendingBlockStates, this.rpo$pendingItems) : null;
+		this.rpo$appliedParsed = parsed != null ? new SoftReference<>(parsed) : null;
+>>>>>>> v1.5-26.2
 		this.rpo$pending = null;
 		this.rpo$pendingModels = null;
 		this.rpo$pendingBlockStates = null;

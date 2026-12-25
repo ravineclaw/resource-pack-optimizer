@@ -9,11 +9,17 @@
 		"CompilationCacheMixin",
 		"CompositePackResourcesAccessor",
 		"CompiledSectionMeshMixin",
+		"DownloadedPackSourceMixin",
 		"FilePackResourcesMixin",
 		"FileResourcesSupplierAccessor",
 		"FontAccessor",
 		"FontManagerMixin",
+<<<<<<< mine
 		"GameRendererReloadMixin",
+=======
+		"FontSetMixin",
+		"GuiMixin",
+>>>>>>> v1.5-26.2
 		"HttpUtilMixin",
 		"I18nInvoker",
 		"LanguageManagerMixin",
@@ -44,8 +50,17 @@
 		"SpriteLoaderMixin",
 		"TextureAtlasAccessor",
 		"TextureAtlasMixin",
+<<<<<<< mine
 		"TextureManagerMixin",
 		"VanillaPackResourcesMixin"
+=======
+		"TextureAtlasSpriteAccessor",
+		"TextureAtlasSpriteMixin",
+		"TextureManagerMixin",
+		"TextureSlotValueAccessor",
+		"VanillaPackResourcesMixin",
+		"ViewAreaMixin"
+>>>>>>> v1.5-26.2
 	],
 	"injectors": {
 		"defaultRequire": 1

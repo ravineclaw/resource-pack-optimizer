@@ -6,10 +6,20 @@
 	"client": [
 		"ColorMapListenerMixin",
 		"CompositePackResourcesAccessor",
+<<<<<<< mine
+=======
+		"CompiledSectionMeshMixin",
+		"DownloadedPackSourceMixin",
+>>>>>>> v1.5-26.2
 		"FilePackResourcesMixin",
 		"FileResourcesSupplierAccessor",
 		"FontManagerMixin",
+<<<<<<< mine
 		"GameRendererReloadMixin",
+=======
+		"FontSetMixin",
+		"GuiMixin",
+>>>>>>> v1.5-26.2
 		"HttpUtilMixin",
 		"I18nAccessor",
 		"LanguageManagerMixin",
@@ -37,8 +47,17 @@
 		"StitchResultAccessor",
 		"TextureAtlasAccessor",
 		"TextureAtlasMixin",
+<<<<<<< mine
 		"TextureManagerMixin",
 		"VanillaPackResourcesMixin"
+=======
+		"TextureAtlasSpriteAccessor",
+		"TextureAtlasSpriteMixin",
+		"TextureManagerMixin",
+		"TextureSlotValueAccessor",
+		"VanillaPackResourcesMixin",
+		"ViewAreaMixin"
+>>>>>>> v1.5-26.2
 	],
 	"injectors": {
 		"defaultRequire": 1

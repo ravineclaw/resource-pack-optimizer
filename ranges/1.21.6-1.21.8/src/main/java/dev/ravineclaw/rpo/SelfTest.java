@@ -3,18 +3,25 @@ package dev.ravineclaw.rpo;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.ravineclaw.rpo.mixin.TextureAtlasAccessor;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,6 +31,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.repository.PackRepository;
+import net.minecraft.server.packs.resources.SimpleReloadInstance;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameRules;
@@ -51,7 +59,10 @@ public final class SelfTest {
 			return;
 		}
 
-		Configurator.setLevel("net.minecraft.server.packs.resources.ReloadableResourceManager", Level.DEBUG);
+		if (!FabricLoader.getInstance().isModLoaded("modernfix")) {
+			Configurator.setLevel("net.minecraft.server.packs.resources.ReloadableResourceManager", Level.DEBUG);
+		}
+
 		Thread thread = new Thread(SelfTest::run, "RPO self-test");
 		thread.setDaemon(true);
 		thread.start();
@@ -61,11 +72,17 @@ public final class SelfTest {
 		try {
 			long start = System.nanoTime();
 			Minecraft minecraft = waitFor(Minecraft::getInstance);
+<<<<<<< mine
 			waitUntil(minecraft, () -> minecraft.getOverlay() == null && BackgroundReload.current() == null && minecraft.screen instanceof TitleScreen);
 			log("startup until title screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
+=======
+			waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null && minecraft.gui.screen() != null);
+			log("startup until first screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
+>>>>>>> v1.5-26.2
 			ReloadTimeline.log("startup reload");
+			reachTitleScreen(minecraft);
 
-			if (!RpoSettings.mixinsDisabled()) {
+			if (!RpoSettings.mixinsDisabled() && !Boolean.getBoolean("rpo.selftest.noaudit")) {
 				CompletableFuture.runAsync(() -> MixinEnvironment.getCurrentEnvironment().audit(), minecraft).join();
 				log("mixin audit passed");
 			}
@@ -97,8 +114,12 @@ public final class SelfTest {
 			log("dumped atlases to {}", dumpDir);
 
 			if (minecraft.level != null) {
+<<<<<<< mine
 				CompletableFuture.runAsync(() -> PauseScreen.disconnectFromWorld(minecraft, ClientLevel.DEFAULT_QUIT_MESSAGE), minecraft).join();
 				waitUntil(minecraft, () -> minecraft.level == null);
+=======
+				disconnectDuringReload(minecraft);
+>>>>>>> v1.5-26.2
 			}
 
 			SpriteDiskCache.flush();
@@ -111,6 +132,28 @@ public final class SelfTest {
 				minecraft.execute(minecraft::stop);
 			}
 		}
+	}
+
+	private static void reachTitleScreen(final Minecraft minecraft) throws InterruptedException {
+		for (int i = 0; i < 20; i++) {
+			String shown = CompletableFuture.supplyAsync(() -> {
+				if (minecraft.gui.screen() instanceof TitleScreen) {
+					return null;
+				}
+
+				String name = minecraft.gui.screen() == null ? "no screen" : minecraft.gui.screen().getClass().getName();
+				minecraft.gui.setScreen(new TitleScreen());
+				return name;
+			}, minecraft).join();
+			if (shown == null) {
+				return;
+			}
+
+			log("{} is shown instead of the title screen, skipping it", shown);
+			Thread.sleep(250L);
+		}
+
+		throw new IllegalStateException("The title screen never appeared");
 	}
 
 	private static void inWorld(final Minecraft minecraft) throws Exception {
@@ -168,6 +211,7 @@ public final class SelfTest {
 		checkSpriteFinders(minecraft);
 		folderProbe(minecraft);
 		checkSpriteFinders(minecraft);
+		chunkProbe(minecraft);
 
 		int mipmaps = minecraft.options.mipmapLevels().get();
 		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
@@ -279,6 +323,121 @@ public final class SelfTest {
 		log("folder probe removed: block atlas rebuilt = {} (expected true)", !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS));
 		reload(minecraft, "world folder probe unchanged", true);
 		log("folder probe unchanged: block atlas rebuilt = {} (expected false)", !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS));
+	}
+
+	private static void chunkProbe(final Minecraft minecraft) throws Exception {
+		Path pack = minecraft.getResourcePackDirectory().resolve("rpo-probe");
+		Files.createDirectories(pack);
+		Files.writeString(pack.resolve("pack.mcmeta"), "{\"pack\":{\"description\":\"\",\"pack_format\":34,\"supported_formats\":[34,999],\"min_format\":34,\"max_format\":999}}");
+		PackRepository repository = minecraft.getResourcePackRepository();
+		List<String> selected = CompletableFuture.supplyAsync(() -> {
+			repository.reload();
+			List<String> before = new ArrayList<>(repository.getSelectedIds());
+			List<String> after = new ArrayList<>(before);
+			after.remove("file/rpo-probe");
+			after.add("file/rpo-probe");
+			repository.setSelected(after);
+			return before;
+		}, minecraft).join();
+		reload(minecraft, "empty probe pack added", true);
+		log("CHUNKS {}: empty pack kept {} (expected true)", ReloadChanges.wereChunksKept() ? "OK" : "WRONG", ReloadChanges.wereChunksKept());
+		Path textures = pack.resolve("assets/minecraft/textures");
+		probe(minecraft, "item texture", textures.resolve("item/rpo_selftest_item.png"), image(0xFF2060FF, 0xFF2060FF), true);
+		int size = spriteSize(minecraft, "block/stone");
+		Path stone = textures.resolve("block/stone.png");
+		probe(minecraft, "recolored stone", stone, image(size, 0xFFFF40C0, 0xFFFF40C0), true);
+		probe(minecraft, "stone with a hole", stone, image(size, 0xFFFF40C0, 0x00000000), false);
+		probe(minecraft, "larger stone", stone, image(size * 2, 0xFF40FF40, 0xFF40FF40), false);
+		Path model = pack.resolve("assets/minecraft/models/block/stone.json");
+		byte[] json = "{\"parent\":\"minecraft:block/cube_all\",\"textures\":{\"all\":\"minecraft:block/dirt\"}}".getBytes(StandardCharsets.UTF_8);
+		probe(minecraft, "stone model", model, json, false);
+		Path itemModel = pack.resolve("assets/minecraft/models/item/rpo_selftest_item.json");
+		probe(minecraft, "item model", itemModel, "{\"parent\":\"minecraft:item/generated\"}".getBytes(StandardCharsets.UTF_8), true);
+		CompletableFuture.runAsync(() -> repository.setSelected(selected), minecraft).join();
+		reload(minecraft, "probe pack removed", true);
+	}
+
+	private static void probe(final Minecraft minecraft, final String label, final Path file, final byte[] content, final boolean keep) throws Exception {
+		byte[] original = Files.exists(file) ? Files.readAllBytes(file) : null;
+		Files.createDirectories(file.getParent());
+		Files.write(file, content);
+		try {
+			probeReload(minecraft, label + " added", keep);
+		} finally {
+			if (original != null) {
+				Files.write(file, original);
+			} else {
+				Files.deleteIfExists(file);
+			}
+		}
+
+		probeReload(minecraft, label + " removed", keep);
+	}
+
+	private static void probeReload(final Minecraft minecraft, final String label, final boolean keep) throws Exception {
+		reload(minecraft, label, true);
+		boolean kept = ReloadChanges.wereChunksKept();
+		String shot = System.getProperty("rpo.selftest.tag", "run") + "-probe-" + label.replace(' ', '-');
+		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
+		CompletableFuture.runAsync(minecraft.levelExtractor::allChanged, minecraft).join();
+		waitForChunks(minecraft, 60_000L);
+		Thread.sleep(2_500L);
+		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
+		log(
+			"CHUNKS {}: {} kept {} (expected {}), differs from a full rebuild in {}% of pixels (expected < 1)",
+			kept == keep ? "OK" : "WRONG",
+			label,
+			kept,
+			keep,
+			differingPercent(minecraft, shot, shot + "-rebuilt")
+		);
+	}
+
+	private static int spriteSize(final Minecraft minecraft, final String name) {
+		return CompletableFuture.supplyAsync(
+			() -> minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(Identifier.withDefaultNamespace(name)).contents().width(), minecraft
+		).join();
+	}
+
+	private static byte[] image(final int color, final int corner) throws Exception {
+		return image(16, color, corner);
+	}
+
+	private static byte[] image(final int size, final int color, final int corner) throws Exception {
+		Path file = Files.createTempFile("rpo-selftest", ".png");
+		try (NativeImage image = new NativeImage(size, size, false)) {
+			image.fillRect(0, 0, size, size, color);
+			image.fillRect(0, 0, size / 4, size / 4, corner);
+			image.writeToFile(file);
+			return Files.readAllBytes(file);
+		} finally {
+			Files.deleteIfExists(file);
+		}
+	}
+
+	private static void disconnectDuringReload(final Minecraft minecraft) throws InterruptedException {
+		CompletableFuture.runAsync(() -> {
+			minecraft.reloadResourcePacks();
+			try {
+				Thread.sleep(1_000L);
+			} catch (InterruptedException e) {
+				Thread.currentThread().interrupt();
+			}
+
+			minecraft.disconnectWithSavingScreen();
+		}, minecraft).join();
+		waitUntil(minecraft, () -> minecraft.level == null);
+		long start = System.nanoTime();
+		boolean done = false;
+		while (!done && System.nanoTime() - start < 30_000_000_000L) {
+			done = CompletableFuture.supplyAsync(() -> minecraft.gui.overlay() == null && BackgroundReload.current() == null, minecraft).join();
+			Thread.sleep(20L);
+		}
+
+		log("DISCONNECT {}: the reload that was running while disconnecting finished: {}", done ? "OK" : "WRONG", done);
+		if (done) {
+			reload(minecraft, "reload after disconnecting", false);
+		}
 	}
 
 	private static void moveDuringHandoff(final Minecraft minecraft, final int mipmaps) throws InterruptedException {
@@ -489,8 +648,61 @@ public final class SelfTest {
 		return value;
 	}
 
+	private static String reloadState(final Object overlay) {
+		try {
+			Field reload = LoadingOverlay.class.getDeclaredField("reload");
+			reload.setAccessible(true);
+			Object instance = reload.get(overlay);
+			Class<?> type = instance.getClass();
+			while (type != SimpleReloadInstance.class) {
+				type = type.getSuperclass();
+			}
+
+			StringBuilder out = new StringBuilder(instance.getClass().getSimpleName());
+			for (String name : List.of("listenerCount", "preparingListeners", "allPreparations", "allDone", "startedTasks", "finishedTasks", "startedReloads", "finishedReloads")) {
+				Field field = type.getDeclaredField(name);
+				field.setAccessible(true);
+				out.append(", ").append(name).append(" ").append(field.get(instance));
+			}
+
+			return out.toString();
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			return e.toString();
+		}
+	}
+
 	private static void waitUntil(final Minecraft minecraft, final Supplier<Boolean> condition) throws InterruptedException {
-		while (!CompletableFuture.supplyAsync(condition, minecraft).join()) {
+		long start = System.nanoTime();
+		long nextReport = start + 20_000_000_000L;
+		while (true) {
+			try {
+				if (CompletableFuture.supplyAsync(condition, minecraft).get(5L, TimeUnit.SECONDS)) {
+					return;
+				}
+			} catch (TimeoutException e) {
+				log("a main thread task didn't run within 5 s, {} tasks waiting, sending it again", minecraft.getPendingTasksCount());
+			} catch (ExecutionException e) {
+				throw new IllegalStateException(e.getCause());
+			}
+
+			if (System.nanoTime() > nextReport) {
+				nextReport = System.nanoTime() + 20_000_000_000L;
+				LoadingOverlay background = BackgroundReload.current();
+				log(
+					"still waiting after {} s: overlay {}, background reload {}, screen {}, {} tasks waiting, unfinished: {}",
+					(System.nanoTime() - start) / 1_000_000_000L,
+					minecraft.gui.overlay(),
+					background,
+					minecraft.gui.screen(),
+					minecraft.getPendingTasksCount(),
+					ReloadTimeline.unfinished()
+				);
+				log("reload state: {}", reloadState(background != null ? background : minecraft.gui.overlay()));
+				if (System.nanoTime() - start > 90_000_000_000L) {
+					throw new IllegalStateException("Gave up waiting");
+				}
+			}
+
 			Thread.sleep(5L);
 		}
 	}

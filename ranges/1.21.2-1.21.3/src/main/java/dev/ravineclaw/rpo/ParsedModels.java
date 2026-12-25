@@ -10,6 +10,10 @@ import org.jetbrains.annotations.Nullable;
 public record ParsedModels(
 	Map<ResourceLocation, UnbakedModel> models, BlockStateModelLoader.LoadedModels blockStates
 ) {
+	public interface Holder {
+		@Nullable ParsedModels rpo$parsedModels();
+	}
+
 	public static @Nullable ParsedModels of(
 		final @Nullable CompletableFuture<Map<ResourceLocation, UnbakedModel>> models,
 		final @Nullable CompletableFuture<BlockStateModelLoader.LoadedModels> blockStates

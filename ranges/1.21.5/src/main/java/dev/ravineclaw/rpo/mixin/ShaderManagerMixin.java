@@ -1,5 +1,11 @@
 package dev.ravineclaw.rpo.mixin;
 
+<<<<<<< mine
+=======
+import dev.ravineclaw.rpo.PostChainReset;
+import dev.ravineclaw.rpo.ReloadOrigin;
+import dev.ravineclaw.rpo.ResourcePackOptimizer;
+>>>>>>> v1.5-26.2
 import dev.ravineclaw.rpo.RpoSettings;
 import net.minecraft.client.renderer.ShaderManager;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -26,7 +32,7 @@ public abstract class ShaderManagerMixin {
 		this.rpo$lastConfigs = null;
 		boolean same;
 		try {
-			same = last != null && last.equals(preparations);
+			same = last != null && !ReloadOrigin.everything() && last.equals(preparations);
 		} catch (RuntimeException e) {
 			same = false;
 		}

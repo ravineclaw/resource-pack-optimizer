@@ -16,7 +16,7 @@ public final class ListenerReuse {
 		final @Nullable InputRecording previous, final ResourceManager manager, final Executor executor
 	) {
 		if (previous == null) {
-			return CompletableFuture.completedFuture(Boolean.FALSE);
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
 		}
 
 		return CompletableFuture.supplyAsync(() -> previous.matches(manager), executor).exceptionally(t -> Boolean.FALSE);
@@ -29,7 +29,7 @@ public final class ListenerReuse {
 		final Executor executor
 	) {
 		if (previous == null) {
-			return CompletableFuture.completedFuture(Boolean.FALSE);
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
 		}
 
 		return CompletableFuture.supplyAsync(() -> previous.matches(manager), executor).thenCompose(same -> {

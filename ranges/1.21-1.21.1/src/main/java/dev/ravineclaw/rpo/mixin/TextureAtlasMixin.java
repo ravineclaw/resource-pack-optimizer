@@ -3,11 +3,18 @@ package dev.ravineclaw.rpo.mixin;
 import dev.ravineclaw.rpo.AtlasBuilder;
 import dev.ravineclaw.rpo.AtlasReuse;
 import dev.ravineclaw.rpo.AtlasStaging;
+import dev.ravineclaw.rpo.BlockTextures;
 import dev.ravineclaw.rpo.FramePump;
 import dev.ravineclaw.rpo.ModCompat;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
+<<<<<<< mine
+=======
+import dev.ravineclaw.rpo.SpriteSuccessor;
+import dev.ravineclaw.rpo.StableAtlas;
+import dev.ravineclaw.rpo.TerrainHandoff;
+>>>>>>> v1.5-26.2
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -73,12 +80,19 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 		}
 
 		AtlasReuse.uploadStarted(this.location);
+<<<<<<< mine
 		AtlasStaging.Staged staged = AtlasStaging.take(
 			this.location, preparations.regions(), preparations.width(), preparations.height(), preparations.mipLevel()
 		);
+=======
+		this.rpo$linkSprites(preparations);
+
+		AtlasStaging.Staged staged = AtlasStaging.take(this.location, preparations);
+>>>>>>> v1.5-26.2
 		if (staged != null) {
 			if (this.rpo$swapIn(staged, preparations)) {
 				AtlasReuse.uploadFinished(this.location, preparations);
+				this.rpo$rememberPositions(preparations);
 				ci.cancel();
 				return;
 			}
@@ -128,11 +142,56 @@ public abstract class TextureAtlasMixin extends AbstractTexture {
 		return true;
 	}
 
+<<<<<<< mine
 	@Inject(
 		method = "upload",
 		at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/TextureUtil;prepareImage(IIII)V", shift = At.Shift.AFTER)
 	)
 	private void rpo$uploadPrebuilt(final SpriteLoader.Preparations preparations, final CallbackInfo ci) {
+=======
+	@Unique
+	@SuppressWarnings("deprecation")
+	private void rpo$rememberPositions(final SpriteLoader.Preparations preparations) {
+		if (this.location.equals(TextureAtlas.LOCATION_BLOCKS)) {
+			StableAtlas.uploaded(preparations);
+			BlockTextures.blocksUploaded(preparations.regions());
+		} else if (this.location.equals(TextureAtlas.LOCATION_ITEMS)) {
+			BlockTextures.itemsUploaded(preparations.regions());
+		}
+	}
+
+	@Unique
+	@SuppressWarnings("deprecation")
+	private void rpo$linkSprites(final SpriteLoader.Preparations preparations) {
+		if (!this.location.equals(TextureAtlas.LOCATION_BLOCKS)) {
+			return;
+		}
+
+		for (Map.Entry<Identifier, TextureAtlasSprite> entry : this.texturesByName.entrySet()) {
+			TextureAtlasSprite next = preparations.regions().get(entry.getKey());
+			if (next != null && next != entry.getValue()) {
+				((SpriteSuccessor)entry.getValue()).rpo$setSuccessor(next);
+			}
+		}
+	}
+
+	@Inject(method = "upload", at = @At("RETURN"))
+	private void rpo$rememberUpload(final SpriteLoader.Preparations preparations, final CallbackInfo ci) {
+		this.rpo$rememberPositions(preparations);
+		if (RpoSettings.active()) {
+			AtlasReuse.uploadFinished(this.location, preparations);
+		}
+	}
+
+	@Inject(method = "close", at = @At("HEAD"))
+	private void rpo$forget(final CallbackInfo ci) {
+		AtlasReuse.forget(this.location);
+		AtlasStaging.discard(this.location);
+	}
+
+	@Inject(method = "uploadInitialContents", at = @At("HEAD"), cancellable = true)
+	private void rpo$uploadPrebuilt(final CallbackInfo ci) {
+>>>>>>> v1.5-26.2
 		AtlasBuilder.Built built = this.rpo$prebuilt;
 		this.rpo$prebuilt = null;
 		if (built == null) {

@@ -1,5 +1,6 @@
 package dev.ravineclaw.rpo;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import org.jspecify.annotations.Nullable;
@@ -47,5 +48,9 @@ public final class BackgroundReload {
 		if (overlay != null) {
 			overlay.extractRenderState(graphics, 0, 0, a);
 		}
+	}
+
+	public static boolean isReloading() {
+		return current() != null || Minecraft.getInstance().gui.overlay() != null;
 	}
 }

@@ -23,7 +23,7 @@ public final class MergedCalls {
 	}
 
 	public static void capture(final String className, final ClassNode node) {
-		if (!ReuseGuard.checksSingleMethods(className)) {
+		if (SkippedMethods.of(className) == null) {
 			return;
 		}
 

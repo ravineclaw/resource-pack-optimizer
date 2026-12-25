@@ -11,6 +11,10 @@ import org.jspecify.annotations.Nullable;
 public record ParsedModels(
 	Map<ResourceLocation, BlockModel> models, Map<ResourceLocation, List<BlockStateModelLoader.LoadedJson>> blockStates
 ) {
+	public interface Holder {
+		@Nullable ParsedModels rpo$parsedModels();
+	}
+
 	public static @Nullable ParsedModels of(
 		final @Nullable CompletableFuture<Map<ResourceLocation, BlockModel>> models,
 		final @Nullable CompletableFuture<Map<ResourceLocation, List<BlockStateModelLoader.LoadedJson>>> blockStates

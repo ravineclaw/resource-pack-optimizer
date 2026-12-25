@@ -1,6 +1,5 @@
 package dev.ravineclaw.rpo;
 
-import dev.ravineclaw.rpo.mixin.TextureSlotValueAccessor;
 import java.util.ArrayDeque;
 import java.util.Collections;
 import java.util.Deque;
@@ -14,6 +13,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.UnbakedModel;
+import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.Util;
@@ -129,9 +129,10 @@ public final class MeshFootprint {
 			}
 
 			for (Object contents : model.textureSlots().values().values()) {
-				if (contents instanceof TextureSlotValueAccessor value) {
-					textures.add(value.rpo$getMaterial().sprite());
-				} else if (!contents.getClass().getName().endsWith("$Reference")) {
+				Identifier texture = SlotTexture.of(contents);
+				if (texture != null) {
+					textures.add(texture);
+				} else if (contents.getClass().getNestHost() != TextureSlots.class) {
 					return null;
 				}
 			}

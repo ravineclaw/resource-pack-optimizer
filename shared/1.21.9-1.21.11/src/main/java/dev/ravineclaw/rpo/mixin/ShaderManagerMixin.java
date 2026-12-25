@@ -1,6 +1,7 @@
 package dev.ravineclaw.rpo.mixin;
 
 import dev.ravineclaw.rpo.PostChainReset;
+import dev.ravineclaw.rpo.ReloadOrigin;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.lang.reflect.Field;
@@ -29,7 +30,7 @@ public abstract class ShaderManagerMixin {
 		this.rpo$lastConfigs = null;
 		boolean same;
 		try {
-			same = last != null && last.equals(preparations);
+			same = last != null && !ReloadOrigin.everything() && last.equals(preparations);
 		} catch (RuntimeException e) {
 			same = false;
 		}

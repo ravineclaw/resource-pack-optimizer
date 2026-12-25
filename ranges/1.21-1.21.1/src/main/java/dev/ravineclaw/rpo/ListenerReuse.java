@@ -16,7 +16,7 @@ public final class ListenerReuse {
 		final @Nullable InputRecording previous, final ResourceManager manager, final Executor executor
 	) {
 		if (previous == null) {
-			return CompletableFuture.completedFuture(Boolean.FALSE);
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
 		}
 
 		return CompletableFuture.supplyAsync(() -> previous.matches(manager), executor).exceptionally(t -> Boolean.FALSE);
@@ -28,7 +28,15 @@ public final class ListenerReuse {
 		final Executor executor,
 		final Collection<CompletableFuture<AtlasSet.StitchResult>> atlases
 	) {
+<<<<<<< mine
 		return inputsMatch(previous, manager, executor).thenCompose(same -> {
+=======
+		if (previous == null) {
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
+		}
+
+		return CompletableFuture.supplyAsync(() -> previous.matches(currentReload.resourceManager()), executor).thenCompose(same -> {
+>>>>>>> v1.5-26.2
 			if (!same) {
 				return CompletableFuture.completedFuture(Boolean.FALSE);
 			}

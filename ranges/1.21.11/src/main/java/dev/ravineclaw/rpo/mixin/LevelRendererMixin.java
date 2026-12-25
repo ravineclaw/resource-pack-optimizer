@@ -4,6 +4,7 @@ import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
+import dev.ravineclaw.rpo.StableAtlas;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
@@ -48,14 +49,23 @@ public abstract class LevelRendererMixin {
 			&& this.viewArea != null
 			&& this.sectionRenderDispatcher != null
 			&& ReloadChanges.isFinishingReload()
+			&& !TerrainHandoff.active()
 			&& ReloadChanges.meshInputsUnchanged()
 			&& ReuseGuard.untouched("chunk meshes", ReuseGuard.CHUNKS)) {
 			ResourcePackOptimizer.LOGGER.debug("Nothing chunk meshes depend on changed; keeping the built chunks");
+			TerrainHandoff.withdraw();
+			this.cloudRenderer.markForRebuild();
+			StableAtlas.meshesRebuilt();
+			ReloadChanges.chunksKept();
 			ci.cancel();
 			return;
 		}
 
 		TerrainHandoff.request(RpoSettings.active() && ReloadChanges.isFinishingReload());
+		if (!TerrainHandoff.requested()) {
+			StableAtlas.meshesRebuilt();
+		}
+
 		ClientLevel current = this.level;
 		SectionRenderDispatcher sections = this.sectionRenderDispatcher;
 		ViewArea area = this.viewArea;

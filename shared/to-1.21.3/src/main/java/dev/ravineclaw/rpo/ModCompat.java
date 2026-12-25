@@ -6,6 +6,7 @@ import java.lang.reflect.Modifier;
 import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -47,6 +48,7 @@ public final class ModCompat {
 					"hookModelDiscovery",
 					"hookBlockStateModelLoading",
 					"hookModels",
+					"hookItemModels",
 					"hookBlockStateModels",
 					"hookModelCollect",
 					"hookModelBaking",
@@ -125,9 +127,21 @@ public final class ModCompat {
 			"net.irisshaders.iris.mixin.fabulous.MixinDisableFabulousGraphics",
 			new Rule(Set.of("disableFabulousGraphicsOnResourceReload", "disableFabulousGraphicsOnLevelRendererReload"), () -> true)
 		),
+<<<<<<< mine
 		Map.entry("me.flashyreese.mods.sodiumextra.mixin.animation.MixinSpriteAtlasTexture", new Rule(Set.of("tickAnimatedSprites"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.texture.TextureAtlasAccessor", new Rule(Set.of(), Set.of("getWidth", "getHeight"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.model.TextureAtlasSpriteMixin", new Rule(Set.of(), Set.of("uvShrinkRatio"), () -> true)),
+=======
+		Map.entry(
+			"me.flashyreese.mods.sodiumextra.mixin.animation.MixinTextureAtlas",
+			new Rule(Set.of("cycleAnimationFrames", "upload"), () -> sodiumExtraSetSprite() != null)
+		),
+		Map.entry(
+			"org.embeddedt.modernfix.common.mixin.perf.faster_texture_stitching.StitcherMixin",
+			new Rule(Set.of("stitchFast", "gatherSpritesFast"), () -> true)
+		),
+		Map.entry("ca.fxco.moreculling.mixin.models.cullshape.ModelManager_cullShapeMixin", new Rule(Set.of("enableModelShape"), () -> true)),
+>>>>>>> v1.5-26.2
 		Map.entry("net.irisshaders.iris.mixin.MixinLevelRenderer_SkipRendering", new Rule(Set.of("skipRenderEntities"), () -> true))
 	);
 
@@ -275,6 +289,14 @@ public final class ModCompat {
 		}
 
 		return found;
+	}
+
+	public static boolean packFilesCanChange() {
+		return PackInterceptors.PRESENT;
+	}
+
+	private static final class PackInterceptors {
+		private static final boolean PRESENT = !FabricLoader.getInstance().getEntrypointContainers("libjf:resource_pack_interceptor", Object.class).isEmpty();
 	}
 
 	private static boolean noModelPlugins() throws ReflectiveOperationException {

@@ -1,5 +1,6 @@
 package dev.ravineclaw.rpo.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.ravineclaw.rpo.BackgroundReload;
@@ -7,7 +8,6 @@ import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.util.Optional;
 import java.util.function.Consumer;
-import java.util.function.IntSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.LoadingOverlay;
@@ -20,10 +20,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LoadingOverlay.class)
@@ -44,17 +41,17 @@ public abstract class LoadingOverlayMixin {
 	@Shadow
 	private long fadeInStart;
 
-	@ModifyConstant(method = "render", constant = @Constant(floatValue = 1000.0F))
+	@ModifyExpressionValue(method = "render", at = @At(value = "CONSTANT", args = "floatValue=1000.0"), require = 0)
 	private float rpo$noFadeOut(final float original) {
 		return RpoSettings.active() ? 1.0F : original;
 	}
 
-	@ModifyConstant(method = "render", constant = @Constant(floatValue = 500.0F))
+	@ModifyExpressionValue(method = "render", at = @At(value = "CONSTANT", args = "floatValue=500.0"), require = 0)
 	private float rpo$noFadeIn(final float original) {
 		return RpoSettings.active() ? 1.0F : original;
 	}
 
-	@ModifyConstant(method = "isReadyToFadeOut", constant = @Constant(longValue = 1000L))
+	@ModifyExpressionValue(method = "isReadyToFadeOut", at = @At(value = "CONSTANT", args = "longValue=1000"), require = 0)
 	private long rpo$noMinimumDuration(final long original) {
 		return RpoSettings.active() ? 0L : original;
 	}
@@ -78,9 +75,9 @@ public abstract class LoadingOverlayMixin {
 		}
 	}
 
-	@Redirect(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"))
-	private int rpo$blackBackground(final IntSupplier brandBackground) {
-		return RpoSettings.active() ? ARGB.color(255, 0, 0, 0) : brandBackground.getAsInt();
+	@ModifyExpressionValue(method = "render", at = @At(value = "INVOKE", target = "Ljava/util/function/IntSupplier;getAsInt()I"), require = 0)
+	private int rpo$blackBackground(final int brandBackground) {
+		return RpoSettings.active() ? ARGB.color(255, 0, 0, 0) : brandBackground;
 	}
 
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true)

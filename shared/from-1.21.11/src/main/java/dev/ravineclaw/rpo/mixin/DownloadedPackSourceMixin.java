@@ -4,11 +4,9 @@ import dev.ravineclaw.rpo.BackgroundReload;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.util.List;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.server.DownloadedPackSource;
 import net.minecraft.client.resources.server.PackReloadConfig;
 import org.jspecify.annotations.Nullable;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -18,9 +16,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(DownloadedPackSource.class)
 public abstract class DownloadedPackSourceMixin {
-	@Shadow
-	@Final
-	private Minecraft minecraft;
 	@Shadow
 	private PackReloadConfig.@Nullable Callbacks pendingReload;
 	@Unique
@@ -35,8 +30,7 @@ public abstract class DownloadedPackSourceMixin {
 			&& !wanted.isEmpty()
 			&& wanted.equals(this.rpo$loaded)
 			&& this.pendingReload == null
-			&& this.minecraft.gui.overlay() == null
-			&& BackgroundReload.current() == null) {
+			&& !BackgroundReload.isReloading()) {
 			ResourcePackOptimizer.LOGGER.debug("The server sent the packs that are already loaded, keeping them");
 			callbacks.onSuccess();
 			ci.cancel();

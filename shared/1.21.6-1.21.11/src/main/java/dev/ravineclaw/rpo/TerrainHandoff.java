@@ -71,7 +71,7 @@ public final class TerrainHandoff {
 	}
 
 	public static boolean offer(final GpuTexture oldTexture, final GpuTextureView oldView) {
-		if (!RpoSettings.active() || epoch != null || Minecraft.getInstance().level == null || !ReuseGuard.untouched("chunk meshes until rebuilt", CLASSES)) {
+		if (!RpoSettings.active() || epoch != null || Minecraft.getInstance().level == null || !ReuseGuard.wholeClassesUntouched("chunk meshes until rebuilt", CLASSES)) {
 			return false;
 		}
 
@@ -83,7 +83,13 @@ public final class TerrainHandoff {
 	}
 
 	public static void request(final boolean reload) {
-		requested = reload && RpoSettings.active() && (offeredView != null || epoch != null);
+		requested = reload && RpoSettings.active() && (offeredView != null || epoch != null || sameAtlas());
+	}
+
+	private static boolean sameAtlas() {
+		return ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS)
+			&& Minecraft.getInstance().level != null
+			&& ReuseGuard.wholeClassesUntouched("chunk meshes until rebuilt", CLASSES);
 	}
 
 	public static boolean start(final SectionRenderDispatcher sections, final ViewArea viewArea) {
@@ -111,7 +117,7 @@ public final class TerrainHandoff {
 			return true;
 		}
 
-		if (offeredView == null || offeredTexture == null) {
+		if ((offeredView == null || offeredTexture == null) && !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS)) {
 			return false;
 		}
 
@@ -241,6 +247,14 @@ public final class TerrainHandoff {
 		finish();
 	}
 
+	public static void withdraw() {
+		closeOffer();
+	}
+
+	public static boolean requested() {
+		return requested;
+	}
+
 	public static boolean active() {
 		return epoch != null;
 	}
@@ -319,6 +333,7 @@ public final class TerrainHandoff {
 		dispatcher = null;
 		area = null;
 		FramePump.closeLater(old);
+		StableAtlas.meshesRebuilt();
 	}
 
 	private static void closeOffer() {

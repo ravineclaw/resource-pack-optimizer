@@ -44,14 +44,14 @@ import org.objectweb.asm.tree.MethodNode;
 import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
 
 public final class ReuseGuard {
-	private record Foreign(String mixin, @Nullable String method, boolean overwrite) {
+	private record Foreign(String mixin, @Nullable String method, boolean overwrite, @Nullable String merged) {
 	}
 
 	private static final String OWN_MIXINS = "dev.ravineclaw.rpo.mixin.";
 	private static final Pattern INJECTED_HANDLER = Pattern.compile("^[A-Za-z]+\\$[a-z]{3}[0-9a-f]{3}\\$");
 	private static final Set<String> REPORTED = ConcurrentHashMap.newKeySet();
 	private static final Map<String, List<Foreign>> FOREIGN = new ConcurrentHashMap<>();
-	private static final List<Foreign> UNKNOWN = List.of(new Foreign("an unknown mixin", null, false));
+	private static final List<Foreign> UNKNOWN = List.of(new Foreign("an unknown mixin", null, false, null));
 
 	public static final String[] ATLASES = withTicker(names(
 		SpriteLoader.class,
@@ -64,6 +64,7 @@ public final class ReuseGuard {
 		SpriteSources.class,
 		SpriteResourceLoader.class
 	));
+	public static final String[] LAYOUT = names(SpriteLoader.class, Stitcher.class, TextureAtlasSprite.class);
 	public static final String[] MODELS = names(
 		ModelManager.class,
 		ModelBakery.class,
@@ -101,9 +102,23 @@ public final class ReuseGuard {
 	}
 
 	public static boolean untouched(final String what, final String... classNames) {
+		return untouched(what, true, classNames);
+	}
+
+	public static boolean wholeClassesUntouched(final String what, final String... classNames) {
+		return untouched(what, false, classNames);
+	}
+
+	private static boolean untouched(final String what, final boolean onlySkippedMethods, final String... classNames) {
 		try {
 			for (String className : classNames) {
+				List<String> skipped = onlySkippedMethods ? SkippedMethods.of(className) : null;
+				Set<String> used = skipped != null ? MergedCalls.reachable(className, skipped) : null;
 				for (Foreign foreign : FOREIGN.computeIfAbsent(className, ReuseGuard::findForeignMixins)) {
+					if (used != null && foreign.merged() != null && !used.contains(foreign.merged())) {
+						continue;
+					}
+
 					if (foreign.method() != null && ModCompat.tolerates(foreign.mixin(), foreign.method(), foreign.overwrite())) {
 						continue;
 					}
@@ -145,7 +160,7 @@ public final class ReuseGuard {
 				}
 
 				if (INJECTED_HANDLER.matcher(method.getName()).find()) {
-					found.add(new Foreign(merged.mixin(), handlerName(method.getName()), false));
+					found.add(new Foreign(merged.mixin(), handlerName(method.getName()), false, method.getName()));
 					continue;
 				}
 
@@ -154,7 +169,7 @@ public final class ReuseGuard {
 				}
 
 				if (vanilla.contains(method.getName() + Type.getMethodDescriptor(method))) {
-					found.add(new Foreign(merged.mixin(), method.getName(), true));
+					found.add(new Foreign(merged.mixin(), method.getName(), true, method.getName()));
 				}
 			}
 

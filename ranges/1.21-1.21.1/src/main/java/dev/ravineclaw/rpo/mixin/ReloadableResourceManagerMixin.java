@@ -1,8 +1,13 @@
 package dev.ravineclaw.rpo.mixin;
 
+<<<<<<< mine
 import dev.ravineclaw.rpo.CurrentResources;
+=======
+import dev.ravineclaw.rpo.InputRecording;
+>>>>>>> v1.5-26.2
 import dev.ravineclaw.rpo.PackFingerprints;
 import dev.ravineclaw.rpo.ReloadChanges;
+import dev.ravineclaw.rpo.ReloadTasks;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.SpriteCache;
 import dev.ravineclaw.rpo.SpriteDiskCache;
@@ -21,6 +26,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ReloadableResourceManager.class)
@@ -46,6 +52,11 @@ public abstract class ReloadableResourceManagerMixin implements CurrentResources
 		SpriteDiskCache.reloadStarted();
 	}
 
+	@ModifyVariable(method = "createReload", at = @At("HEAD"), argsOnly = true, ordinal = 1)
+	private Executor rpo$surviveDisconnect(final Executor mainThreadExecutor) {
+		return ReloadTasks.tracked(mainThreadExecutor);
+	}
+
 	@Inject(method = "createReload", at = @At("RETURN"))
 	private void rpo$endReload(
 		final Executor backgroundExecutor,
@@ -55,6 +66,12 @@ public abstract class ReloadableResourceManagerMixin implements CurrentResources
 		final CallbackInfoReturnable<ReloadInstance> cir
 	) {
 		cir.getReturnValue().done().whenComplete((result, error) -> {
+			if (error != null) {
+				ReloadChanges.failed();
+			} else {
+				InputRecording.reloadSucceeded();
+			}
+
 			SpriteDiskCache.reloadFinished();
 		});
 	}
