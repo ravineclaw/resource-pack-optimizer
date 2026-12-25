@@ -414,6 +414,7 @@ public final class SelfTest {
 				Thread.currentThread().interrupt();
 			}
 
+			minecraft.level.disconnect(ClientLevel.DEFAULT_QUIT_MESSAGE);
 			minecraft.disconnectWithSavingScreen();
 		}, minecraft).join();
 		waitUntil(minecraft, () -> minecraft.level == null);

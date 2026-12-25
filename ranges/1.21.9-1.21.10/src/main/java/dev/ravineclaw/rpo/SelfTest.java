@@ -404,7 +404,7 @@ public final class SelfTest {
 				Thread.currentThread().interrupt();
 			}
 
-			minecraft.disconnectWithSavingScreen();
+			minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE);
 		}, minecraft).join();
 		waitUntil(minecraft, () -> minecraft.level == null);
 		long start = System.nanoTime();
