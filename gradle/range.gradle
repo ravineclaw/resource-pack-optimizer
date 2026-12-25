@@ -156,7 +156,8 @@ if (project.hasProperty('rpoBench')) {
 	if (project.hasProperty('rpoRejoin')) benchArgs << '-Drpo.bench.rejoin=true'
 	if (project.hasProperty('rpoPos')) benchArgs << "-Drpo.bench.pos=${project.property('rpoPos')}"
 }
-def commonArgs = []
+// The launcher sets this from 26.3 on. Without it the shader compiler runs out of stack and the game crashes.
+def commonArgs = first >= sortable('26.3') ? ['-XX:StackShadowPages=32'] : []
 if (project.hasProperty('rpoJfr')) commonArgs << "-XX:StartFlightRecording=filename=${project.property('rpoJfr')},settings=profile"
 if (project.hasProperty('rpoDisable')) commonArgs << '-Drpo.disable=true'
 
