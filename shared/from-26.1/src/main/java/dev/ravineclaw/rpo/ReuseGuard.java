@@ -54,13 +54,7 @@ public final class ReuseGuard {
 	public static final String[] FONTS = {
 		"net.minecraft.client.gui.font.FontManager"
 	};
-	public static final String[] TEXTURES = {
-		"net.minecraft.client.renderer.texture.TextureManager",
-		"net.minecraft.client.renderer.texture.ReloadableTexture",
-		"net.minecraft.client.renderer.texture.SimpleTexture",
-		"net.minecraft.client.renderer.texture.CubeMapTexture",
-		"net.minecraft.client.renderer.texture.TextureContents"
-	};
+	public static final String[] TEXTURES = TextureReuse.CLASSES;
 	public static final String[] SOUNDS = {
 		"net.minecraft.client.sounds.SoundManager",
 		"net.minecraft.client.sounds.SoundEngine",

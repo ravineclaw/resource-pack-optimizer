@@ -1,7 +1,5 @@
 package dev.ravineclaw.rpo.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.mojang.renderpearl.api.textures.GpuTextureView;
 import dev.ravineclaw.rpo.MeshKeeper;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -98,13 +96,5 @@ public abstract class LevelRendererMixin implements MeshKeeper {
 	@Inject(method = {"prepareChunkRenders", "prepareChunkRendersIndirect"}, at = @At("HEAD"))
 	private void rpo$handoffFrame(final CallbackInfoReturnable<?> cir) {
 		TerrainHandoff.frame(this.viewArea, this.visibleSections);
-	}
-
-	@ModifyExpressionValue(
-		method = {"executeSolid", "executeClassicTransparency", "executeOit", "prepareChunkRenders", "prepareChunkRendersIndirect"},
-		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/AbstractTexture;getTextureView()Lcom/mojang/renderpearl/api/textures/GpuTextureView;")
-	)
-	private GpuTextureView rpo$terrainAtlas(final GpuTextureView atlas) {
-		return TerrainHandoff.terrainAtlas(atlas);
 	}
 }

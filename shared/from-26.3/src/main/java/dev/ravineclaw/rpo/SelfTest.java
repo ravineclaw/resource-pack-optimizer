@@ -497,7 +497,7 @@ public final class SelfTest {
 	private static void dump(final Minecraft minecraft, final Path directory) {
 		CompletableFuture<Void> written = new CompletableFuture<>();
 		CompletableFuture.runAsync(() -> {
-			minecraft.getTextureManager().dumpAllSheets(directory);
+			TextureDump.write(minecraft, directory);
 			RenderSystem.queueFencedTask(() -> written.complete(null));
 		}, minecraft).join();
 		written.join();

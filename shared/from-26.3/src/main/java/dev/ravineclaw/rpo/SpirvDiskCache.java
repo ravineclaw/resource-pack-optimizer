@@ -1,6 +1,6 @@
 package dev.ravineclaw.rpo;
 
-import com.mojang.renderpearl.api.pipeline.ShaderSource;
+import com.mojang.blaze3d.pipeline.ShaderSource;
 import com.mojang.renderpearl.api.pipeline.ShaderType;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -8,12 +8,13 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +44,8 @@ import org.lwjgl.util.shaderc.ShadercIncludeResult;
 
 public final class SpirvDiskCache {
 	private static final long MAGIC = 0x5250_4F53_5049_5256L;
-	private static final int FORMAT = 1;
+	private static final int FORMAT = 2;
+	private static final int HEADER = 20;
 	private static final long SAVE_DELAY_MILLIS = 2000L;
 	private static final int MAX_BYTES = 64 << 20;
 	private static final Map<Lookup, List<Entry>> LOADED = new ConcurrentHashMap<>();
@@ -120,6 +122,11 @@ public final class SpirvDiskCache {
 		Thread thread = new Thread(SpirvDiskCache::read, "RPO shader cache");
 		thread.setDaemon(true);
 		thread.start();
+	}
+
+	static void prefetchNow() {
+		started = true;
+		read();
 	}
 
 	public static Lookup lookup(final String compiler, final String name, final String source, final ShaderType type, final ShaderDefines defines) {
@@ -276,6 +283,10 @@ public final class SpirvDiskCache {
 		return SharedConstants.getCurrentVersion().id() + "/" + FORMAT;
 	}
 
+	private static long checksum(final byte[] raw) {
+		return XXHashFactory.safeInstance().hash64().hash(raw, 0, raw.length, 0L);
+	}
+
 	private static void read() {
 		try {
 			Path file = file();
@@ -285,17 +296,22 @@ public final class SpirvDiskCache {
 
 			byte[] stored = Files.readAllBytes(file);
 			ByteBuffer header = ByteBuffer.wrap(stored);
-			if (stored.length < 12 || header.getLong() != MAGIC) {
-				return;
+			if (stored.length < HEADER || header.getLong() != MAGIC) {
+				throw new IOException("Not a shader cache");
 			}
 
 			int rawLength = header.getInt();
+			long checksum = header.getLong();
 			if (rawLength < 0 || rawLength > MAX_BYTES) {
-				return;
+				throw new IOException("Damaged shader cache");
 			}
 
 			byte[] raw = new byte[rawLength];
-			LZ4Factory.safeInstance().safeDecompressor().decompress(stored, 12, stored.length - 12, raw, 0);
+			int read = LZ4Factory.safeInstance().safeDecompressor().decompress(stored, HEADER, stored.length - HEADER, raw, 0);
+			if (read != rawLength || checksum(raw) != checksum) {
+				throw new IOException("Damaged shader cache");
+			}
+
 			try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(raw))) {
 				if (!in.readUTF().equals(version())) {
 					return;
@@ -316,7 +332,11 @@ public final class SpirvDiskCache {
 			}
 		} catch (Throwable t) {
 			LOADED.clear();
-			ResourcePackOptimizer.LOGGER.debug("Couldn't read the shader cache, it will be rebuilt", t);
+			ResourcePackOptimizer.LOGGER.info("Couldn't read the shader cache, it will be rebuilt: {}", t.toString());
+			try {
+				Files.deleteIfExists(file());
+			} catch (IOException | RuntimeException ignored) {
+			}
 		} finally {
 			READ.complete(null);
 		}
@@ -328,7 +348,7 @@ public final class SpirvDiskCache {
 		}
 
 		Path file = file();
-		Path temp = file.resolveSibling("shaders.bin.tmp");
+		Path temp = file.resolveSibling("shaders." + ProcessHandle.current().pid() + ".tmp");
 		try {
 			List<Entry> entries = new ArrayList<>(USED);
 			ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -362,16 +382,20 @@ public final class SpirvDiskCache {
 			}
 
 			byte[] compressed = LZ4Factory.safeInstance().fastCompressor().compress(raw);
-			ByteBuffer header = ByteBuffer.allocate(12);
-			header.putLong(MAGIC);
-			header.putInt(raw.length);
+			ByteBuffer whole = ByteBuffer.allocate(HEADER + compressed.length);
+			whole.putLong(MAGIC).putInt(raw.length).putLong(checksum(raw)).put(compressed).flip();
 			Files.createDirectories(file.getParent());
-			byte[] whole = Arrays.copyOf(header.array(), 12 + compressed.length);
-			System.arraycopy(compressed, 0, whole, 12, compressed.length);
-			Files.write(temp, whole);
+			try (FileChannel out = FileChannel.open(temp, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING, StandardOpenOption.WRITE)) {
+				while (whole.hasRemaining()) {
+					out.write(whole);
+				}
+
+				out.force(false);
+			}
+
 			Files.move(temp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
 			if (ReloadTimeline.ENABLED) {
-				ResourcePackOptimizer.LOGGER.info("[selftest] saved {} compiled shaders ({} KiB on disk) to the shader cache", entries.size(), whole.length >> 10);
+				ResourcePackOptimizer.LOGGER.info("[selftest] saved {} compiled shaders ({} KiB on disk) to the shader cache", entries.size(), whole.capacity() >> 10);
 			}
 		} catch (Throwable t) {
 			ResourcePackOptimizer.LOGGER.debug("Couldn't save the shader cache", t);

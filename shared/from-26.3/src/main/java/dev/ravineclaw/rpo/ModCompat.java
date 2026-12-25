@@ -8,7 +8,6 @@ import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -186,8 +185,7 @@ public final class ModCompat {
 		IrisHooks iris = irisTracker();
 		if (iris != null) {
 			try {
-				Object texture = atlas.getTexture();
-				iris.track().invoke(iris.tracker(), texture.getClass().getMethod("iris$getGlId").invoke(texture), atlas);
+				IrisTextures.track(iris.track(), iris.tracker(), atlas);
 			} catch (ReflectiveOperationException | RuntimeException e) {
 				ResourcePackOptimizer.LOGGER.warn("Couldn't register {} with Iris", atlas.location(), e);
 			}
@@ -240,7 +238,7 @@ public final class ModCompat {
 		try {
 			Class<?> tracker = Class.forName(IRIS_TEXTURE_TRACKER, false, ModCompat.class.getClassLoader());
 			Object instance = tracker.getField("INSTANCE").get(null);
-			Method track = tracker.getMethod("trackTexture", int.class, AbstractTexture.class);
+			Method track = IrisTextures.find(tracker);
 			return instance != null ? new IrisHooks(instance, track) : null;
 		} catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
 			return null;

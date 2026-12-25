@@ -1,12 +1,12 @@
 package dev.ravineclaw.rpo;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.renderpearl.api.commands.CommandEncoder;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.GpuTexture;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import java.nio.ByteBuffer;
@@ -14,10 +14,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -136,7 +135,7 @@ public final class AtlasStaging {
 
 	private static boolean animationShadersLoaded() {
 		for (RenderPipeline pipeline : ANIMATION_PIPELINES) {
-			if (RenderSystem.getCompiledPipelineNullable(pipeline) == null) {
+			if (!AtlasPasses.isLoaded(pipeline)) {
 				return false;
 			}
 		}
@@ -279,7 +278,7 @@ public final class AtlasStaging {
 			this.staged = new Staged(this.regions, this.width, this.height, this.mipLevel, texture, view, mipViews);
 			CommandEncoder encoder = device.createCommandEncoder();
 			for (GpuTextureView mipView : mipViews) {
-				encoder.createRenderPass(() -> "Prepare " + location, mipView, Optional.empty()).close();
+				AtlasPasses.open(encoder, () -> "Prepare " + location, mipView).close();
 			}
 
 			this.phase = 1;
@@ -363,7 +362,7 @@ public final class AtlasStaging {
 			CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
 			Identifier location = this.atlas;
 			for (int l = 0; l <= this.mipLevel; l++) {
-				try (RenderPass renderPass = encoder.createRenderPass(() -> "Animate " + location, this.staged.mipViews[l], Optional.empty())) {
+				try (RenderPass renderPass = AtlasPasses.open(encoder, () -> "Animate " + location, this.staged.mipViews[l])) {
 					RenderSystem.bindDefaultUniforms(renderPass);
 					for (SpriteContents.AnimationState state : batch) {
 						if (state.needsToDraw()) {

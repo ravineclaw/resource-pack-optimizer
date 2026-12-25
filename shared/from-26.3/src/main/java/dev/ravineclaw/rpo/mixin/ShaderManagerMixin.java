@@ -4,10 +4,13 @@ import dev.ravineclaw.rpo.PostChainReset;
 import dev.ravineclaw.rpo.ReloadOrigin;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
+import dev.ravineclaw.rpo.ShaderVariants;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.minecraft.client.renderer.ShaderManager;
@@ -30,9 +33,9 @@ public abstract class ShaderManagerMixin {
 	private static @Nullable Field rpo$postChainsField;
 
 	@Unique
-	private volatile @Nullable Map<Identifier, String> rpo$lastFingerprint;
+	private volatile @Nullable Object rpo$lastFingerprint;
 	@Unique
-	private volatile @Nullable Map<Identifier, String> rpo$pendingFingerprint;
+	private volatile @Nullable Object rpo$pendingFingerprint;
 	@Unique
 	private volatile boolean rpo$runVanilla;
 
@@ -57,8 +60,9 @@ public abstract class ShaderManagerMixin {
 
 		ShaderManager self = (ShaderManager)(Object)this;
 		ResourceManager manager = currentReload.resourceManager();
-		cir.setReturnValue(CompletableFuture.supplyAsync(() -> rpo$fingerprint(manager), taskExecutor).thenCompose(fingerprint -> {
-			Map<Identifier, String> last = this.rpo$lastFingerprint;
+		Set<?> variants = ShaderVariants.wanted();
+		cir.setReturnValue(CompletableFuture.supplyAsync(() -> rpo$fingerprint(manager, variants), taskExecutor).thenCompose(fingerprint -> {
+			Object last = this.rpo$lastFingerprint;
 			if (fingerprint != null && !ReloadOrigin.everything() && fingerprint.equals(last)) {
 				return preparationBarrier.wait(Unit.INSTANCE).thenAcceptAsync(unused -> this.rpo$resetPostChains(), reloadExecutor);
 			}
@@ -81,7 +85,7 @@ public abstract class ShaderManagerMixin {
 	}
 
 	@Unique
-	private static @Nullable Map<Identifier, String> rpo$fingerprint(final ResourceManager manager) {
+	private static @Nullable Object rpo$fingerprint(final ResourceManager manager, final Set<?> variants) {
 		try {
 			Map<Identifier, String> contents = new HashMap<>();
 			for (Map.Entry<Identifier, Resource> entry : manager.listResources("shaders", id -> true).entrySet()) {
@@ -92,7 +96,7 @@ public abstract class ShaderManagerMixin {
 				contents.put(entry.getKey(), entry.getValue().readAllAsString());
 			}
 
-			return contents;
+			return List.of(contents, variants);
 		} catch (IOException | RuntimeException e) {
 			return null;
 		}

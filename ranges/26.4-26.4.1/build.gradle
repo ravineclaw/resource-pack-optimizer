@@ -1,0 +1,4 @@
+ext.minecraft = '26.4'
+ext.depends = '>=26.4 <=26.4.1'
+ext.modmenu = '22.0.0-rc.3'
+apply from: rootProject.file('gradle/range.gradle')

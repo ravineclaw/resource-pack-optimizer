@@ -1,4 +1,10 @@
 ext.minecraft = '26.3'
 ext.depends = '26.3'
 ext.modmenu = '21.0.0'
+ext.renames = [
+	'com.mojang.blaze3d.pipeline.GlslCompiler': 'com.mojang.renderpearl.frontend.shaders.GlslCompiler',
+	'com.mojang.blaze3d.pipeline.RenderPipeline': 'com.mojang.renderpearl.api.pipeline.RenderPipeline',
+	'com.mojang.blaze3d.pipeline.ShaderSource': 'com.mojang.renderpearl.api.pipeline.ShaderSource',
+	'net.minecraft.client.renderer.pipeline.RenderPipelines': 'net.minecraft.client.renderer.RenderPipelines',
+]
 apply from: rootProject.file('gradle/range.gradle')
