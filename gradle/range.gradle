@@ -1,0 +1,186 @@
+// Rules for every module in ranges/. The module's build.gradle sets:
+//   minecraft  release to compile against
+//   depends    releases the module may load on, as written in fabric.mod.json
+//   modmenu    Mod Menu version to compile against
+//   obfuscated true for 1.21.x (Mojang mappings, Java 21), absent for 26.x (Java 25)
+//   renames    [name in common and shared: name in this release], only for old releases
+//
+// A module is compiled from common/, every fitting folder in shared/ and its own folder. A class may exist in only
+// one of them. Folders in shared/ are chosen by name: from-1.21.9, to-1.21.5, 1.21.4-1.21.8 (both ends included).
+// Code in common/ and shared/ uses the newest names. The module's own folder uses the real names of its release.
+
+def range = project.name
+def obfuscated = project.ext.has('obfuscated') && project.ext.obfuscated
+def renames = project.ext.has('renames') ? project.ext.renames : [:]
+def javaVersion = obfuscated ? 21 : 25
+
+apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "${mod_version}+mc${range}"
+group = maven_group
+base.archivesName = archives_base_name
+
+def sortable = { String release -> release.split('\\.').collect { it.padLeft(3, '0') }.join('.') }
+def bounds = { String name ->
+	if (name.startsWith('from-')) return [sortable(name.substring(5)), '~']
+	if (name.startsWith('to-')) return ['', sortable(name.substring(3))]
+	def ends = name.split('-')
+	return [sortable(ends.first()), sortable(ends.last())]
+}
+def (first, last) = bounds(range)
+def sharedFolders = [rootProject.file('common')]
+sharedFolders.addAll((rootProject.file('shared').listFiles() ?: []).findAll {
+	def (from, to) = bounds(it.name)
+	it.directory && from <= first && last <= to
+}.sort())
+
+def renamed = { String line ->
+	renames.inject(line) { text, name -> text.replaceAll("(?<!\\w)\\Q${name.key}\\E(?!\\w)", name.value) }
+}
+['main', 'test'].each { set ->
+	def folders = sharedFolders.collect { new File(it, "src/$set/java") }.findAll { it.directory }
+	def renamedSources = tasks.register("${set}RenamedSources", Sync) {
+		from folders
+		into layout.buildDirectory.dir("renamed-sources/$set")
+		duplicatesStrategy = DuplicatesStrategy.FAIL
+		inputs.property 'renames', renames
+		filteringCharset = 'UTF-8'
+		filter(renamed)
+	}
+	sourceSets[set].java.srcDir(renames ? renamedSources : folders)
+	sourceSets[set].resources.srcDirs(sharedFolders.collect { new File(it, "src/$set/resources") })
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content {
+			includeGroup 'maven.modrinth'
+		}
+	}
+	maven {
+		url = 'https://maven.terraformersmc.com/releases/'
+		content {
+			includeGroup 'com.terraformersmc'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.ext.minecraft}"
+	if (obfuscated) {
+		mappings loom.officialMojangMappings()
+		compileOnly 'org.jspecify:jspecify:1.0.0'
+	}
+	add(obfuscated ? 'modImplementation' : 'implementation', "net.fabricmc:fabric-loader:${loader_version}")
+	add(obfuscated ? 'modCompileOnly' : 'compileOnly', "com.terraformersmc:modmenu:${project.ext.modmenu}") {
+		transitive = false
+	}
+	[
+		rpoSodium: 'maven.modrinth:sodium',
+		rpoSodiumExtra: 'maven.modrinth:sodium-extra',
+		rpoIris: 'maven.modrinth:iris',
+		rpoFabricApi: 'net.fabricmc.fabric-api:fabric-api',
+	].each { flag, module ->
+		if (project.hasProperty(flag)) {
+			add(obfuscated ? 'modRuntimeOnly' : 'runtimeOnly', "$module:${project.property(flag)}")
+		}
+	}
+	testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = javaVersion
+	options.encoding = 'UTF-8'
+}
+
+test {
+	useJUnitPlatform()
+	failOnNoDiscoveredTests = false
+}
+
+processResources {
+	def values = [
+		version: project.version.toString(),
+		range: range,
+		mixins: sourceSets.main.resources.matching { include '*.mixins.json' }*.name.sort().join('", "'),
+		minecraft: project.ext.depends,
+		java: javaVersion,
+	]
+	inputs.properties values
+	filesMatching('fabric.mod.json') {
+		expand values
+	}
+}
+
+jar {
+	from(rootProject.file('LICENSE')) {
+		rename { "LICENSE_${archives_base_name}" }
+	}
+}
+
+def moduleJarTask = tasks.named(obfuscated ? 'remapJar' : 'jar')
+configurations {
+	moduleJar {
+		canBeConsumed = true
+		canBeResolved = false
+	}
+}
+artifacts {
+	moduleJar moduleJarTask
+}
+
+def flag = { String name, String fallback -> project.findProperty(name) ?: fallback }
+def benchArgs = []
+if (project.hasProperty('rpoBench')) {
+	benchArgs << "-Drpo.bench=${project.property('rpoBench')}" << "-Drpo.bench.runs=${flag('rpoRuns', '5')}"
+	if (project.hasProperty('rpoShow')) benchArgs << '-Drpo.bench.show=true'
+	if (project.hasProperty('rpoScout')) benchArgs << '-Drpo.bench.scout=true'
+	if (project.hasProperty('rpoRejoin')) benchArgs << '-Drpo.bench.rejoin=true'
+	if (project.hasProperty('rpoPos')) benchArgs << "-Drpo.bench.pos=${project.property('rpoPos')}"
+}
+def commonArgs = []
+if (project.hasProperty('rpoJfr')) commonArgs << "-XX:StartFlightRecording=filename=${project.property('rpoJfr')},settings=profile"
+if (project.hasProperty('rpoDisable')) commonArgs << '-Drpo.disable=true'
+
+loom.runs.client {
+	if (project.hasProperty('rpoSelftest')) {
+		vmArgs '-Drpo.selftest=true', "-Drpo.selftest.tag=${flag('rpoTag', 'run')}"
+		if (project.hasProperty('rpoWorld')) vmArg '-Drpo.selftest.world=true'
+	}
+	vmArgs benchArgs + commonArgs
+	if (project.hasProperty('rpoRunDir')) {
+		runDir = project.property('rpoRunDir')
+		vmArg '-Xmx4G'
+	}
+}
+
+// Starts the built jar on the real game without the development environment: the in-world self-test, or the benchmark
+// with -PrpoBench. -PrpoOuter installs the published jar with all modules instead of this module alone.
+def bundle = obfuscated ? ':bundles:1.21.x' : ':bundles:26.x'
+def productionRun = loom.class.classLoader.loadClass('net.fabricmc.loom.task.prod.ClientProductionRunTask')
+configurations {
+	outerJar {
+		canBeConsumed = false
+		canBeResolved = true
+		transitive = false
+	}
+}
+if (project.hasProperty('rpoOuter')) {
+	dependencies.add('outerJar', dependencies.project(path: bundle, configuration: 'outerJar'))
+}
+tasks.register('rpoProdClient', productionRun) {
+	mods.from(project.hasProperty('rpoOuter') ? configurations.outerJar : moduleJarTask)
+	runDir = file(flag('rpoRunDir', 'run'))
+	javaLauncher = javaToolchains.launcherFor(java.toolchain)
+	jvmArgs.add '-Xmx4G'
+	jvmArgs.addAll benchArgs + commonArgs
+	if (!benchArgs) {
+		jvmArgs.addAll '-Drpo.selftest=true', "-Drpo.selftest.tag=${flag('rpoTag', 'prod')}", '-Drpo.selftest.world=true'
+		if (!obfuscated) jvmArgs.add '-Drpo.selftest.noaudit=true'
+	}
+}

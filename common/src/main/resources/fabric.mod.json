@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "resource_pack_optimizer_impl",
+	"version": "${version}",
+	"name": "Resource Pack Optimizer (${range})",
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.ravineclaw.rpo.ResourcePackOptimizer"],
+		"modmenu": ["dev.ravineclaw.rpo.ModMenuIntegration"]
+	},
+	"mixins": ["${mixins}"],
+	"depends": {
+		"minecraft": "${minecraft}",
+		"java": ">=${java}"
+	},
+	"custom": {
+		"modmenu": {
+			"parent": "resource_pack_optimizer",
+			"badges": ["library"]
+		}
+	}
+}
