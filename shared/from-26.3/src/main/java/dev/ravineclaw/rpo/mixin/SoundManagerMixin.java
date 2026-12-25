@@ -1,6 +1,7 @@
 package dev.ravineclaw.rpo.mixin;
 
 import dev.ravineclaw.rpo.InputRecording;
+import dev.ravineclaw.rpo.LegacyPackResources;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
@@ -97,6 +98,10 @@ public abstract class SoundManagerMixin {
 	private static boolean rpo$survivesClose(final PackResources pack) {
 		if (pack instanceof PathPackResources || pack instanceof FixedPathPackResources) {
 			return true;
+		}
+
+		if (pack instanceof LegacyPackResources legacy) {
+			return rpo$survivesClose(legacy.pack());
 		}
 
 		if (pack instanceof OverlayedPackResources overlayed) {

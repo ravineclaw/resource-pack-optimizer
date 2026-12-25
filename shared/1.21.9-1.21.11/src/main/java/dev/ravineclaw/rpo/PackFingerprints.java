@@ -175,6 +175,10 @@ public final class PackFingerprints {
 				return ZipSource.of(pack);
 			}
 
+			if (pack instanceof LegacyPackResources legacy) {
+				return new LegacySource(new WeakReference<>(legacy), source(legacy.pack()));
+			}
+
 			if (pack instanceof PathPackResources) {
 				Path root = ((PathPackResourcesAccessor)pack).rpo$getRoot();
 				return root.getFileSystem() == FileSystems.getDefault() ? new FolderSource(root) : immutable(pack);
@@ -287,7 +291,11 @@ public final class PackFingerprints {
 		return new ImmutableSource(new WeakReference<>(pack), IMMUTABLE_BASE - index);
 	}
 
-	private interface Source {
+	static @Nullable ZipReader zip(final PackResources pack) {
+		return ZipSource.of(pack) instanceof ZipSource zip ? zip : null;
+	}
+
+	interface Source {
 		void append(PackType type, Identifier id, String path, LongArrayList out);
 
 		long version(PackType type);
@@ -313,7 +321,7 @@ public final class PackFingerprints {
 		return crc << 32 | size;
 	}
 
-	private static final class ZipSource implements Source {
+	private static final class ZipSource implements Source, ZipReader {
 		private final Object access;
 		private final String prefix;
 		private volatile @Nullable ZipFile indexedFile;
@@ -325,6 +333,20 @@ public final class PackFingerprints {
 		private ZipSource(final Object access, final String prefix) {
 			this.access = access;
 			this.prefix = prefix;
+		}
+
+		@Override
+		public @Nullable ZipFile file() {
+			try {
+				return (ZipFile)getOrCreate.invoke(this.access);
+			} catch (ReflectiveOperationException e) {
+				return null;
+			}
+		}
+
+		@Override
+		public String prefix() {
+			return this.prefix;
 		}
 
 		private ZipIndex index(final ZipFile zipFile) {

@@ -8,6 +8,7 @@ import dev.ravineclaw.rpo.ReloadTasks;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.SpriteCache;
 import dev.ravineclaw.rpo.SpriteDiskCache;
+import dev.ravineclaw.rpo.legacy.LegacySheets;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -70,6 +71,7 @@ public abstract class ReloadableResourceManagerMixin implements CurrentResources
 			}
 
 			SpriteDiskCache.reloadFinished();
+			LegacySheets.clear();
 		});
 	}
 

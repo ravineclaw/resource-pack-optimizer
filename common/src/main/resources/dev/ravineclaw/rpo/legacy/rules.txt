@@ -1,0 +1,4013 @@
+step 2 1 1.9
+tex entity/arrow entity/projectiles/arrow
+tex items/boat items/oak_boat
+strip items/clock items/clock_%02d 64
+strip items/compass items/compass_%02d 32
+stale textures/gui/container/inventory.png
+stale textures/gui/container/brewing_stand.png
+stale textures/gui/container/creative_inventory/tab_inventory.png
+event ambient.cave.cave ambient.cave
+event ambient.weather.rain weather.rain.above
+event ambient.weather.thunder entity.lightning.thunder
+event creeper.primed -
+event dig.cloth -
+event dig.glass -
+event dig.grass -
+event dig.gravel -
+event dig.sand -
+event dig.snow -
+event dig.stone -
+event dig.wood -
+event fire.fire -
+event fire.ignite item.flintandsteel.use
+event fireworks.blast entity.firework.blast
+event fireworks.blast_far entity.firework.blast_far
+event fireworks.largeBlast entity.firework.large_blast
+event fireworks.largeBlast_far entity.firework.large_blast_far
+event fireworks.launch entity.firework.launch
+event fireworks.twinkle entity.firework.twinkle
+event fireworks.twinkle_far entity.firework.twinkle_far
+event game.hostile.die -
+event game.hostile.hurt -
+event game.hostile.hurt.fall.big -
+event game.hostile.hurt.fall.small -
+event game.hostile.swim -
+event game.hostile.swim.splash -
+event game.neutral.die -
+event game.neutral.hurt -
+event game.neutral.hurt.fall.big -
+event game.neutral.hurt.fall.small -
+event game.neutral.swim -
+event game.neutral.swim.splash -
+event game.player.die -
+event game.player.hurt -
+event game.player.hurt.fall.big -
+event game.player.hurt.fall.small -
+event game.player.swim -
+event game.player.swim.splash -
+event game.potion.smash -
+event game.tnt.primed -
+event gui.button.press -
+event item.fireCharge.use -
+event liquid.lava block.lava.ambient
+event liquid.lavapop block.lava.pop
+event liquid.water block.water.ambient
+event minecart.base entity.minecart.riding
+event minecart.inside entity.minecart.inside
+event mob.bat.death entity.bat.death
+event mob.bat.hurt entity.bat.hurt
+event mob.bat.idle entity.bat.ambient
+event mob.bat.loop entity.bat.loop
+event mob.bat.takeoff entity.bat.takeoff
+event mob.blaze.breathe entity.blaze.ambient
+event mob.blaze.death entity.blaze.death
+event mob.blaze.hit entity.blaze.hurt
+event mob.cat.hiss entity.cat.hiss
+event mob.cat.hitt -
+event mob.cat.meow entity.cat.ambient
+event mob.cat.purr entity.cat.purr
+event mob.cat.purreow entity.cat.purreow
+event mob.chicken.hurt -
+event mob.chicken.plop -
+event mob.chicken.say entity.chicken.ambient
+event mob.chicken.step entity.chicken.step
+event mob.cow.hurt -
+event mob.cow.say entity.cow.ambient
+event mob.cow.step entity.cow.step
+event mob.creeper.death entity.creeper.death
+event mob.creeper.say entity.creeper.hurt
+event mob.enderdragon.end entity.enderdragon.death
+event mob.enderdragon.growl -
+event mob.enderdragon.hit entity.enderdragon.hurt
+event mob.enderdragon.wings entity.enderdragon.flap
+event mob.endermen.death entity.endermen.death
+event mob.endermen.hit entity.endermen.hurt
+event mob.endermen.idle entity.endermen.ambient
+event mob.endermen.portal -
+event mob.endermen.scream entity.endermen.scream
+event mob.endermen.stare entity.endermen.stare
+event mob.ghast.affectionate_scream entity.ghast.scream
+event mob.ghast.charge entity.ghast.warn
+event mob.ghast.death entity.ghast.death
+event mob.ghast.fireball -
+event mob.ghast.moan entity.ghast.ambient
+event mob.ghast.scream entity.ghast.hurt
+event mob.guardian.attack entity.guardian.attack
+event mob.guardian.curse entity.elder_guardian.curse
+event mob.guardian.death entity.guardian.death
+event mob.guardian.elder.death entity.elder_guardian.death
+event mob.guardian.elder.hit entity.elder_guardian.hurt
+event mob.guardian.elder.idle entity.elder_guardian.ambient
+event mob.guardian.flop entity.guardian.flop
+event mob.guardian.hit entity.guardian.hurt
+event mob.guardian.idle -
+event mob.guardian.land.death -
+event mob.guardian.land.hit -
+event mob.guardian.land.idle -
+event mob.horse.angry entity.horse.angry
+event mob.horse.armor entity.horse.armor
+event mob.horse.breathe entity.horse.breathe
+event mob.horse.death entity.horse.death
+event mob.horse.donkey.angry entity.donkey.angry
+event mob.horse.donkey.death -
+event mob.horse.donkey.hit -
+event mob.horse.donkey.idle -
+event mob.horse.gallop entity.horse.gallop
+event mob.horse.hit entity.horse.hurt
+event mob.horse.idle entity.horse.ambient
+event mob.horse.jump entity.horse.jump
+event mob.horse.land entity.horse.land
+event mob.horse.leather -
+event mob.horse.skeleton.death entity.skeleton_horse.death
+event mob.horse.skeleton.hit entity.skeleton_horse.hurt
+event mob.horse.skeleton.idle entity.skeleton_horse.ambient
+event mob.horse.soft entity.horse.step
+event mob.horse.wood entity.horse.step_wood
+event mob.horse.zombie.death entity.zombie_horse.death
+event mob.horse.zombie.hit entity.zombie_horse.hurt
+event mob.horse.zombie.idle entity.zombie_horse.ambient
+event mob.irongolem.death entity.irongolem.death
+event mob.irongolem.hit entity.irongolem.hurt
+event mob.irongolem.throw entity.irongolem.attack
+event mob.irongolem.walk entity.irongolem.step
+event mob.magmacube.big entity.magmacube.squish
+event mob.magmacube.jump entity.magmacube.jump
+event mob.magmacube.small entity.small_magmacube.squish
+event mob.pig.death entity.pig.death
+event mob.pig.say -
+event mob.pig.step entity.pig.step
+event mob.rabbit.death entity.rabbit.death
+event mob.rabbit.hop entity.rabbit.jump
+event mob.rabbit.hurt entity.rabbit.hurt
+event mob.rabbit.idle entity.rabbit.ambient
+event mob.sheep.say -
+event mob.sheep.shear -
+event mob.sheep.step entity.sheep.step
+event mob.silverfish.hit -
+event mob.silverfish.kill -
+event mob.silverfish.say -
+event mob.silverfish.step -
+event mob.skeleton.death -
+event mob.skeleton.hurt -
+event mob.skeleton.say -
+event mob.skeleton.step -
+event mob.slime.attack entity.slime.attack
+event mob.slime.big -
+event mob.slime.small -
+event mob.spider.death entity.spider.death
+event mob.spider.say -
+event mob.spider.step entity.spider.step
+event mob.villager.death entity.villager.death
+event mob.villager.haggle entity.villager.trading
+event mob.villager.hit entity.villager.hurt
+event mob.villager.idle entity.villager.ambient
+event mob.villager.no entity.villager.no
+event mob.villager.yes entity.villager.yes
+event mob.wither.death entity.wither.death
+event mob.wither.hurt entity.wither.hurt
+event mob.wither.idle entity.wither.ambient
+event mob.wither.shoot entity.wither.shoot
+event mob.wither.spawn entity.wither.spawn
+event mob.wolf.bark entity.wolf.ambient
+event mob.wolf.death entity.wolf.death
+event mob.wolf.growl entity.wolf.growl
+event mob.wolf.howl entity.wolf.howl
+event mob.wolf.hurt entity.wolf.hurt
+event mob.wolf.panting entity.wolf.pant
+event mob.wolf.shake entity.wolf.shake
+event mob.wolf.step entity.wolf.step
+event mob.wolf.whine entity.wolf.whine
+event mob.zombie.death -
+event mob.zombie.hurt -
+event mob.zombie.infect entity.zombie.infect
+event mob.zombie.metal entity.zombie.attack_iron_door
+event mob.zombie.remedy entity.zombie_villager.cure
+event mob.zombie.say -
+event mob.zombie.step -
+event mob.zombie.unfect entity.zombie_villager.converted
+event mob.zombie.wood entity.zombie.attack_door_wood
+event mob.zombie.woodbreak -
+event mob.zombiepig.zpig entity.zombie_pig.ambient
+event mob.zombiepig.zpigangry entity.zombie_pig.angry
+event mob.zombiepig.zpigdeath entity.zombie_pig.death
+event mob.zombiepig.zpighurt entity.zombie_pig.hurt
+event music.game.creative music.creative
+event music.game.end music.end
+event music.game.end.credits music.credits
+event music.game.end.dragon music.dragon
+event music.game.nether music.nether
+event note.bass -
+event note.bassattack block.note.bass
+event note.bd block.note.basedrum
+event note.harp block.note.harp
+event note.hat block.note.hat
+event note.pling block.note.pling
+event note.snare block.note.snare
+event portal.portal block.portal.ambient
+event portal.travel block.portal.travel
+event portal.trigger block.portal.trigger
+event random.anvil_break block.anvil.destroy
+event random.anvil_land -
+event random.anvil_use block.anvil.use
+event random.bow -
+event random.bowhit -
+event random.break -
+event random.burp entity.player.burp
+event random.chestclosed block.chest.close
+event random.chestopen block.chest.open
+event random.click -
+event random.door_close -
+event random.door_open -
+event random.drink entity.generic.drink
+event random.eat entity.generic.eat
+event random.explode -
+event random.fizz -
+event random.levelup entity.player.levelup
+event random.orb -
+event random.pop entity.item.pickup
+event random.splash entity.bobber.splash
+event random.successful_hit entity.arrow.hit_player
+event random.wood_click -
+event records.11 record.11
+event records.13 record.13
+event records.blocks record.blocks
+event records.cat record.cat
+event records.chirp record.chirp
+event records.far record.far
+event records.mall record.mall
+event records.mellohi record.mellohi
+event records.stal record.stal
+event records.strad record.strad
+event records.wait record.wait
+event records.ward record.ward
+event step.cloth -
+event step.grass -
+event step.gravel -
+event step.ladder -
+event step.sand -
+event step.snow -
+event step.stone -
+event step.wood -
+event tile.piston.in block.piston.contract
+event tile.piston.out block.piston.extend
+step 3 2 1.11
+lowercase
+tex entity/shulker/endergolem entity/shulker/shulker_purple
+step 4 3 1.13
+drop textures/blocks/water_still.png
+drop textures/blocks/water_flow.png
+drop textures/blocks/water_overlay.png
+drop blockstates/anvil.json
+drop blockstates/brick_double_slab.json
+drop blockstates/brown_mushroom_block.json
+drop blockstates/red_mushroom_block.json
+drop blockstates/cobblestone_double_slab.json
+drop blockstates/daylight_detector.json
+drop blockstates/daylight_detector_inverted.json
+drop blockstates/flower_pot.json
+drop blockstates/furnace.json
+drop blockstates/item_frame.json
+drop blockstates/lever.json
+drop blockstates/lit_furnace.json
+drop blockstates/lit_redstone_lamp.json
+drop blockstates/lit_redstone_ore.json
+drop blockstates/melon_stem.json
+drop blockstates/pumpkin_stem.json
+drop blockstates/nether_brick_double_slab.json
+drop blockstates/powered_comparator.json
+drop blockstates/powered_repeater.json
+drop blockstates/purpur_double_slab.json
+drop blockstates/quartz_double_slab.json
+drop blockstates/red_sandstone_double_slab.json
+drop blockstates/redstone_lamp.json
+drop blockstates/redstone_ore.json
+drop blockstates/redstone_torch.json
+drop blockstates/sandstone_double_slab.json
+drop blockstates/sponge.json
+drop blockstates/stone_brick_double_slab.json
+drop blockstates/stone_button.json
+drop blockstates/stone_double_slab.json
+drop blockstates/torch.json
+drop blockstates/unlit_redstone_torch.json
+drop blockstates/unpowered_repeater.json
+drop blockstates/wood_old_double_slab.json
+drop blockstates/wooden_button.json
+drop blockstates/acacia_double_slab.json
+drop blockstates/birch_double_slab.json
+drop blockstates/dark_oak_double_slab.json
+drop blockstates/jungle_double_slab.json
+drop blockstates/oak_double_slab.json
+drop blockstates/spruce_double_slab.json
+drop textures/entity/horse/horse_brown.png exactly 64 64
+drop textures/entity/horse/horse_black.png exactly 64 64
+drop textures/entity/horse/horse_chestnut.png exactly 64 64
+drop textures/entity/horse/horse_creamy.png exactly 64 64
+drop textures/entity/horse/horse_darkbrown.png exactly 64 64
+drop textures/entity/horse/horse_gray.png exactly 64 64
+drop textures/entity/horse/horse_white.png exactly 64 64
+drop textures/entity/horse/horse_skeleton.png exactly 64 64
+drop textures/entity/horse/horse_zombie.png exactly 64 64
+drop textures/entity/horse/donkey.png exactly 64 64
+drop textures/entity/horse/mule.png exactly 64 64
+drop textures/entity/horse/horse_markings_white.png exactly 64 64
+drop textures/entity/horse/horse_markings_whitedots.png exactly 64 64
+drop textures/entity/horse/horse_markings_whitefield.png exactly 64 64
+drop textures/entity/horse/horse_markings_blackdots.png exactly 64 64
+drop textures/entity/horse/armor/horse_armor_diamond.png exactly 64 64
+drop textures/entity/horse/armor/horse_armor_gold.png exactly 64 64
+drop textures/entity/horse/armor/horse_armor_iron.png exactly 64 64
+drop textures/entity/zombie_villager/zombie_villager.png
+folder textures/blocks/ textures/block/
+folder textures/items/ textures/item/
+tex blocks/anvil_base block/anvil
+tex blocks/anvil_top_damaged_0 block/anvil_top
+tex blocks/anvil_top_damaged_1 block/chipped_anvil_top
+tex blocks/anvil_top_damaged_2 block/damaged_anvil_top
+tex blocks/beetroots_stage_0 block/beetroots_stage0
+tex blocks/beetroots_stage_1 block/beetroots_stage1
+tex blocks/beetroots_stage_2 block/beetroots_stage2
+tex blocks/beetroots_stage_3 block/beetroots_stage3
+tex blocks/brick block/bricks
+tex blocks/carrots_stage_0 block/carrots_stage0
+tex blocks/carrots_stage_1 block/carrots_stage1
+tex blocks/carrots_stage_2 block/carrots_stage2
+tex blocks/carrots_stage_3 block/carrots_stage3
+tex blocks/cobblestone_mossy block/mossy_cobblestone
+tex blocks/cocoa_stage_0 block/cocoa_stage0
+tex blocks/cocoa_stage_1 block/cocoa_stage1
+tex blocks/cocoa_stage_2 block/cocoa_stage2
+tex blocks/comparator_off block/comparator
+tex blocks/concrete_black block/black_concrete
+tex blocks/concrete_blue block/blue_concrete
+tex blocks/concrete_brown block/brown_concrete
+tex blocks/concrete_cyan block/cyan_concrete
+tex blocks/concrete_gray block/gray_concrete
+tex blocks/concrete_green block/green_concrete
+tex blocks/concrete_light_blue block/light_blue_concrete
+tex blocks/concrete_lime block/lime_concrete
+tex blocks/concrete_magenta block/magenta_concrete
+tex blocks/concrete_orange block/orange_concrete
+tex blocks/concrete_pink block/pink_concrete
+tex blocks/concrete_powder_black block/black_concrete_powder
+tex blocks/concrete_powder_blue block/blue_concrete_powder
+tex blocks/concrete_powder_brown block/brown_concrete_powder
+tex blocks/concrete_powder_cyan block/cyan_concrete_powder
+tex blocks/concrete_powder_gray block/gray_concrete_powder
+tex blocks/concrete_powder_green block/green_concrete_powder
+tex blocks/concrete_powder_light_blue block/light_blue_concrete_powder
+tex blocks/concrete_powder_lime block/lime_concrete_powder
+tex blocks/concrete_powder_magenta block/magenta_concrete_powder
+tex blocks/concrete_powder_orange block/orange_concrete_powder
+tex blocks/concrete_powder_pink block/pink_concrete_powder
+tex blocks/concrete_powder_purple block/purple_concrete_powder
+tex blocks/concrete_powder_red block/red_concrete_powder
+tex blocks/concrete_powder_silver block/light_gray_concrete_powder
+tex blocks/concrete_powder_white block/white_concrete_powder
+tex blocks/concrete_powder_yellow block/yellow_concrete_powder
+tex blocks/concrete_purple block/purple_concrete
+tex blocks/concrete_red block/red_concrete
+tex blocks/concrete_silver block/light_gray_concrete
+tex blocks/concrete_white block/white_concrete
+tex blocks/concrete_yellow block/yellow_concrete
+tex blocks/deadbush block/dead_bush
+tex blocks/dirt_podzol_side block/podzol_side
+tex blocks/dirt_podzol_top block/podzol_top
+tex blocks/dispenser_front_horizontal block/dispenser_front
+tex blocks/door_acacia_lower block/acacia_door_bottom
+tex blocks/door_acacia_upper block/acacia_door_top
+tex blocks/door_birch_lower block/birch_door_bottom
+tex blocks/door_birch_upper block/birch_door_top
+tex blocks/door_dark_oak_lower block/dark_oak_door_bottom
+tex blocks/door_dark_oak_upper block/dark_oak_door_top
+tex blocks/door_iron_lower block/iron_door_bottom
+tex blocks/door_iron_upper block/iron_door_top
+tex blocks/door_jungle_lower block/jungle_door_bottom
+tex blocks/door_jungle_upper block/jungle_door_top
+tex blocks/door_spruce_lower block/spruce_door_bottom
+tex blocks/door_spruce_upper block/spruce_door_top
+tex blocks/door_wood_lower block/oak_door_bottom
+tex blocks/door_wood_upper block/oak_door_top
+tex blocks/double_plant_fern_bottom block/large_fern_bottom
+tex blocks/double_plant_fern_top block/large_fern_top
+tex blocks/double_plant_grass_bottom block/tall_grass_bottom
+tex blocks/double_plant_grass_top block/tall_grass_top
+tex blocks/double_plant_paeonia_bottom block/peony_bottom
+tex blocks/double_plant_paeonia_top block/peony_top
+tex blocks/double_plant_rose_bottom block/rose_bush_bottom
+tex blocks/double_plant_rose_top block/rose_bush_top
+tex blocks/double_plant_sunflower_back block/sunflower_back
+tex blocks/double_plant_sunflower_bottom block/sunflower_bottom
+tex blocks/double_plant_sunflower_front block/sunflower_front
+tex blocks/double_plant_sunflower_top block/sunflower_top
+tex blocks/double_plant_syringa_bottom block/lilac_bottom
+tex blocks/double_plant_syringa_top block/lilac_top
+tex blocks/dropper_front_horizontal block/dropper_front
+tex blocks/end_bricks block/end_stone_bricks
+tex blocks/endframe_eye block/end_portal_frame_eye
+tex blocks/endframe_side block/end_portal_frame_side
+tex blocks/endframe_top block/end_portal_frame_top
+tex blocks/farmland_dry block/farmland
+tex blocks/farmland_wet block/farmland_moist
+tex blocks/fire_layer_0 block/fire_0
+tex blocks/fire_layer_1 block/fire_1
+tex blocks/flower_allium block/allium
+tex blocks/flower_blue_orchid block/blue_orchid
+tex blocks/flower_dandelion block/dandelion
+tex blocks/flower_houstonia block/azure_bluet
+tex blocks/flower_oxeye_daisy block/oxeye_daisy
+tex blocks/flower_rose block/poppy
+tex blocks/flower_tulip_orange block/orange_tulip
+tex blocks/flower_tulip_pink block/pink_tulip
+tex blocks/flower_tulip_red block/red_tulip
+tex blocks/flower_tulip_white block/white_tulip
+tex blocks/furnace_front_off block/furnace_front
+tex blocks/glass_black block/black_stained_glass
+tex blocks/glass_blue block/blue_stained_glass
+tex blocks/glass_brown block/brown_stained_glass
+tex blocks/glass_cyan block/cyan_stained_glass
+tex blocks/glass_gray block/gray_stained_glass
+tex blocks/glass_green block/green_stained_glass
+tex blocks/glass_light_blue block/light_blue_stained_glass
+tex blocks/glass_lime block/lime_stained_glass
+tex blocks/glass_magenta block/magenta_stained_glass
+tex blocks/glass_orange block/orange_stained_glass
+tex blocks/glass_pane_top_black block/black_stained_glass_pane_top
+tex blocks/glass_pane_top_blue block/blue_stained_glass_pane_top
+tex blocks/glass_pane_top_brown block/brown_stained_glass_pane_top
+tex blocks/glass_pane_top_cyan block/cyan_stained_glass_pane_top
+tex blocks/glass_pane_top_gray block/gray_stained_glass_pane_top
+tex blocks/glass_pane_top_green block/green_stained_glass_pane_top
+tex blocks/glass_pane_top_light_blue block/light_blue_stained_glass_pane_top
+tex blocks/glass_pane_top_lime block/lime_stained_glass_pane_top
+tex blocks/glass_pane_top_magenta block/magenta_stained_glass_pane_top
+tex blocks/glass_pane_top_orange block/orange_stained_glass_pane_top
+tex blocks/glass_pane_top_pink block/pink_stained_glass_pane_top
+tex blocks/glass_pane_top_purple block/purple_stained_glass_pane_top
+tex blocks/glass_pane_top_red block/red_stained_glass_pane_top
+tex blocks/glass_pane_top_silver block/light_gray_stained_glass_pane_top
+tex blocks/glass_pane_top_white block/white_stained_glass_pane_top
+tex blocks/glass_pane_top_yellow block/yellow_stained_glass_pane_top
+tex blocks/glass_pink block/pink_stained_glass
+tex blocks/glass_purple block/purple_stained_glass
+tex blocks/glass_red block/red_stained_glass
+tex blocks/glass_silver block/light_gray_stained_glass
+tex blocks/glass_white block/white_stained_glass
+tex blocks/glass_yellow block/yellow_stained_glass
+tex blocks/glazed_terracotta_black block/black_glazed_terracotta
+tex blocks/glazed_terracotta_blue block/blue_glazed_terracotta
+tex blocks/glazed_terracotta_brown block/brown_glazed_terracotta
+tex blocks/glazed_terracotta_cyan block/cyan_glazed_terracotta
+tex blocks/glazed_terracotta_gray block/gray_glazed_terracotta
+tex blocks/glazed_terracotta_green block/green_glazed_terracotta
+tex blocks/glazed_terracotta_light_blue block/light_blue_glazed_terracotta
+tex blocks/glazed_terracotta_lime block/lime_glazed_terracotta
+tex blocks/glazed_terracotta_magenta block/magenta_glazed_terracotta
+tex blocks/glazed_terracotta_orange block/orange_glazed_terracotta
+tex blocks/glazed_terracotta_pink block/pink_glazed_terracotta
+tex blocks/glazed_terracotta_purple block/purple_glazed_terracotta
+tex blocks/glazed_terracotta_red block/red_glazed_terracotta
+tex blocks/glazed_terracotta_silver block/light_gray_glazed_terracotta
+tex blocks/glazed_terracotta_white block/white_glazed_terracotta
+tex blocks/glazed_terracotta_yellow block/yellow_glazed_terracotta
+tex blocks/grass_side block/grass_block_side
+tex blocks/grass_side_overlay block/grass_block_side_overlay
+tex blocks/grass_side_snowed block/grass_block_snow
+tex blocks/grass_top block/grass_block_top
+tex blocks/hardened_clay block/terracotta
+tex blocks/hardened_clay_stained_black block/black_terracotta
+tex blocks/hardened_clay_stained_blue block/blue_terracotta
+tex blocks/hardened_clay_stained_brown block/brown_terracotta
+tex blocks/hardened_clay_stained_cyan block/cyan_terracotta
+tex blocks/hardened_clay_stained_gray block/gray_terracotta
+tex blocks/hardened_clay_stained_green block/green_terracotta
+tex blocks/hardened_clay_stained_light_blue block/light_blue_terracotta
+tex blocks/hardened_clay_stained_lime block/lime_terracotta
+tex blocks/hardened_clay_stained_magenta block/magenta_terracotta
+tex blocks/hardened_clay_stained_orange block/orange_terracotta
+tex blocks/hardened_clay_stained_pink block/pink_terracotta
+tex blocks/hardened_clay_stained_purple block/purple_terracotta
+tex blocks/hardened_clay_stained_red block/red_terracotta
+tex blocks/hardened_clay_stained_silver block/light_gray_terracotta
+tex blocks/hardened_clay_stained_white block/white_terracotta
+tex blocks/hardened_clay_stained_yellow block/yellow_terracotta
+tex blocks/ice_packed block/packed_ice
+tex blocks/itemframe_background block/item_frame
+tex blocks/leaves_acacia block/acacia_leaves
+tex blocks/leaves_big_oak block/dark_oak_leaves
+tex blocks/leaves_birch block/birch_leaves
+tex blocks/leaves_jungle block/jungle_leaves
+tex blocks/leaves_oak block/oak_leaves
+tex blocks/leaves_spruce block/spruce_leaves
+tex blocks/log_acacia block/acacia_log
+tex blocks/log_acacia_top block/acacia_log_top
+tex blocks/log_big_oak block/dark_oak_log
+tex blocks/log_big_oak_top block/dark_oak_log_top
+tex blocks/log_birch block/birch_log
+tex blocks/log_birch_top block/birch_log_top
+tex blocks/log_jungle block/jungle_log
+tex blocks/log_jungle_top block/jungle_log_top
+tex blocks/log_oak block/oak_log
+tex blocks/log_oak_top block/oak_log_top
+tex blocks/log_spruce block/spruce_log
+tex blocks/log_spruce_top block/spruce_log_top
+tex blocks/melon_stem_connected block/attached_melon_stem
+tex blocks/melon_stem_disconnected block/melon_stem
+tex blocks/mob_spawner block/spawner
+tex blocks/mushroom_block_skin_brown block/brown_mushroom_block
+tex blocks/mushroom_block_skin_red block/red_mushroom_block
+tex blocks/mushroom_block_skin_stem block/mushroom_stem
+tex blocks/mushroom_brown block/brown_mushroom
+tex blocks/mushroom_red block/red_mushroom
+tex blocks/nether_brick block/nether_bricks
+tex blocks/nether_wart_stage_0 block/nether_wart_stage0
+tex blocks/nether_wart_stage_1 block/nether_wart_stage1
+tex blocks/nether_wart_stage_2 block/nether_wart_stage2
+tex blocks/noteblock block/note_block
+tex blocks/observer_back_lit block/observer_back_on
+tex blocks/piston_top_normal block/piston_top
+tex blocks/planks_acacia block/acacia_planks
+tex blocks/planks_big_oak block/dark_oak_planks
+tex blocks/planks_birch block/birch_planks
+tex blocks/planks_jungle block/jungle_planks
+tex blocks/planks_oak block/oak_planks
+tex blocks/planks_spruce block/spruce_planks
+tex blocks/portal block/nether_portal
+tex blocks/potatoes_stage_0 block/potatoes_stage0
+tex blocks/potatoes_stage_1 block/potatoes_stage1
+tex blocks/potatoes_stage_2 block/potatoes_stage2
+tex blocks/potatoes_stage_3 block/potatoes_stage3
+tex blocks/prismarine_dark block/dark_prismarine
+tex blocks/prismarine_rough block/prismarine
+tex blocks/pumpkin_face_off block/carved_pumpkin
+tex blocks/pumpkin_face_on block/jack_o_lantern
+tex blocks/pumpkin_stem_connected block/attached_pumpkin_stem
+tex blocks/pumpkin_stem_disconnected block/pumpkin_stem
+tex blocks/quartz_block_chiseled block/chiseled_quartz_block
+tex blocks/quartz_block_chiseled_top block/chiseled_quartz_block_top
+tex blocks/quartz_block_lines block/quartz_pillar
+tex blocks/quartz_block_lines_top block/quartz_pillar_top
+tex blocks/quartz_ore block/nether_quartz_ore
+tex blocks/rail_activator block/activator_rail
+tex blocks/rail_activator_powered block/activator_rail_on
+tex blocks/rail_detector block/detector_rail
+tex blocks/rail_detector_powered block/detector_rail_on
+tex blocks/rail_golden block/powered_rail
+tex blocks/rail_golden_powered block/powered_rail_on
+tex blocks/rail_normal block/rail
+tex blocks/rail_normal_turned block/rail_corner
+tex blocks/red_nether_brick block/red_nether_bricks
+tex blocks/red_sandstone_carved block/chiseled_red_sandstone
+tex blocks/red_sandstone_normal block/red_sandstone
+tex blocks/red_sandstone_smooth block/cut_red_sandstone
+tex blocks/redstone_lamp_off block/redstone_lamp
+tex blocks/redstone_torch_on block/redstone_torch
+tex blocks/reeds block/sugar_cane
+tex blocks/repeater_off block/repeater
+tex blocks/sandstone_carved block/chiseled_sandstone
+tex blocks/sandstone_normal block/sandstone
+tex blocks/sandstone_smooth block/cut_sandstone
+tex blocks/sapling_acacia block/acacia_sapling
+tex blocks/sapling_birch block/birch_sapling
+tex blocks/sapling_jungle block/jungle_sapling
+tex blocks/sapling_oak block/oak_sapling
+tex blocks/sapling_roofed_oak block/dark_oak_sapling
+tex blocks/sapling_spruce block/spruce_sapling
+tex blocks/shulker_top_black block/black_shulker_box
+tex blocks/shulker_top_blue block/blue_shulker_box
+tex blocks/shulker_top_brown block/brown_shulker_box
+tex blocks/shulker_top_cyan block/cyan_shulker_box
+tex blocks/shulker_top_gray block/gray_shulker_box
+tex blocks/shulker_top_green block/green_shulker_box
+tex blocks/shulker_top_light_blue block/light_blue_shulker_box
+tex blocks/shulker_top_lime block/lime_shulker_box
+tex blocks/shulker_top_magenta block/magenta_shulker_box
+tex blocks/shulker_top_orange block/orange_shulker_box
+tex blocks/shulker_top_pink block/pink_shulker_box
+tex blocks/shulker_top_purple block/shulker_box
+tex blocks/shulker_top_red block/red_shulker_box
+tex blocks/shulker_top_silver block/light_gray_shulker_box
+tex blocks/shulker_top_white block/white_shulker_box
+tex blocks/shulker_top_yellow block/yellow_shulker_box
+tex blocks/slime block/slime_block
+tex blocks/sponge_wet block/wet_sponge
+tex blocks/stone_andesite block/andesite
+tex blocks/stone_andesite_smooth block/polished_andesite
+tex blocks/stone_diorite block/diorite
+tex blocks/stone_diorite_smooth block/polished_diorite
+tex blocks/stone_granite block/granite
+tex blocks/stone_granite_smooth block/polished_granite
+tex blocks/stonebrick block/stone_bricks
+tex blocks/stonebrick_carved block/chiseled_stone_bricks
+tex blocks/stonebrick_cracked block/cracked_stone_bricks
+tex blocks/stonebrick_mossy block/mossy_stone_bricks
+tex blocks/tallgrass block/grass
+tex blocks/torch_on block/torch
+tex blocks/trapdoor block/oak_trapdoor
+tex blocks/trip_wire block/tripwire
+tex blocks/trip_wire_source block/tripwire_hook
+tex blocks/waterlily block/lily_pad
+tex blocks/web block/cobweb
+tex blocks/wheat_stage_0 block/wheat_stage0
+tex blocks/wheat_stage_1 block/wheat_stage1
+tex blocks/wheat_stage_2 block/wheat_stage2
+tex blocks/wheat_stage_3 block/wheat_stage3
+tex blocks/wheat_stage_4 block/wheat_stage4
+tex blocks/wheat_stage_5 block/wheat_stage5
+tex blocks/wheat_stage_6 block/wheat_stage6
+tex blocks/wheat_stage_7 block/wheat_stage7
+tex blocks/wool_colored_black block/black_wool
+tex blocks/wool_colored_blue block/blue_wool
+tex blocks/wool_colored_brown block/brown_wool
+tex blocks/wool_colored_cyan block/cyan_wool
+tex blocks/wool_colored_gray block/gray_wool
+tex blocks/wool_colored_green block/green_wool
+tex blocks/wool_colored_light_blue block/light_blue_wool
+tex blocks/wool_colored_lime block/lime_wool
+tex blocks/wool_colored_magenta block/magenta_wool
+tex blocks/wool_colored_orange block/orange_wool
+tex blocks/wool_colored_pink block/pink_wool
+tex blocks/wool_colored_purple block/purple_wool
+tex blocks/wool_colored_red block/red_wool
+tex blocks/wool_colored_silver block/light_gray_wool
+tex blocks/wool_colored_white block/white_wool
+tex blocks/wool_colored_yellow block/yellow_wool
+tex entity/bed/silver entity/bed/light_gray
+tex entity/boat/boat_acacia entity/boat/acacia
+tex entity/boat/boat_birch entity/boat/birch
+tex entity/boat/boat_darkoak entity/boat/dark_oak
+tex entity/boat/boat_jungle entity/boat/jungle
+tex entity/boat/boat_oak entity/boat/oak
+tex entity/boat/boat_spruce entity/boat/spruce
+tex entity/endercrystal/endercrystal entity/end_crystal/end_crystal
+tex entity/endercrystal/endercrystal_beam entity/end_crystal/end_crystal_beam
+tex entity/illager/fangs entity/illager/evoker_fangs
+tex entity/illager/illusionist entity/illager/illusioner
+tex entity/llama/decor/decor_black entity/llama/decor/black
+tex entity/llama/decor/decor_blue entity/llama/decor/blue
+tex entity/llama/decor/decor_brown entity/llama/decor/brown
+tex entity/llama/decor/decor_cyan entity/llama/decor/cyan
+tex entity/llama/decor/decor_gray entity/llama/decor/gray
+tex entity/llama/decor/decor_green entity/llama/decor/green
+tex entity/llama/decor/decor_light_blue entity/llama/decor/light_blue
+tex entity/llama/decor/decor_lime entity/llama/decor/lime
+tex entity/llama/decor/decor_magenta entity/llama/decor/magenta
+tex entity/llama/decor/decor_orange entity/llama/decor/orange
+tex entity/llama/decor/decor_pink entity/llama/decor/pink
+tex entity/llama/decor/decor_purple entity/llama/decor/purple
+tex entity/llama/decor/decor_red entity/llama/decor/red
+tex entity/llama/decor/decor_silver entity/llama/decor/light_gray
+tex entity/llama/decor/decor_white entity/llama/decor/white
+tex entity/llama/decor/decor_yellow entity/llama/decor/yellow
+tex entity/llama/llama_brown entity/llama/brown
+tex entity/llama/llama_creamy entity/llama/creamy
+tex entity/llama/llama_gray entity/llama/gray
+tex entity/llama/llama_white entity/llama/white
+tex entity/shulker/shulker_silver entity/shulker/shulker_light_gray
+tex entity/snowman entity/snow_golem
+tex items/apple_golden item/golden_apple
+tex items/beef_cooked item/cooked_beef
+tex items/beef_raw item/beef
+tex items/book_enchanted item/enchanted_book
+tex items/book_normal item/book
+tex items/book_writable item/writable_book
+tex items/book_written item/written_book
+tex items/bow_standby item/bow
+tex items/bucket_empty item/bucket
+tex items/bucket_lava item/lava_bucket
+tex items/bucket_milk item/milk_bucket
+tex items/bucket_water item/water_bucket
+tex items/carrot_golden item/golden_carrot
+tex items/chicken_cooked item/cooked_chicken
+tex items/chicken_raw item/chicken
+tex items/chorus_fruit_popped item/popped_chorus_fruit
+tex items/door_acacia item/acacia_door
+tex items/door_birch item/birch_door
+tex items/door_dark_oak item/dark_oak_door
+tex items/door_iron item/iron_door
+tex items/door_jungle item/jungle_door
+tex items/door_spruce item/spruce_door
+tex items/door_wood item/oak_door
+tex items/dye_powder_black item/ink_sac
+tex items/dye_powder_blue item/lapis_lazuli
+tex items/dye_powder_brown item/cocoa_beans
+tex items/dye_powder_cyan item/cyan_dye
+tex items/dye_powder_gray item/gray_dye
+tex items/dye_powder_green item/cactus_green
+tex items/dye_powder_light_blue item/light_blue_dye
+tex items/dye_powder_lime item/lime_dye
+tex items/dye_powder_magenta item/magenta_dye
+tex items/dye_powder_orange item/orange_dye
+tex items/dye_powder_pink item/pink_dye
+tex items/dye_powder_purple item/purple_dye
+tex items/dye_powder_red item/rose_red
+tex items/dye_powder_silver item/light_gray_dye
+tex items/dye_powder_white item/bone_meal
+tex items/dye_powder_yellow item/dandelion_yellow
+tex items/fireball item/fire_charge
+tex items/fireworks item/firework_rocket
+tex items/fireworks_charge item/firework_star
+tex items/fireworks_charge_overlay item/firework_star_overlay
+tex items/fish_clownfish_raw item/tropical_fish
+tex items/fish_cod_cooked item/cooked_cod
+tex items/fish_cod_raw item/cod
+tex items/fish_pufferfish_raw item/pufferfish
+tex items/fish_salmon_cooked item/cooked_salmon
+tex items/fish_salmon_raw item/salmon
+tex items/fishing_rod_uncast item/fishing_rod
+tex items/gold_axe item/golden_axe
+tex items/gold_boots item/golden_boots
+tex items/gold_chestplate item/golden_chestplate
+tex items/gold_helmet item/golden_helmet
+tex items/gold_hoe item/golden_hoe
+tex items/gold_horse_armor item/golden_horse_armor
+tex items/gold_leggings item/golden_leggings
+tex items/gold_pickaxe item/golden_pickaxe
+tex items/gold_shovel item/golden_shovel
+tex items/gold_sword item/golden_sword
+tex items/map_empty item/map
+tex items/map_filled item/filled_map
+tex items/map_filled_markings item/filled_map_markings
+tex items/melon item/melon_slice
+tex items/melon_speckled item/glistering_melon_slice
+tex items/minecart_chest item/chest_minecart
+tex items/minecart_command_block item/command_block_minecart
+tex items/minecart_furnace item/furnace_minecart
+tex items/minecart_hopper item/hopper_minecart
+tex items/minecart_normal item/minecart
+tex items/minecart_tnt item/tnt_minecart
+tex items/mutton_cooked item/cooked_mutton
+tex items/mutton_raw item/mutton
+tex items/netherbrick item/nether_brick
+tex items/porkchop_cooked item/cooked_porkchop
+tex items/porkchop_raw item/porkchop
+tex items/potato_baked item/baked_potato
+tex items/potato_poisonous item/poisonous_potato
+tex items/potion_bottle_drinkable item/potion
+tex items/potion_bottle_empty item/glass_bottle
+tex items/potion_bottle_lingering item/lingering_potion
+tex items/potion_bottle_splash item/splash_potion
+tex items/rabbit_cooked item/cooked_rabbit
+tex items/rabbit_raw item/rabbit
+tex items/record_11 item/music_disc_11
+tex items/record_13 item/music_disc_13
+tex items/record_blocks item/music_disc_blocks
+tex items/record_cat item/music_disc_cat
+tex items/record_chirp item/music_disc_chirp
+tex items/record_far item/music_disc_far
+tex items/record_mall item/music_disc_mall
+tex items/record_mellohi item/music_disc_mellohi
+tex items/record_stal item/music_disc_stal
+tex items/record_strad item/music_disc_strad
+tex items/record_wait item/music_disc_wait
+tex items/record_ward item/music_disc_ward
+tex items/redstone_dust item/redstone
+tex items/reeds item/sugar_cane
+tex items/seeds_melon item/melon_seeds
+tex items/seeds_pumpkin item/pumpkin_seeds
+tex items/seeds_wheat item/wheat_seeds
+tex items/slimeball item/slime_ball
+tex items/spider_eye_fermented item/fermented_spider_eye
+tex items/totem item/totem_of_undying
+tex items/wood_axe item/wooden_axe
+tex items/wood_hoe item/wooden_hoe
+tex items/wood_pickaxe item/wooden_pickaxe
+tex items/wood_shovel item/wooden_shovel
+tex items/wood_sword item/wooden_sword
+tex items/wooden_armorstand item/armor_stand
+model block/acacia_bark block/acacia_wood
+model block/acacia_door_bottom_rh block/acacia_door_bottom_hinge
+model block/acacia_door_top_rh block/acacia_door_top_hinge
+model block/acacia_fence_gate_closed block/acacia_fence_gate
+model block/acacia_inner_stairs block/acacia_stairs_inner
+model block/acacia_outer_stairs block/acacia_stairs_outer
+model block/acacia_wall_gate_closed block/acacia_fence_gate_wall
+model block/acacia_wall_gate_open block/acacia_fence_gate_wall_open
+model block/activator_rail_active_flat block/activator_rail_on
+model block/activator_rail_active_raised_ne block/activator_rail_on_raised_ne
+model block/activator_rail_active_raised_sw block/activator_rail_on_raised_sw
+model block/activator_rail_flat block/activator_rail
+model block/andesite_smooth block/polished_andesite
+model block/anvil_slightly_damaged block/chipped_anvil
+model block/anvil_undamaged block/anvil
+model block/anvil_very_damaged block/damaged_anvil
+model block/birch_bark block/birch_wood
+model block/birch_door_bottom_rh block/birch_door_bottom_hinge
+model block/birch_door_top_rh block/birch_door_top_hinge
+model block/birch_fence_gate_closed block/birch_fence_gate
+model block/birch_inner_stairs block/birch_stairs_inner
+model block/birch_outer_stairs block/birch_stairs_outer
+model block/birch_wall_gate_closed block/birch_fence_gate_wall
+model block/birch_wall_gate_open block/birch_fence_gate_wall_open
+model block/brick block/bricks
+model block/brick_inner_stairs block/brick_stairs_inner
+model block/brick_outer_stairs block/brick_stairs_outer
+model block/brown_mushroom_block_cap_all block/brown_mushroom_block_inventory
+model block/brown_mushroom_block_stem_all block/mushroom_stem_inventory
+model block/cake_uneaten block/cake
+model block/carpet_black block/black_carpet
+model block/carpet_blue block/blue_carpet
+model block/carpet_brown block/brown_carpet
+model block/carpet_cyan block/cyan_carpet
+model block/carpet_gray block/gray_carpet
+model block/carpet_green block/green_carpet
+model block/carpet_light_blue block/light_blue_carpet
+model block/carpet_lime block/lime_carpet
+model block/carpet_magenta block/magenta_carpet
+model block/carpet_orange block/orange_carpet
+model block/carpet_pink block/pink_carpet
+model block/carpet_purple block/purple_carpet
+model block/carpet_red block/red_carpet
+model block/carpet_silver block/light_gray_carpet
+model block/carpet_white block/white_carpet
+model block/carpet_yellow block/yellow_carpet
+model block/cauldron_empty block/cauldron
+model block/cobblestone_wall_mossy_inventory block/mossy_cobblestone_wall_inventory
+model block/cocoa_age0_s block/cocoa_stage0
+model block/cocoa_age1_s block/cocoa_stage1
+model block/cocoa_age2_s block/cocoa_stage2
+model block/comparator_lit block/comparator_on
+model block/comparator_lit_subtract block/comparator_on_subtract
+model block/comparator_unlit block/comparator
+model block/comparator_unlit_subtract block/comparator_subtract
+model block/daisy block/oxeye_daisy
+model block/dark_oak_bark block/dark_oak_wood
+model block/dark_oak_door_bottom_rh block/dark_oak_door_bottom_hinge
+model block/dark_oak_door_top_rh block/dark_oak_door_top_hinge
+model block/dark_oak_fence_gate_closed block/dark_oak_fence_gate
+model block/dark_oak_inner_stairs block/dark_oak_stairs_inner
+model block/dark_oak_outer_stairs block/dark_oak_stairs_outer
+model block/dark_oak_wall_gate_closed block/dark_oak_fence_gate_wall
+model block/dark_oak_wall_gate_open block/dark_oak_fence_gate_wall_open
+model block/detector_rail_flat block/detector_rail
+model block/detector_rail_powered_flat block/detector_rail_on
+model block/detector_rail_powered_raised_ne block/detector_rail_on_raised_ne
+model block/detector_rail_powered_raised_sw block/detector_rail_on_raised_sw
+model block/diorite_smooth block/polished_diorite
+model block/double_fern_bottom block/large_fern_bottom
+model block/double_fern_top block/large_fern_top
+model block/double_grass_bottom block/tall_grass_bottom
+model block/double_grass_top block/tall_grass_top
+model block/double_paeonia_bottom block/peony_bottom
+model block/double_paeonia_top block/peony_top
+model block/double_rose_bottom block/rose_bush_bottom
+model block/double_rose_top block/rose_bush_top
+model block/double_stone block/stone_slab_double
+model block/double_stone_top block/smooth_stone
+model block/double_sunflower_bottom block/sunflower_bottom
+model block/double_sunflower_top block/sunflower_top
+model block/double_syringa_bottom block/lilac_bottom
+model block/double_syringa_top block/lilac_top
+model block/enchanting_table_base block/enchanting_table
+model block/end_bricks block/end_stone_bricks
+model block/end_portal_frame_empty block/end_portal_frame
+model block/farmland block/template_farmland
+model block/farmland_dry block/farmland
+model block/fence_gate_closed block/template_fence_gate
+model block/fence_gate_open block/template_fence_gate_open
+model block/flower_pot_acacia block/potted_acacia_sapling
+model block/flower_pot_allium block/potted_allium
+model block/flower_pot_birch block/potted_birch_sapling
+model block/flower_pot_cactus block/potted_cactus
+model block/flower_pot_daisy block/potted_oxeye_daisy
+model block/flower_pot_dandelion block/potted_dandelion
+model block/flower_pot_dark_oak block/potted_dark_oak_sapling
+model block/flower_pot_dead_bush block/potted_dead_bush
+model block/flower_pot_fern block/potted_fern
+model block/flower_pot_houstonia block/potted_azure_bluet
+model block/flower_pot_jungle block/potted_jungle_sapling
+model block/flower_pot_mushroom_brown block/potted_brown_mushroom
+model block/flower_pot_mushroom_red block/potted_red_mushroom
+model block/flower_pot_oak block/potted_oak_sapling
+model block/flower_pot_orchid block/potted_blue_orchid
+model block/flower_pot_rose block/potted_poppy
+model block/flower_pot_spruce block/potted_spruce_sapling
+model block/flower_pot_tulip_orange block/potted_orange_tulip
+model block/flower_pot_tulip_pink block/potted_pink_tulip
+model block/flower_pot_tulip_red block/potted_red_tulip
+model block/flower_pot_tulip_white block/potted_white_tulip
+model block/glass_black block/black_stained_glass
+model block/glass_blue block/blue_stained_glass
+model block/glass_brown block/brown_stained_glass
+model block/glass_cyan block/cyan_stained_glass
+model block/glass_gray block/gray_stained_glass
+model block/glass_green block/green_stained_glass
+model block/glass_light_blue block/light_blue_stained_glass
+model block/glass_lime block/lime_stained_glass
+model block/glass_magenta block/magenta_stained_glass
+model block/glass_orange block/orange_stained_glass
+model block/glass_pink block/pink_stained_glass
+model block/glass_purple block/purple_stained_glass
+model block/glass_red block/red_stained_glass
+model block/glass_silver block/light_gray_stained_glass
+model block/glass_white block/white_stained_glass
+model block/glass_yellow block/yellow_stained_glass
+model block/glazed_terracotta block/template_glazed_terracotta
+model block/golden_rail_active_flat block/powered_rail_on
+model block/golden_rail_active_raised_ne block/powered_rail_on_raised_ne
+model block/golden_rail_active_raised_sw block/powered_rail_on_raised_sw
+model block/golden_rail_flat block/powered_rail
+model block/golden_rail_raised_ne block/powered_rail_raised_ne
+model block/golden_rail_raised_sw block/powered_rail_raised_sw
+model block/granite_smooth block/polished_granite
+model block/grass_normal block/grass_block
+model block/grass_snowed block/grass_block_snow
+model block/half_slab block/slab
+model block/half_slab_acacia block/acacia_slab
+model block/half_slab_birch block/birch_slab
+model block/half_slab_brick block/brick_slab
+model block/half_slab_cobblestone block/cobblestone_slab
+model block/half_slab_dark_oak block/dark_oak_slab
+model block/half_slab_jungle block/jungle_slab
+model block/half_slab_nether_brick block/nether_brick_slab
+model block/half_slab_oak block/oak_slab
+model block/half_slab_purpur block/purpur_slab
+model block/half_slab_quartz block/quartz_slab
+model block/half_slab_red_sandstone block/red_sandstone_slab
+model block/half_slab_sandstone block/sandstone_slab
+model block/half_slab_spruce block/spruce_slab
+model block/half_slab_stone block/stone_slab
+model block/half_slab_stone_brick block/stone_brick_slab
+model block/hardened_clay block/terracotta
+model block/hardened_clay_black block/black_terracotta
+model block/hardened_clay_blue block/blue_terracotta
+model block/hardened_clay_brown block/brown_terracotta
+model block/hardened_clay_cyan block/cyan_terracotta
+model block/hardened_clay_gray block/gray_terracotta
+model block/hardened_clay_green block/green_terracotta
+model block/hardened_clay_light_blue block/light_blue_terracotta
+model block/hardened_clay_lime block/lime_terracotta
+model block/hardened_clay_magenta block/magenta_terracotta
+model block/hardened_clay_orange block/orange_terracotta
+model block/hardened_clay_pink block/pink_terracotta
+model block/hardened_clay_purple block/purple_terracotta
+model block/hardened_clay_red block/red_terracotta
+model block/hardened_clay_silver block/light_gray_terracotta
+model block/hardened_clay_white block/white_terracotta
+model block/hardened_clay_yellow block/yellow_terracotta
+model block/hay block/hay_block
+model block/heavy_pressure_plate_down block/heavy_weighted_pressure_plate_down
+model block/heavy_pressure_plate_up block/heavy_weighted_pressure_plate
+model block/hopper_down block/hopper
+model block/houstonia block/azure_bluet
+model block/iron_door_bottom_rh block/iron_door_bottom_hinge
+model block/iron_door_top_rh block/iron_door_top_hinge
+model block/jungle_bark block/jungle_wood
+model block/jungle_door_bottom_rh block/jungle_door_bottom_hinge
+model block/jungle_door_top_rh block/jungle_door_top_hinge
+model block/jungle_fence_gate_closed block/jungle_fence_gate
+model block/jungle_inner_stairs block/jungle_stairs_inner
+model block/jungle_outer_stairs block/jungle_stairs_outer
+model block/jungle_wall_gate_closed block/jungle_fence_gate_wall
+model block/jungle_wall_gate_open block/jungle_fence_gate_wall_open
+model block/lever_off block/lever_on
+model block/light_pressure_plate_down block/light_weighted_pressure_plate_down
+model block/light_pressure_plate_up block/light_weighted_pressure_plate
+model block/lit_furnace block/furnace_on
+model block/lit_pumpkin block/jack_o_lantern
+model block/lit_redstone_lamp block/redstone_lamp_on
+model block/lit_redstone_ore block/redstone_ore_on
+model block/lit_redstone_torch block/redstone_torch
+model block/lit_redstone_torch_wall block/redstone_wall_torch
+model block/magma block/magma_block
+model block/melon_stem_fruit block/attached_melon_stem
+model block/melon_stem_growth0 block/melon_stem_stage0
+model block/melon_stem_growth1 block/melon_stem_stage1
+model block/melon_stem_growth2 block/melon_stem_stage2
+model block/melon_stem_growth3 block/melon_stem_stage3
+model block/melon_stem_growth4 block/melon_stem_stage4
+model block/melon_stem_growth5 block/melon_stem_stage5
+model block/melon_stem_growth6 block/melon_stem_stage6
+model block/melon_stem_growth7 block/melon_stem_stage7
+model block/mob_spawner_cage block/spawner
+model block/nether_brick block/nether_bricks
+model block/nether_brick_inner_stairs block/nether_brick_stairs_inner
+model block/nether_brick_outer_stairs block/nether_brick_stairs_outer
+model block/normal_rail_curved block/rail_corner
+model block/normal_rail_flat block/rail
+model block/normal_rail_raised_ne block/rail_raised_ne
+model block/normal_rail_raised_sw block/rail_raised_sw
+model block/normal_torch block/torch
+model block/normal_torch_wall block/wall_torch
+model block/noteblock block/note_block
+model block/oak_bark block/oak_wood
+model block/oak_fence_gate_closed block/oak_fence_gate
+model block/oak_inner_stairs block/oak_stairs_inner
+model block/oak_outer_stairs block/oak_stairs_outer
+model block/oak_wall_gate_closed block/oak_fence_gate_wall
+model block/oak_wall_gate_open block/oak_fence_gate_wall_open
+model block/observer_powered block/observer_on
+model block/orchid block/blue_orchid
+model block/pane_noside block/template_glass_pane_noside
+model block/pane_noside_alt block/template_glass_pane_noside_alt
+model block/pane_post block/template_glass_pane_post
+model block/pane_side block/template_glass_pane_side
+model block/pane_side_alt block/template_glass_pane_side_alt
+model block/piston block/template_piston
+model block/piston_extended_normal block/piston_base
+model block/piston_head block/template_piston_head
+model block/piston_head_normal block/piston_head
+model block/piston_head_short block/template_piston_head_short
+model block/piston_head_short_normal block/piston_head_short
+model block/piston_inventory_normal block/piston_inventory
+model block/piston_inventory_sticky block/sticky_piston_inventory
+model block/piston_normal block/piston
+model block/portal_ew block/nether_portal_ew
+model block/portal_ns block/nether_portal_ns
+model block/prismarine_dark block/dark_prismarine
+model block/prismarine_rough block/prismarine
+model block/pumpkin block/carved_pumpkin
+model block/pumpkin_stem_fruit block/attached_pumpkin_stem
+model block/pumpkin_stem_growth0 block/pumpkin_stem_stage0
+model block/pumpkin_stem_growth1 block/pumpkin_stem_stage1
+model block/pumpkin_stem_growth2 block/pumpkin_stem_stage2
+model block/pumpkin_stem_growth3 block/pumpkin_stem_stage3
+model block/pumpkin_stem_growth4 block/pumpkin_stem_stage4
+model block/pumpkin_stem_growth5 block/pumpkin_stem_stage5
+model block/pumpkin_stem_growth6 block/pumpkin_stem_stage6
+model block/pumpkin_stem_growth7 block/pumpkin_stem_stage7
+model block/purpur_inner_stairs block/purpur_stairs_inner
+model block/purpur_outer_stairs block/purpur_stairs_outer
+model block/purpur_pillar_top block/purpur_pillar
+model block/quartz_chiseled block/chiseled_quartz_block
+model block/quartz_inner_stairs block/quartz_stairs_inner
+model block/quartz_lines block/quartz_pillar
+model block/quartz_normal block/quartz_block
+model block/quartz_ore block/nether_quartz_ore
+model block/quartz_outer_stairs block/quartz_stairs_outer
+model block/quartz_top block/smooth_quartz
+model block/rail_raised_ne block/template_rail_raised_ne
+model block/rail_raised_sw block/template_rail_raised_sw
+model block/red_mushroom_block_cap_all block/red_mushroom_block_inventory
+model block/red_mushroom_block_stem_all block/mushroom_stem_inventory
+model block/red_nether_brick block/red_nether_bricks
+model block/red_sandstone_all block/smooth_red_sandstone
+model block/red_sandstone_chiseled block/chiseled_red_sandstone
+model block/red_sandstone_inner_stairs block/red_sandstone_stairs_inner
+model block/red_sandstone_normal block/red_sandstone
+model block/red_sandstone_outer_stairs block/red_sandstone_stairs_outer
+model block/red_sandstone_smooth block/cut_red_sandstone
+model block/redstone_dot block/redstone_dust_dot
+model block/redstone_side block/redstone_dust_side
+model block/redstone_side0 block/redstone_dust_side0
+model block/redstone_side1 block/redstone_dust_side1
+model block/redstone_side_alt block/redstone_dust_side_alt
+model block/redstone_side_alt0 block/redstone_dust_side_alt0
+model block/redstone_side_alt1 block/redstone_dust_side_alt1
+model block/redstone_up block/redstone_dust_up
+model block/reeds block/sugar_cane
+model block/repeater_locked_1tick block/repeater_1tick_locked
+model block/repeater_locked_2tick block/repeater_2tick_locked
+model block/repeater_locked_3tick block/repeater_3tick_locked
+model block/repeater_locked_4tick block/repeater_4tick_locked
+model block/repeater_on_1tick block/repeater_1tick_on
+model block/repeater_on_2tick block/repeater_2tick_on
+model block/repeater_on_3tick block/repeater_3tick_on
+model block/repeater_on_4tick block/repeater_4tick_on
+model block/repeater_on_locked_1tick block/repeater_1tick_on_locked
+model block/repeater_on_locked_2tick block/repeater_2tick_on_locked
+model block/repeater_on_locked_3tick block/repeater_3tick_on_locked
+model block/repeater_on_locked_4tick block/repeater_4tick_on_locked
+model block/sandstone_all block/smooth_sandstone
+model block/sandstone_chiseled block/chiseled_sandstone
+model block/sandstone_inner_stairs block/sandstone_stairs_inner
+model block/sandstone_normal block/sandstone
+model block/sandstone_outer_stairs block/sandstone_stairs_outer
+model block/sandstone_smooth block/cut_sandstone
+model block/silver_concrete block/light_gray_concrete
+model block/silver_concrete_powder block/light_gray_concrete_powder
+model block/silver_glazed_terracotta block/light_gray_glazed_terracotta
+model block/silver_stained_glass_pane_noside block/light_gray_stained_glass_pane_noside
+model block/silver_stained_glass_pane_noside_alt block/light_gray_stained_glass_pane_noside_alt
+model block/silver_stained_glass_pane_post block/light_gray_stained_glass_pane_post
+model block/silver_stained_glass_pane_side block/light_gray_stained_glass_pane_side
+model block/silver_stained_glass_pane_side_alt block/light_gray_stained_glass_pane_side_alt
+model block/silver_wool block/light_gray_wool
+model block/slime block/slime_block
+model block/snow block/snow_block
+model block/sponge_wet block/wet_sponge
+model block/spruce_bark block/spruce_wood
+model block/spruce_door_bottom_rh block/spruce_door_bottom_hinge
+model block/spruce_door_top_rh block/spruce_door_top_hinge
+model block/spruce_fence_gate_closed block/spruce_fence_gate
+model block/spruce_inner_stairs block/spruce_stairs_inner
+model block/spruce_outer_stairs block/spruce_stairs_outer
+model block/spruce_wall_gate_closed block/spruce_fence_gate_wall
+model block/spruce_wall_gate_open block/spruce_fence_gate_wall_open
+model block/stone_brick_inner_stairs block/stone_brick_stairs_inner
+model block/stone_brick_outer_stairs block/stone_brick_stairs_outer
+model block/stone_inner_stairs block/cobblestone_stairs_inner
+model block/stone_outer_stairs block/cobblestone_stairs_outer
+model block/stone_pressure_plate_up block/stone_pressure_plate
+model block/stone_stairs block/cobblestone_stairs
+model block/stonebrick_chiseled block/chiseled_stone_bricks
+model block/stonebrick_cracked block/cracked_stone_bricks
+model block/stonebrick_mossy block/mossy_stone_bricks
+model block/stonebrick_normal block/stone_bricks
+model block/tall_grass block/grass
+model block/torch block/template_torch
+model block/trapdoor_bottom block/template_trapdoor_bottom
+model block/trapdoor_open block/template_trapdoor_open
+model block/trapdoor_top block/template_trapdoor_top
+model block/tripwire_hook_attached_powered block/tripwire_hook_attached_on
+model block/tripwire_hook_powered block/tripwire_hook_on
+model block/unlit_redstone_lamp block/redstone_lamp
+model block/unlit_redstone_torch block/redstone_torch_off
+model block/unlit_redstone_torch_wall block/redstone_wall_torch_off
+model block/upper_slab block/slab_top
+model block/upper_slab_acacia block/acacia_slab_top
+model block/upper_slab_birch block/birch_slab_top
+model block/upper_slab_brick block/brick_slab_top
+model block/upper_slab_cobblestone block/cobblestone_slab_top
+model block/upper_slab_dark_oak block/dark_oak_slab_top
+model block/upper_slab_jungle block/jungle_slab_top
+model block/upper_slab_nether_brick block/nether_brick_slab_top
+model block/upper_slab_oak block/oak_slab_top
+model block/upper_slab_purpur block/purpur_slab_top
+model block/upper_slab_quartz block/quartz_slab_top
+model block/upper_slab_red_sandstone block/red_sandstone_slab_top
+model block/upper_slab_sandstone block/sandstone_slab_top
+model block/upper_slab_spruce block/spruce_slab_top
+model block/upper_slab_stone block/stone_slab_top
+model block/upper_slab_stone_brick block/stone_brick_slab_top
+model block/wall_gate_closed block/template_fence_gate_wall
+model block/wall_gate_open block/template_fence_gate_wall_open
+model block/wall_post block/template_wall_post
+model block/wall_side block/template_wall_side
+model block/waterlily block/lily_pad
+model block/web block/cobweb
+model block/wooden_button block/oak_button
+model block/wooden_button_inventory block/oak_button_inventory
+model block/wooden_button_pressed block/oak_button_pressed
+model block/wooden_door_bottom block/oak_door_bottom
+model block/wooden_door_bottom_rh block/oak_door_bottom_hinge
+model block/wooden_door_top block/oak_door_top
+model block/wooden_door_top_rh block/oak_door_top_hinge
+model block/wooden_pressure_plate_down block/oak_pressure_plate_down
+model block/wooden_pressure_plate_up block/oak_pressure_plate
+model block/wooden_trapdoor_bottom block/oak_trapdoor_bottom
+model block/wooden_trapdoor_open block/oak_trapdoor_open
+model block/wooden_trapdoor_top block/oak_trapdoor_top
+model item/andesite_smooth item/polished_andesite
+model item/anvil_intact item/anvil
+model item/anvil_slightly_damaged item/chipped_anvil
+model item/anvil_very_damaged item/damaged_anvil
+model item/banner item/template_banner
+model item/bed item/template_bed
+model item/black_stained_hardened_clay item/black_terracotta
+model item/blue_stained_hardened_clay item/blue_terracotta
+model item/bottle_drinkable item/potion
+model item/bottle_lingering item/lingering_potion
+model item/bottle_splash item/splash_potion
+model item/brick_block item/bricks
+model item/brown_stained_hardened_clay item/brown_terracotta
+model item/chiseled_brick_monster_egg item/infested_chiseled_stone_bricks
+model item/chiseled_stonebrick item/chiseled_stone_bricks
+model item/chorus_fruit_popped item/popped_chorus_fruit
+model item/clownfish item/tropical_fish
+model item/cobblestone_monster_egg item/infested_cobblestone
+model item/cracked_brick_monster_egg item/infested_cracked_stone_bricks
+model item/cracked_stonebrick item/cracked_stone_bricks
+model item/cyan_stained_hardened_clay item/cyan_terracotta
+model item/diorite_smooth item/polished_diorite
+model item/double_fern item/large_fern
+model item/double_grass item/tall_grass
+model item/double_rose item/rose_bush
+model item/dye_black item/ink_sac
+model item/dye_blue item/lapis_lazuli
+model item/dye_brown item/cocoa_beans
+model item/dye_cyan item/cyan_dye
+model item/dye_gray item/gray_dye
+model item/dye_green item/cactus_green
+model item/dye_light_blue item/light_blue_dye
+model item/dye_lime item/lime_dye
+model item/dye_magenta item/magenta_dye
+model item/dye_orange item/orange_dye
+model item/dye_pink item/pink_dye
+model item/dye_purple item/purple_dye
+model item/dye_red item/rose_red
+model item/dye_silver item/light_gray_dye
+model item/dye_white item/bone_meal
+model item/dye_yellow item/dandelion_yellow
+model item/end_bricks item/end_stone_bricks
+model item/firework_charge item/firework_star
+model item/fireworks item/firework_rocket
+model item/golden_rail item/powered_rail
+model item/granite_smooth item/polished_granite
+model item/gray_stained_hardened_clay item/gray_terracotta
+model item/green_stained_hardened_clay item/green_terracotta
+model item/hardened_clay item/terracotta
+model item/houstonia item/azure_bluet
+model item/light_blue_stained_hardened_clay item/light_blue_terracotta
+model item/lime_stained_hardened_clay item/lime_terracotta
+model item/lit_pumpkin item/jack_o_lantern
+model item/magenta_stained_hardened_clay item/magenta_terracotta
+model item/magma item/magma_block
+model item/melon item/melon_slice
+model item/melon_block item/melon
+model item/mob_spawner item/spawner
+model item/mossy_brick_monster_egg item/infested_mossy_stone_bricks
+model item/mossy_stonebrick item/mossy_stone_bricks
+model item/nether_brick item/nether_bricks
+model item/netherbrick item/nether_brick
+model item/noteblock item/note_block
+model item/orange_stained_hardened_clay item/orange_terracotta
+model item/paeonia item/peony
+model item/pink_stained_hardened_clay item/pink_terracotta
+model item/pumpkin item/carved_pumpkin
+model item/purple_stained_hardened_clay item/purple_terracotta
+model item/quartz_column item/quartz_pillar
+model item/quartz_ore item/nether_quartz_ore
+model item/record_11 item/music_disc_11
+model item/record_13 item/music_disc_13
+model item/record_blocks item/music_disc_blocks
+model item/record_cat item/music_disc_cat
+model item/record_chirp item/music_disc_chirp
+model item/record_far item/music_disc_far
+model item/record_mall item/music_disc_mall
+model item/record_mellohi item/music_disc_mellohi
+model item/record_stal item/music_disc_stal
+model item/record_strad item/music_disc_strad
+model item/record_wait item/music_disc_wait
+model item/record_ward item/music_disc_ward
+model item/red_nether_brick item/red_nether_bricks
+model item/red_stained_hardened_clay item/red_terracotta
+model item/reeds item/sugar_cane
+model item/shulker_box item/template_shulker_box
+model item/silver_carpet item/light_gray_carpet
+model item/silver_concrete item/light_gray_concrete
+model item/silver_concrete_powder item/light_gray_concrete_powder
+model item/silver_glazed_terracotta item/light_gray_glazed_terracotta
+model item/silver_shulker_box item/light_gray_shulker_box
+model item/silver_stained_glass item/light_gray_stained_glass
+model item/silver_stained_glass_pane item/light_gray_stained_glass_pane
+model item/silver_stained_hardened_clay item/light_gray_terracotta
+model item/silver_wool item/light_gray_wool
+model item/skull item/template_skull
+model item/skull_char item/player_head
+model item/skull_creeper item/creeper_head
+model item/skull_dragon item/dragon_head
+model item/skull_skeleton item/skeleton_skull
+model item/skull_wither item/wither_skeleton_skull
+model item/skull_zombie item/zombie_head
+model item/slime item/slime_block
+model item/smooth_red_sandstone item/cut_red_sandstone
+model item/smooth_sandstone item/cut_sandstone
+model item/snow item/snow_block
+model item/snow_layer item/snow
+model item/spawn_egg item/template_spawn_egg
+model item/speckled_melon item/glistering_melon_slice
+model item/sponge_wet item/wet_sponge
+model item/stone_brick_monster_egg item/infested_stone_bricks
+model item/stone_monster_egg item/infested_stone
+model item/stone_stairs item/cobblestone_stairs
+model item/stonebrick item/stone_bricks
+model item/syringa item/lilac
+model item/tall_grass item/grass
+model item/totem item/totem_of_undying
+model item/trapdoor item/oak_trapdoor
+model item/waterlily item/lily_pad
+model item/web item/cobweb
+model item/white_stained_hardened_clay item/white_terracotta
+model item/wooden_button item/oak_button
+model item/wooden_pressure_plate item/oak_pressure_plate
+model item/yellow_stained_hardened_clay item/yellow_terracotta
+state acacia_door acacia_door
+state acacia_fence acacia_fence
+state acacia_fence_gate acacia_fence_gate
+state acacia_leaves acacia_leaves
+state acacia_log acacia_log
+state acacia_planks acacia_planks
+state acacia_sapling acacia_sapling
+state acacia_slab acacia_slab
+state acacia_stairs acacia_stairs
+state activator_rail activator_rail
+state allium allium
+state andesite andesite
+state beacon beacon
+state bedrock bedrock
+state beetroots beetroots
+state birch_door birch_door
+state birch_fence birch_fence
+state birch_fence_gate birch_fence_gate
+state birch_leaves birch_leaves
+state birch_log birch_log
+state birch_planks birch_planks
+state birch_sapling birch_sapling
+state birch_slab birch_slab
+state birch_stairs birch_stairs
+state black_carpet black_carpet
+state black_concrete black_concrete
+state black_concrete_powder black_concrete_powder
+state black_glazed_terracotta black_glazed_terracotta
+state black_stained_glass black_stained_glass
+state black_stained_glass_pane black_stained_glass_pane
+state black_wool black_wool
+state blue_carpet blue_carpet
+state blue_concrete blue_concrete
+state blue_concrete_powder blue_concrete_powder
+state blue_glazed_terracotta blue_glazed_terracotta
+state blue_orchid blue_orchid
+state blue_stained_glass blue_stained_glass
+state blue_stained_glass_pane blue_stained_glass_pane
+state blue_wool blue_wool
+state bone_block bone_block
+state bookshelf bookshelf
+state brewing_stand brewing_stand
+state brick_slab brick_slab
+state brick_stairs brick_stairs
+state brown_carpet brown_carpet
+state brown_concrete brown_concrete
+state brown_concrete_powder brown_concrete_powder
+state brown_glazed_terracotta brown_glazed_terracotta
+state brown_mushroom brown_mushroom
+state brown_stained_glass brown_stained_glass
+state brown_stained_glass_pane brown_stained_glass_pane
+state brown_wool brown_wool
+state cactus cactus
+state cake cake
+state carrots carrots
+state cauldron cauldron
+state chain_command_block chain_command_block
+state chiseled_quartz_block chiseled_quartz_block
+state chiseled_red_sandstone chiseled_red_sandstone
+state chiseled_sandstone chiseled_sandstone
+state chorus_flower chorus_flower
+state chorus_plant chorus_plant
+state clay clay
+state coal_block coal_block
+state coal_ore coal_ore
+state coarse_dirt coarse_dirt
+state cobblestone cobblestone
+state cobblestone_slab cobblestone_slab
+state cobblestone_wall cobblestone_wall
+state cocoa cocoa
+state command_block command_block
+state crafting_table crafting_table
+state cyan_carpet cyan_carpet
+state cyan_concrete cyan_concrete
+state cyan_concrete_powder cyan_concrete_powder
+state cyan_glazed_terracotta cyan_glazed_terracotta
+state cyan_stained_glass cyan_stained_glass
+state cyan_stained_glass_pane cyan_stained_glass_pane
+state cyan_wool cyan_wool
+state dandelion dandelion
+state dark_oak_door dark_oak_door
+state dark_oak_fence dark_oak_fence
+state dark_oak_fence_gate dark_oak_fence_gate
+state dark_oak_leaves dark_oak_leaves
+state dark_oak_log dark_oak_log
+state dark_oak_planks dark_oak_planks
+state dark_oak_sapling dark_oak_sapling
+state dark_oak_slab dark_oak_slab
+state dark_oak_stairs dark_oak_stairs
+state dark_prismarine dark_prismarine
+state dead_bush dead_bush
+state detector_rail detector_rail
+state diamond_block diamond_block
+state diamond_ore diamond_ore
+state diorite diorite
+state dirt dirt
+state dispenser dispenser
+state dragon_egg dragon_egg
+state dropper dropper
+state emerald_block emerald_block
+state emerald_ore emerald_ore
+state enchanting_table enchanting_table
+state end_portal_frame end_portal_frame
+state end_rod end_rod
+state end_stone end_stone
+state farmland farmland
+state fern fern
+state fire fire
+state frosted_ice frosted_ice
+state glass glass
+state glass_pane glass_pane
+state glowstone glowstone
+state gold_block gold_block
+state gold_ore gold_ore
+state granite granite
+state grass_path grass_path
+state gravel gravel
+state gray_carpet gray_carpet
+state gray_concrete gray_concrete
+state gray_concrete_powder gray_concrete_powder
+state gray_glazed_terracotta gray_glazed_terracotta
+state gray_stained_glass gray_stained_glass
+state gray_stained_glass_pane gray_stained_glass_pane
+state gray_wool gray_wool
+state green_carpet green_carpet
+state green_concrete green_concrete
+state green_concrete_powder green_concrete_powder
+state green_glazed_terracotta green_glazed_terracotta
+state green_stained_glass green_stained_glass
+state green_stained_glass_pane green_stained_glass_pane
+state green_wool green_wool
+state hay_block hay_block
+state heavy_weighted_pressure_plate heavy_weighted_pressure_plate
+state hopper hopper
+state ice ice
+state iron_bars iron_bars
+state iron_block iron_block
+state iron_door iron_door
+state iron_ore iron_ore
+state iron_trapdoor iron_trapdoor
+state jukebox jukebox
+state jungle_door jungle_door
+state jungle_fence jungle_fence
+state jungle_fence_gate jungle_fence_gate
+state jungle_leaves jungle_leaves
+state jungle_log jungle_log
+state jungle_planks jungle_planks
+state jungle_sapling jungle_sapling
+state jungle_slab jungle_slab
+state jungle_stairs jungle_stairs
+state ladder ladder
+state lapis_block lapis_block
+state lapis_ore lapis_ore
+state light_blue_carpet light_blue_carpet
+state light_blue_concrete light_blue_concrete
+state light_blue_concrete_powder light_blue_concrete_powder
+state light_blue_glazed_terracotta light_blue_glazed_terracotta
+state light_blue_stained_glass light_blue_stained_glass
+state light_blue_stained_glass_pane light_blue_stained_glass_pane
+state light_blue_wool light_blue_wool
+state light_weighted_pressure_plate light_weighted_pressure_plate
+state lime_carpet lime_carpet
+state lime_concrete lime_concrete
+state lime_concrete_powder lime_concrete_powder
+state lime_glazed_terracotta lime_glazed_terracotta
+state lime_stained_glass lime_stained_glass
+state lime_stained_glass_pane lime_stained_glass_pane
+state lime_wool lime_wool
+state magenta_carpet magenta_carpet
+state magenta_concrete magenta_concrete
+state magenta_concrete_powder magenta_concrete_powder
+state magenta_glazed_terracotta magenta_glazed_terracotta
+state magenta_stained_glass magenta_stained_glass
+state magenta_stained_glass_pane magenta_stained_glass_pane
+state magenta_wool magenta_wool
+state mossy_cobblestone mossy_cobblestone
+state mossy_cobblestone_wall mossy_cobblestone_wall
+state mycelium mycelium
+state nether_brick_fence nether_brick_fence
+state nether_brick_slab nether_brick_slab
+state nether_brick_stairs nether_brick_stairs
+state nether_wart nether_wart
+state nether_wart_block nether_wart_block
+state netherrack netherrack
+state oak_leaves oak_leaves
+state oak_log oak_log
+state oak_planks oak_planks
+state oak_sapling oak_sapling
+state oak_stairs oak_stairs
+state observer observer
+state obsidian obsidian
+state orange_carpet orange_carpet
+state orange_concrete orange_concrete
+state orange_concrete_powder orange_concrete_powder
+state orange_glazed_terracotta orange_glazed_terracotta
+state orange_stained_glass orange_stained_glass
+state orange_stained_glass_pane orange_stained_glass_pane
+state orange_tulip orange_tulip
+state orange_wool orange_wool
+state oxeye_daisy oxeye_daisy
+state packed_ice packed_ice
+state pink_carpet pink_carpet
+state pink_concrete pink_concrete
+state pink_concrete_powder pink_concrete_powder
+state pink_glazed_terracotta pink_glazed_terracotta
+state pink_stained_glass pink_stained_glass
+state pink_stained_glass_pane pink_stained_glass_pane
+state pink_tulip pink_tulip
+state pink_wool pink_wool
+state piston piston
+state piston_head piston_head
+state podzol podzol
+state poppy poppy
+state potatoes potatoes
+state prismarine prismarine
+state prismarine_bricks prismarine_bricks
+state purple_carpet purple_carpet
+state purple_concrete purple_concrete
+state purple_concrete_powder purple_concrete_powder
+state purple_glazed_terracotta purple_glazed_terracotta
+state purple_stained_glass purple_stained_glass
+state purple_stained_glass_pane purple_stained_glass_pane
+state purple_wool purple_wool
+state purpur_block purpur_block
+state purpur_pillar purpur_pillar
+state purpur_slab purpur_slab
+state purpur_stairs purpur_stairs
+state quartz_block quartz_block
+state quartz_slab quartz_slab
+state quartz_stairs quartz_stairs
+state rail rail
+state red_carpet red_carpet
+state red_concrete red_concrete
+state red_concrete_powder red_concrete_powder
+state red_glazed_terracotta red_glazed_terracotta
+state red_mushroom red_mushroom
+state red_sand red_sand
+state red_sandstone red_sandstone
+state red_sandstone_slab red_sandstone_slab
+state red_sandstone_stairs red_sandstone_stairs
+state red_stained_glass red_stained_glass
+state red_stained_glass_pane red_stained_glass_pane
+state red_tulip red_tulip
+state red_wool red_wool
+state redstone_block redstone_block
+state redstone_wire redstone_wire
+state repeating_command_block repeating_command_block
+state sand sand
+state sandstone sandstone
+state sandstone_slab sandstone_slab
+state sandstone_stairs sandstone_stairs
+state sea_lantern sea_lantern
+state soul_sand soul_sand
+state spruce_door spruce_door
+state spruce_fence spruce_fence
+state spruce_fence_gate spruce_fence_gate
+state spruce_leaves spruce_leaves
+state spruce_log spruce_log
+state spruce_planks spruce_planks
+state spruce_sapling spruce_sapling
+state spruce_slab spruce_slab
+state spruce_stairs spruce_stairs
+state sticky_piston sticky_piston
+state stone stone
+state stone_brick_slab stone_brick_slab
+state stone_brick_stairs stone_brick_stairs
+state stone_pressure_plate stone_pressure_plate
+state stone_slab stone_slab
+state structure_block structure_block
+state sunflower sunflower
+state tnt tnt
+state tripwire tripwire
+state tripwire_hook tripwire_hook
+state vine vine
+state wheat wheat
+state white_carpet white_carpet
+state white_concrete white_concrete
+state white_concrete_powder white_concrete_powder
+state white_glazed_terracotta white_glazed_terracotta
+state white_stained_glass white_stained_glass
+state white_stained_glass_pane white_stained_glass_pane
+state white_tulip white_tulip
+state white_wool white_wool
+state yellow_carpet yellow_carpet
+state yellow_concrete yellow_concrete
+state yellow_concrete_powder yellow_concrete_powder
+state yellow_glazed_terracotta yellow_glazed_terracotta
+state yellow_stained_glass yellow_stained_glass
+state yellow_stained_glass_pane yellow_stained_glass_pane
+state yellow_wool yellow_wool
+state black_stained_hardened_clay black_terracotta
+state blue_stained_hardened_clay blue_terracotta
+state brick_block bricks
+state brown_stained_hardened_clay brown_terracotta
+state chiseled_brick_monster_egg infested_chiseled_stone_bricks
+state chiseled_stonebrick chiseled_stone_bricks
+state cobblestone_monster_egg infested_cobblestone
+state cracked_brick_monster_egg infested_cracked_stone_bricks
+state cracked_stonebrick cracked_stone_bricks
+state cyan_stained_hardened_clay cyan_terracotta
+state double_fern large_fern
+state double_grass tall_grass
+state double_rose rose_bush
+state end_bricks end_stone_bricks
+state fence oak_fence
+state fence_gate oak_fence_gate
+state golden_rail powered_rail
+state grass grass_block
+state gray_stained_hardened_clay gray_terracotta
+state green_stained_hardened_clay green_terracotta
+state hardened_clay terracotta
+state houstonia azure_bluet
+state light_blue_stained_hardened_clay light_blue_terracotta
+state lime_stained_hardened_clay lime_terracotta
+state lit_pumpkin jack_o_lantern
+state magenta_stained_hardened_clay magenta_terracotta
+state magma magma_block
+state melon_block melon
+state mob_spawner spawner
+state mossy_brick_monster_egg infested_mossy_stone_bricks
+state mossy_stonebrick mossy_stone_bricks
+state nether_brick nether_bricks
+state noteblock note_block
+state orange_stained_hardened_clay orange_terracotta
+state paeonia peony
+state pink_stained_hardened_clay pink_terracotta
+state portal nether_portal
+state pumpkin carved_pumpkin
+state purple_stained_hardened_clay purple_terracotta
+state quartz_column quartz_pillar
+state quartz_ore nether_quartz_ore
+state red_nether_brick red_nether_bricks
+state red_stained_hardened_clay red_terracotta
+state reeds sugar_cane
+state silver_carpet light_gray_carpet
+state silver_concrete light_gray_concrete
+state silver_concrete_powder light_gray_concrete_powder
+state silver_glazed_terracotta light_gray_glazed_terracotta
+state silver_stained_glass light_gray_stained_glass
+state silver_stained_glass_pane light_gray_stained_glass_pane
+state silver_stained_hardened_clay light_gray_terracotta
+state silver_wool light_gray_wool
+state slime slime_block
+state smooth_andesite polished_andesite
+state smooth_diorite polished_diorite
+state smooth_granite polished_granite
+state smooth_red_sandstone cut_red_sandstone
+state smooth_sandstone cut_sandstone
+state snow snow_block
+state snow_layer snow
+state stone_brick_monster_egg infested_stone_bricks
+state stone_monster_egg infested_stone
+state stone_stairs cobblestone_stairs
+state stonebrick stone_bricks
+state syringa lilac
+state tall_grass grass
+state trapdoor oak_trapdoor
+state unpowered_comparator comparator
+state waterlily lily_pad
+state web cobweb
+state white_stained_hardened_clay white_terracotta
+state wood_old_slab oak_slab
+state wooden_door oak_door
+state wooden_pressure_plate oak_pressure_plate
+state yellow_stained_hardened_clay yellow_terracotta
+copy entity/shulker/shulker_purple entity/shulker/shulker
+flatten
+lang
+event block.cloth.break block.wool.break
+event block.cloth.fall block.wool.fall
+event block.cloth.hit block.wool.hit
+event block.cloth.place block.wool.place
+event block.cloth.step block.wool.step
+event block.enderchest.close block.ender_chest.close
+event block.enderchest.open block.ender_chest.open
+event block.metal_pressureplate.click_off block.metal_pressure_plate.click_off
+event block.metal_pressureplate.click_on block.metal_pressure_plate.click_on
+event block.note.basedrum block.note_block.basedrum
+event block.note.bass block.note_block.bass
+event block.note.bell block.note_block.bell
+event block.note.chime block.note_block.chime
+event block.note.flute block.note_block.flute
+event block.note.guitar block.note_block.guitar
+event block.note.harp block.note_block.harp
+event block.note.hat block.note_block.hat
+event block.note.pling block.note_block.pling
+event block.note.snare block.note_block.snare
+event block.note.xylophone block.note_block.xylophone
+event block.slime.break block.slime_block.break
+event block.slime.fall block.slime_block.fall
+event block.slime.hit block.slime_block.hit
+event block.slime.place block.slime_block.place
+event block.slime.step block.slime_block.step
+event block.stone_pressureplate.click_off block.stone_pressure_plate.click_off
+event block.stone_pressureplate.click_on block.stone_pressure_plate.click_on
+event block.waterlily.place block.lily_pad.place
+event block.wood_button.click_off block.wooden_button.click_off
+event block.wood_button.click_on block.wooden_button.click_on
+event block.wood_pressureplate.click_off block.wooden_pressure_plate.click_off
+event block.wood_pressureplate.click_on block.wooden_pressure_plate.click_on
+event entity.armorstand.break entity.armor_stand.break
+event entity.armorstand.fall entity.armor_stand.fall
+event entity.armorstand.hit entity.armor_stand.hit
+event entity.armorstand.place entity.armor_stand.place
+event entity.bobber.retrieve entity.fishing_bobber.retrieve
+event entity.bobber.splash entity.fishing_bobber.splash
+event entity.bobber.throw entity.fishing_bobber.throw
+event entity.enderdragon.ambient entity.ender_dragon.ambient
+event entity.enderdragon.death entity.ender_dragon.death
+event entity.enderdragon.flap entity.ender_dragon.flap
+event entity.enderdragon.growl entity.ender_dragon.growl
+event entity.enderdragon.hurt entity.ender_dragon.hurt
+event entity.enderdragon.shoot entity.ender_dragon.shoot
+event entity.enderdragon_fireball.explode entity.dragon_fireball.explode
+event entity.endereye.death entity.ender_eye.death
+event entity.endereye.launch entity.ender_eye.launch
+event entity.endermen.ambient entity.enderman.ambient
+event entity.endermen.death entity.enderman.death
+event entity.endermen.hurt entity.enderman.hurt
+event entity.endermen.scream entity.enderman.scream
+event entity.endermen.stare entity.enderman.stare
+event entity.endermen.teleport entity.enderman.teleport
+event entity.enderpearl.throw entity.ender_pearl.throw
+event entity.evocation_fangs.attack entity.evoker_fangs.attack
+event entity.evocation_illager.ambient entity.evoker.ambient
+event entity.evocation_illager.cast_spell entity.evoker.cast_spell
+event entity.evocation_illager.death entity.evoker.death
+event entity.evocation_illager.hurt entity.evoker.hurt
+event entity.evocation_illager.prepare_attack entity.evoker.prepare_attack
+event entity.evocation_illager.prepare_summon entity.evoker.prepare_summon
+event entity.evocation_illager.prepare_wololo entity.evoker.prepare_wololo
+event entity.firework.blast entity.firework_rocket.blast
+event entity.firework.blast_far entity.firework_rocket.blast_far
+event entity.firework.large_blast entity.firework_rocket.large_blast
+event entity.firework.large_blast_far entity.firework_rocket.large_blast_far
+event entity.firework.launch entity.firework_rocket.launch
+event entity.firework.shoot entity.firework_rocket.shoot
+event entity.firework.twinkle entity.firework_rocket.twinkle
+event entity.firework.twinkle_far entity.firework_rocket.twinkle_far
+event entity.illusion_illager.ambient entity.illusioner.ambient
+event entity.illusion_illager.cast_spell entity.illusioner.cast_spell
+event entity.illusion_illager.death entity.illusioner.death
+event entity.illusion_illager.hurt entity.illusioner.hurt
+event entity.illusion_illager.mirror_move entity.illusioner.mirror_move
+event entity.illusion_illager.prepare_blindness entity.illusioner.prepare_blindness
+event entity.illusion_illager.prepare_mirror entity.illusioner.prepare_mirror
+event entity.irongolem.attack entity.iron_golem.attack
+event entity.irongolem.death entity.iron_golem.death
+event entity.irongolem.hurt entity.iron_golem.hurt
+event entity.irongolem.step entity.iron_golem.step
+event entity.itemframe.add_item entity.item_frame.add_item
+event entity.itemframe.break entity.item_frame.break
+event entity.itemframe.place entity.item_frame.place
+event entity.itemframe.remove_item entity.item_frame.remove_item
+event entity.itemframe.rotate_item entity.item_frame.rotate_item
+event entity.leashknot.break entity.leash_knot.break
+event entity.leashknot.place entity.leash_knot.place
+event entity.lightning.impact entity.lightning_bolt.impact
+event entity.lightning.thunder entity.lightning_bolt.thunder
+event entity.lingeringpotion.throw entity.lingering_potion.throw
+event entity.magmacube.death entity.magma_cube.death
+event entity.magmacube.hurt entity.magma_cube.hurt
+event entity.magmacube.jump entity.magma_cube.jump
+event entity.magmacube.squish entity.magma_cube.squish
+event entity.parrot.imitate.enderdragon -
+event entity.parrot.imitate.evocation_illager -
+event entity.parrot.imitate.illusion_illager -
+event entity.parrot.imitate.magmacube -
+event entity.parrot.imitate.vindication_illager -
+event entity.polar_bear.baby_ambient entity.polar_bear.ambient_baby
+event entity.small_magmacube.death entity.magma_cube.death_small
+event entity.small_magmacube.hurt entity.magma_cube.hurt_small
+event entity.small_magmacube.squish entity.magma_cube.squish_small
+event entity.small_slime.death entity.slime.death_small
+event entity.small_slime.hurt entity.slime.hurt_small
+event entity.small_slime.jump entity.slime.jump_small
+event entity.small_slime.squish entity.slime.squish_small
+event entity.snowman.ambient entity.snow_golem.ambient
+event entity.snowman.death entity.snow_golem.death
+event entity.snowman.hurt entity.snow_golem.hurt
+event entity.snowman.shoot entity.snow_golem.shoot
+event entity.villager.trading entity.villager.trade
+event entity.vindication_illager.ambient entity.vindicator.ambient
+event entity.vindication_illager.death entity.vindicator.death
+event entity.vindication_illager.hurt entity.vindicator.hurt
+event entity.zombie.attack_door_wood entity.zombie.attack_wooden_door
+event entity.zombie.break_door_wood entity.zombie.break_wooden_door
+event entity.zombie_pig.ambient entity.zombie_pigman.ambient
+event entity.zombie_pig.angry entity.zombie_pigman.angry
+event entity.zombie_pig.death entity.zombie_pigman.death
+event entity.zombie_pig.hurt entity.zombie_pigman.hurt
+event record.11 music_disc.11
+event record.13 music_disc.13
+event record.blocks music_disc.blocks
+event record.cat music_disc.cat
+event record.chirp music_disc.chirp
+event record.far music_disc.far
+event record.mall music_disc.mall
+event record.mellohi music_disc.mellohi
+event record.stal music_disc.stal
+event record.strad music_disc.strad
+event record.wait music_disc.wait
+event record.ward music_disc.ward
+step 4 4 1.14
+drop textures/entity/zombie_villager/zombie_villager.png when entity/villager/farmer
+crop painting/paintings_kristoffer_zetterstrand painting/back 240 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/kebab 0 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/aztec 16 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/alban 32 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/aztec2 48 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/bomb 64 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/plant 80 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/wasteland 96 0 16 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/pool 0 32 32 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/courbet 32 32 32 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/sea 64 32 32 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/sunset 96 32 32 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/creebet 128 32 32 16 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/wanderer 0 64 16 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/graham 16 64 16 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/match 0 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/bust 32 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/stage 64 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/void 96 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/skull_and_roses 128 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/wither 160 128 32 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/fighters 0 96 64 32 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/pointer 0 192 64 64 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/pigscene 64 192 64 64 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/burning_skull 128 192 64 64 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/skeleton 192 64 64 48 256 256
+crop painting/paintings_kristoffer_zetterstrand painting/donkey_kong 192 112 64 48 256 256
+crop gui/container/inventory mob_effect/speed 0 198 18 18 256 256
+crop gui/container/inventory mob_effect/slowness 18 198 18 18 256 256
+crop gui/container/inventory mob_effect/haste 36 198 18 18 256 256
+crop gui/container/inventory mob_effect/mining_fatigue 54 198 18 18 256 256
+crop gui/container/inventory mob_effect/strength 72 198 18 18 256 256
+crop gui/container/inventory mob_effect/jump_boost 36 216 18 18 256 256
+crop gui/container/inventory mob_effect/nausea 54 216 18 18 256 256
+crop gui/container/inventory mob_effect/regeneration 126 198 18 18 256 256
+crop gui/container/inventory mob_effect/resistance 108 216 18 18 256 256
+crop gui/container/inventory mob_effect/fire_resistance 126 216 18 18 256 256
+crop gui/container/inventory mob_effect/water_breathing 0 234 18 18 256 256
+crop gui/container/inventory mob_effect/invisibility 0 216 18 18 256 256
+crop gui/container/inventory mob_effect/blindness 90 216 18 18 256 256
+crop gui/container/inventory mob_effect/night_vision 72 216 18 18 256 256
+crop gui/container/inventory mob_effect/hunger 18 216 18 18 256 256
+crop gui/container/inventory mob_effect/weakness 90 198 18 18 256 256
+crop gui/container/inventory mob_effect/poison 108 198 18 18 256 256
+crop gui/container/inventory mob_effect/wither 18 234 18 18 256 256
+crop gui/container/inventory mob_effect/health_boost 126 234 18 18 256 256
+crop gui/container/inventory mob_effect/absorption 36 234 18 18 256 256
+crop gui/container/inventory mob_effect/glowing 72 234 18 18 256 256 from 2
+crop gui/container/inventory mob_effect/levitation 54 234 18 18 256 256 from 2
+crop gui/container/inventory mob_effect/luck 90 234 18 18 256 256 from 2
+crop gui/container/inventory mob_effect/unluck 108 234 18 18 256 256 from 2
+crop gui/container/inventory mob_effect/slow_falling 144 198 18 18 256 256 from 4
+crop gui/container/inventory mob_effect/conduit_power 162 198 18 18 256 256 from 4
+crop gui/container/inventory mob_effect/dolphins_grace 180 198 18 18 256 256 from 4
+crop particle/particles particle/generic_0 0 0 8 8 128 128 to 3
+crop particle/particles particle/generic_0 0 0 8 8 256 256 from 4
+crop particle/particles particle/generic_1 8 0 8 8 128 128 to 3
+crop particle/particles particle/generic_1 8 0 8 8 256 256 from 4
+crop particle/particles particle/generic_2 16 0 8 8 128 128 to 3
+crop particle/particles particle/generic_2 16 0 8 8 256 256 from 4
+crop particle/particles particle/generic_3 24 0 8 8 128 128 to 3
+crop particle/particles particle/generic_3 24 0 8 8 256 256 from 4
+crop particle/particles particle/generic_4 32 0 8 8 128 128 to 3
+crop particle/particles particle/generic_4 32 0 8 8 256 256 from 4
+crop particle/particles particle/generic_5 40 0 8 8 128 128 to 3
+crop particle/particles particle/generic_5 40 0 8 8 256 256 from 4
+crop particle/particles particle/generic_6 48 0 8 8 128 128 to 3
+crop particle/particles particle/generic_6 48 0 8 8 256 256 from 4
+crop particle/particles particle/generic_7 56 0 8 8 128 128 to 3
+crop particle/particles particle/generic_7 56 0 8 8 256 256 from 4
+crop particle/particles particle/splash_0 24 8 8 8 128 128 to 3
+crop particle/particles particle/splash_0 24 8 8 8 256 256 from 4
+crop particle/particles particle/splash_1 32 8 8 8 128 128 to 3
+crop particle/particles particle/splash_1 32 8 8 8 256 256 from 4
+crop particle/particles particle/splash_2 40 8 8 8 128 128 to 3
+crop particle/particles particle/splash_2 40 8 8 8 256 256 from 4
+crop particle/particles particle/splash_3 48 8 8 8 128 128 to 3
+crop particle/particles particle/splash_3 48 8 8 8 256 256 from 4
+crop particle/particles particle/sga_a 8 112 8 8 128 128 to 3
+crop particle/particles particle/sga_a 8 112 8 8 256 256 from 4
+crop particle/particles particle/sga_b 16 112 8 8 128 128 to 3
+crop particle/particles particle/sga_b 16 112 8 8 256 256 from 4
+crop particle/particles particle/sga_c 24 112 8 8 128 128 to 3
+crop particle/particles particle/sga_c 24 112 8 8 256 256 from 4
+crop particle/particles particle/sga_d 32 112 8 8 128 128 to 3
+crop particle/particles particle/sga_d 32 112 8 8 256 256 from 4
+crop particle/particles particle/sga_e 40 112 8 8 128 128 to 3
+crop particle/particles particle/sga_e 40 112 8 8 256 256 from 4
+crop particle/particles particle/sga_f 48 112 8 8 128 128 to 3
+crop particle/particles particle/sga_f 48 112 8 8 256 256 from 4
+crop particle/particles particle/sga_g 56 112 8 8 128 128 to 3
+crop particle/particles particle/sga_g 56 112 8 8 256 256 from 4
+crop particle/particles particle/sga_h 64 112 8 8 128 128 to 3
+crop particle/particles particle/sga_h 64 112 8 8 256 256 from 4
+crop particle/particles particle/sga_i 72 112 8 8 128 128 to 3
+crop particle/particles particle/sga_i 72 112 8 8 256 256 from 4
+crop particle/particles particle/sga_j 80 112 8 8 128 128 to 3
+crop particle/particles particle/sga_j 80 112 8 8 256 256 from 4
+crop particle/particles particle/sga_k 88 112 8 8 128 128 to 3
+crop particle/particles particle/sga_k 88 112 8 8 256 256 from 4
+crop particle/particles particle/sga_l 96 112 8 8 128 128 to 3
+crop particle/particles particle/sga_l 96 112 8 8 256 256 from 4
+crop particle/particles particle/sga_m 104 112 8 8 128 128 to 3
+crop particle/particles particle/sga_m 104 112 8 8 256 256 from 4
+crop particle/particles particle/sga_n 112 112 8 8 128 128 to 3
+crop particle/particles particle/sga_n 112 112 8 8 256 256 from 4
+crop particle/particles particle/sga_o 120 112 8 8 128 128 to 3
+crop particle/particles particle/sga_o 120 112 8 8 256 256 from 4
+crop particle/particles particle/sga_p 0 120 8 8 128 128 to 3
+crop particle/particles particle/sga_p 0 120 8 8 256 256 from 4
+crop particle/particles particle/sga_q 8 120 8 8 128 128 to 3
+crop particle/particles particle/sga_q 8 120 8 8 256 256 from 4
+crop particle/particles particle/sga_r 16 120 8 8 128 128 to 3
+crop particle/particles particle/sga_r 16 120 8 8 256 256 from 4
+crop particle/particles particle/sga_s 24 120 8 8 128 128 to 3
+crop particle/particles particle/sga_s 24 120 8 8 256 256 from 4
+crop particle/particles particle/sga_t 32 120 8 8 128 128 to 3
+crop particle/particles particle/sga_t 32 120 8 8 256 256 from 4
+crop particle/particles particle/sga_u 40 120 8 8 128 128 to 3
+crop particle/particles particle/sga_u 40 120 8 8 256 256 from 4
+crop particle/particles particle/sga_v 48 120 8 8 128 128 to 3
+crop particle/particles particle/sga_v 48 120 8 8 256 256 from 4
+crop particle/particles particle/sga_w 56 120 8 8 128 128 to 3
+crop particle/particles particle/sga_w 56 120 8 8 256 256 from 4
+crop particle/particles particle/sga_x 64 120 8 8 128 128 to 3
+crop particle/particles particle/sga_x 64 120 8 8 256 256 from 4
+crop particle/particles particle/sga_y 72 120 8 8 128 128 to 3
+crop particle/particles particle/sga_y 72 120 8 8 256 256 from 4
+crop particle/particles particle/sga_z 80 120 8 8 128 128 to 3
+crop particle/particles particle/sga_z 80 120 8 8 256 256 from 4
+crop particle/particles particle/effect_0 0 64 8 8 128 128 to 3
+crop particle/particles particle/effect_0 0 64 8 8 256 256 from 4
+crop particle/particles particle/effect_1 8 64 8 8 128 128 to 3
+crop particle/particles particle/effect_1 8 64 8 8 256 256 from 4
+crop particle/particles particle/effect_2 16 64 8 8 128 128 to 3
+crop particle/particles particle/effect_2 16 64 8 8 256 256 from 4
+crop particle/particles particle/effect_3 24 64 8 8 128 128 to 3
+crop particle/particles particle/effect_3 24 64 8 8 256 256 from 4
+crop particle/particles particle/effect_4 32 64 8 8 128 128 to 3
+crop particle/particles particle/effect_4 32 64 8 8 256 256 from 4
+crop particle/particles particle/effect_5 40 64 8 8 128 128 to 3
+crop particle/particles particle/effect_5 40 64 8 8 256 256 from 4
+crop particle/particles particle/effect_6 48 64 8 8 128 128 to 3
+crop particle/particles particle/effect_6 48 64 8 8 256 256 from 4
+crop particle/particles particle/effect_7 56 64 8 8 128 128 to 3
+crop particle/particles particle/effect_7 56 64 8 8 256 256 from 4
+crop particle/particles particle/glitter_0 0 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_0 0 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_1 8 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_1 8 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_2 16 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_2 16 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_3 24 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_3 24 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_4 32 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_4 32 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_5 40 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_5 40 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_6 48 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_6 48 88 8 8 256 256 from 4
+crop particle/particles particle/glitter_7 56 88 8 8 128 128 to 3
+crop particle/particles particle/glitter_7 56 88 8 8 256 256 from 4
+crop particle/particles particle/spark_0 0 80 8 8 128 128 to 3
+crop particle/particles particle/spark_0 0 80 8 8 256 256 from 4
+crop particle/particles particle/spark_1 8 80 8 8 128 128 to 3
+crop particle/particles particle/spark_1 8 80 8 8 256 256 from 4
+crop particle/particles particle/spark_2 16 80 8 8 128 128 to 3
+crop particle/particles particle/spark_2 16 80 8 8 256 256 from 4
+crop particle/particles particle/spark_3 24 80 8 8 128 128 to 3
+crop particle/particles particle/spark_3 24 80 8 8 256 256 from 4
+crop particle/particles particle/spark_4 32 80 8 8 128 128 to 3
+crop particle/particles particle/spark_4 32 80 8 8 256 256 from 4
+crop particle/particles particle/spark_5 40 80 8 8 128 128 to 3
+crop particle/particles particle/spark_5 40 80 8 8 256 256 from 4
+crop particle/particles particle/spark_6 48 80 8 8 128 128 to 3
+crop particle/particles particle/spark_6 48 80 8 8 256 256 from 4
+crop particle/particles particle/spark_7 56 80 8 8 128 128 to 3
+crop particle/particles particle/spark_7 56 80 8 8 256 256 from 4
+crop particle/particles particle/spell_0 0 72 8 8 128 128 to 3
+crop particle/particles particle/spell_0 0 72 8 8 256 256 from 4
+crop particle/particles particle/spell_1 8 72 8 8 128 128 to 3
+crop particle/particles particle/spell_1 8 72 8 8 256 256 from 4
+crop particle/particles particle/spell_2 16 72 8 8 128 128 to 3
+crop particle/particles particle/spell_2 16 72 8 8 256 256 from 4
+crop particle/particles particle/spell_3 24 72 8 8 128 128 to 3
+crop particle/particles particle/spell_3 24 72 8 8 256 256 from 4
+crop particle/particles particle/spell_4 32 72 8 8 128 128 to 3
+crop particle/particles particle/spell_4 32 72 8 8 256 256 from 4
+crop particle/particles particle/spell_5 40 72 8 8 128 128 to 3
+crop particle/particles particle/spell_5 40 72 8 8 256 256 from 4
+crop particle/particles particle/spell_6 48 72 8 8 128 128 to 3
+crop particle/particles particle/spell_6 48 72 8 8 256 256 from 4
+crop particle/particles particle/spell_7 56 72 8 8 128 128 to 3
+crop particle/particles particle/spell_7 56 72 8 8 256 256 from 4
+crop particle/particles particle/bubble_pop_0 0 131 16 16 256 256 from 4
+crop particle/particles particle/bubble_pop_1 16 131 16 16 256 256 from 4
+crop particle/particles particle/bubble_pop_2 32 131 16 16 256 256 from 4
+crop particle/particles particle/bubble_pop_3 48 131 16 16 256 256 from 4
+crop particle/particles particle/bubble_pop_4 64 131 16 16 256 256 from 4
+crop particle/particles particle/flash 32 16 32 32 128 128 to 3
+crop particle/particles particle/flash 32 16 32 32 256 256 from 4
+crop particle/particles particle/nautilus 0 104 8 8 128 128 to 3
+crop particle/particles particle/nautilus 0 104 8 8 256 256 from 4
+crop particle/particles particle/note 0 32 8 8 128 128 to 3
+crop particle/particles particle/note 0 32 8 8 256 256 from 4
+crop particle/particles particle/angry 8 40 8 8 128 128 to 3
+crop particle/particles particle/angry 8 40 8 8 256 256 from 4
+crop particle/particles particle/bubble 0 16 8 8 128 128 to 3
+crop particle/particles particle/bubble 0 16 8 8 256 256 from 4
+crop particle/particles particle/damage 24 32 8 8 128 128 to 3 from 2
+crop particle/particles particle/damage 24 32 8 8 256 256 from 4
+crop particle/particles particle/flame 0 24 8 8 128 128 to 3
+crop particle/particles particle/flame 0 24 8 8 256 256 from 4
+crop particle/particles particle/lava 8 24 8 8 128 128 to 3
+crop particle/particles particle/lava 8 24 8 8 256 256 from 4
+crop particle/particles particle/heart 0 40 8 8 128 128 to 3
+crop particle/particles particle/heart 0 40 8 8 256 256 from 4
+crop particle/particles particle/glint 16 40 8 8 128 128 to 3
+crop particle/particles particle/glint 16 40 8 8 256 256 from 4
+crop particle/particles particle/enchanted_hit 16 32 8 8 128 128 to 3
+crop particle/particles particle/enchanted_hit 16 32 8 8 256 256 from 4
+crop particle/particles particle/critical_hit 8 32 8 8 128 128 to 3
+crop particle/particles particle/critical_hit 8 32 8 8 256 256 from 4
+crop particle/particles particle/drip_hang 0 56 8 8 128 128 to 3
+crop particle/particles particle/drip_hang 0 56 8 8 256 256 from 4
+crop particle/particles particle/drip_fall 8 56 8 8 128 128 to 3
+crop particle/particles particle/drip_fall 8 56 8 8 256 256 from 4
+crop particle/particles particle/drip_land 16 56 8 8 128 128 to 3
+crop particle/particles particle/drip_land 16 56 8 8 256 256 from 4
+crop entity/explosion particle/explosion_0 0 0 32 32 128 128
+crop entity/explosion particle/explosion_1 32 0 32 32 128 128
+crop entity/explosion particle/explosion_2 64 0 32 32 128 128
+crop entity/explosion particle/explosion_3 96 0 32 32 128 128
+crop entity/explosion particle/explosion_4 0 32 32 32 128 128
+crop entity/explosion particle/explosion_5 32 32 32 32 128 128
+crop entity/explosion particle/explosion_6 64 32 32 32 128 128
+crop entity/explosion particle/explosion_7 96 32 32 32 128 128
+crop entity/explosion particle/explosion_8 0 64 32 32 128 128
+crop entity/explosion particle/explosion_9 32 64 32 32 128 128
+crop entity/explosion particle/explosion_10 64 64 32 32 128 128
+crop entity/explosion particle/explosion_11 96 64 32 32 128 128
+crop entity/explosion particle/explosion_12 0 96 32 32 128 128
+crop entity/explosion particle/explosion_13 32 96 32 32 128 128
+crop entity/explosion particle/explosion_14 64 96 32 32 128 128
+crop entity/explosion particle/explosion_15 96 96 32 32 128 128
+compose particle/sweep_0 32 32 entity/sweep 128 32
+part 0 0 32 16 0 8
+compose particle/sweep_1 32 32 entity/sweep 128 32
+part 32 0 32 16 0 8
+compose particle/sweep_2 32 32 entity/sweep 128 32
+part 64 0 32 16 0 8
+compose particle/sweep_3 32 32 entity/sweep 128 32
+part 96 0 32 16 0 8
+compose particle/sweep_4 32 32 entity/sweep 128 32
+part 0 16 32 16 0 8
+compose particle/sweep_5 32 32 entity/sweep 128 32
+part 32 16 32 16 0 8
+compose particle/sweep_6 32 32 entity/sweep 128 32
+part 64 16 32 16 0 8
+compose particle/sweep_7 32 32 entity/sweep 128 32
+part 96 16 32 16 0 8
+crop particle/particles entity/fishing_hook 8 16 8 8 128 128 to 3
+crop particle/particles entity/fishing_hook 8 16 8 8 256 256 from 4
+tex entity/cow/mooshroom entity/cow/red_mooshroom
+tex entity/sign entity/signs/oak
+tex block/stone_slab_top block/smooth_stone
+tex block/stone_slab_side block/smooth_stone_slab_side
+tex item/sign item/oak_sign
+model item/sign item/oak_sign
+tex item/cactus_green item/green_dye
+model item/cactus_green item/green_dye
+tex item/rose_red item/red_dye
+model item/rose_red item/red_dye
+tex item/dandelion_yellow item/yellow_dye
+model item/dandelion_yellow item/yellow_dye
+state sign oak_sign
+state wall_sign oak_wall_sign
+model block/sign block/oak_sign
+drop textures/gui/container/villager.png unless 512 256
+step 5 4 1.15
+mask textures/entity/banner/
+mask textures/entity/shield/
+tex entity/iron_golem entity/iron_golem/iron_golem
+compose entity/chest/normal 64 64 entity/chest/normal 64 64 unless entity/chest/normal_left
+part 28 0 14 14 14 0 mirrorV
+part 14 0 14 14 28 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 28 14 14 5 28 14 rot180
+part 42 14 14 5 14 14 rot180
+part 14 14 14 5 42 14 rot180
+part 28 19 14 14 14 19 mirrorV
+part 14 19 14 14 28 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 28 33 14 10 28 33 rot180
+part 42 33 14 10 14 33 rot180
+part 14 33 14 10 42 33 rot180
+part 3 0 2 1 1 0 mirrorV
+part 1 0 2 1 3 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 3 1 1 4 3 1 rot180
+part 4 1 2 4 1 1 rot180
+part 1 1 2 4 4 1 rot180
+compose entity/chest/trapped 64 64 entity/chest/trapped 64 64 unless entity/chest/trapped_left
+part 28 0 14 14 14 0 mirrorV
+part 14 0 14 14 28 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 28 14 14 5 28 14 rot180
+part 42 14 14 5 14 14 rot180
+part 14 14 14 5 42 14 rot180
+part 28 19 14 14 14 19 mirrorV
+part 14 19 14 14 28 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 28 33 14 10 28 33 rot180
+part 42 33 14 10 14 33 rot180
+part 14 33 14 10 42 33 rot180
+part 3 0 2 1 1 0 mirrorV
+part 1 0 2 1 3 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 3 1 1 4 3 1 rot180
+part 4 1 2 4 1 1 rot180
+part 1 1 2 4 4 1 rot180
+compose entity/chest/christmas 64 64 entity/chest/christmas 64 64 unless entity/chest/christmas_left
+part 28 0 14 14 14 0 mirrorV
+part 14 0 14 14 28 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 28 14 14 5 28 14 rot180
+part 42 14 14 5 14 14 rot180
+part 14 14 14 5 42 14 rot180
+part 28 19 14 14 14 19 mirrorV
+part 14 19 14 14 28 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 28 33 14 10 28 33 rot180
+part 42 33 14 10 14 33 rot180
+part 14 33 14 10 42 33 rot180
+part 3 0 2 1 1 0 mirrorV
+part 1 0 2 1 3 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 3 1 1 4 3 1 rot180
+part 4 1 2 4 1 1 rot180
+part 1 1 2 4 4 1 rot180
+compose entity/chest/ender 64 64 entity/chest/ender 64 64 unless entity/chest/normal_left
+part 28 0 14 14 14 0 mirrorV
+part 14 0 14 14 28 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 28 14 14 5 28 14 rot180
+part 42 14 14 5 14 14 rot180
+part 14 14 14 5 42 14 rot180
+part 28 19 14 14 14 19 mirrorV
+part 14 19 14 14 28 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 28 33 14 10 28 33 rot180
+part 42 33 14 10 14 33 rot180
+part 14 33 14 10 42 33 rot180
+part 3 0 2 1 1 0 mirrorV
+part 1 0 2 1 3 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 3 1 1 4 3 1 rot180
+part 4 1 2 4 1 1 rot180
+part 1 1 2 4 4 1 rot180
+compose entity/chest/normal_left 64 64 entity/chest/normal_double 128 64
+part 59 0 15 14 14 0 mirrorV
+part 29 0 15 14 29 0 mirrorV
+part 44 14 14 5 29 14 rot180
+part 58 14 15 5 14 14 rot180
+part 29 14 15 5 43 14 rot180
+part 59 19 15 14 14 19 mirrorV
+part 29 19 15 14 29 19 mirrorV
+part 44 33 14 10 29 33 rot180
+part 58 33 15 10 14 33 rot180
+part 29 33 15 10 43 33 rot180
+part 4 0 1 1 1 0 mirrorV
+part 2 0 1 1 2 0 mirrorV
+part 3 1 1 4 2 1 rot180
+part 4 1 1 4 1 1 rot180
+part 2 1 1 4 3 1 rot180
+compose entity/chest/normal_right 64 64 entity/chest/normal_double 128 64
+part 44 0 15 14 14 0 mirrorV
+part 14 0 15 14 29 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 73 14 15 5 14 14 rot180
+part 14 14 15 5 43 14 rot180
+part 44 19 15 14 14 19 mirrorV
+part 14 19 15 14 29 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 73 33 15 10 14 33 rot180
+part 14 33 15 10 43 33 rot180
+part 3 0 1 1 1 0 mirrorV
+part 1 0 1 1 2 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 5 1 1 4 1 1 rot180
+part 1 1 1 4 3 1 rot180
+compose entity/chest/trapped_left 64 64 entity/chest/trapped_double 128 64
+part 59 0 15 14 14 0 mirrorV
+part 29 0 15 14 29 0 mirrorV
+part 44 14 14 5 29 14 rot180
+part 58 14 15 5 14 14 rot180
+part 29 14 15 5 43 14 rot180
+part 59 19 15 14 14 19 mirrorV
+part 29 19 15 14 29 19 mirrorV
+part 44 33 14 10 29 33 rot180
+part 58 33 15 10 14 33 rot180
+part 29 33 15 10 43 33 rot180
+part 4 0 1 1 1 0 mirrorV
+part 2 0 1 1 2 0 mirrorV
+part 3 1 1 4 2 1 rot180
+part 4 1 1 4 1 1 rot180
+part 2 1 1 4 3 1 rot180
+compose entity/chest/trapped_right 64 64 entity/chest/trapped_double 128 64
+part 44 0 15 14 14 0 mirrorV
+part 14 0 15 14 29 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 73 14 15 5 14 14 rot180
+part 14 14 15 5 43 14 rot180
+part 44 19 15 14 14 19 mirrorV
+part 14 19 15 14 29 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 73 33 15 10 14 33 rot180
+part 14 33 15 10 43 33 rot180
+part 3 0 1 1 1 0 mirrorV
+part 1 0 1 1 2 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 5 1 1 4 1 1 rot180
+part 1 1 1 4 3 1 rot180
+compose entity/chest/christmas_left 64 64 entity/chest/christmas_double 128 64
+part 59 0 15 14 14 0 mirrorV
+part 29 0 15 14 29 0 mirrorV
+part 44 14 14 5 29 14 rot180
+part 58 14 15 5 14 14 rot180
+part 29 14 15 5 43 14 rot180
+part 59 19 15 14 14 19 mirrorV
+part 29 19 15 14 29 19 mirrorV
+part 44 33 14 10 29 33 rot180
+part 58 33 15 10 14 33 rot180
+part 29 33 15 10 43 33 rot180
+part 4 0 1 1 1 0 mirrorV
+part 2 0 1 1 2 0 mirrorV
+part 3 1 1 4 2 1 rot180
+part 4 1 1 4 1 1 rot180
+part 2 1 1 4 3 1 rot180
+compose entity/chest/christmas_right 64 64 entity/chest/christmas_double 128 64
+part 44 0 15 14 14 0 mirrorV
+part 14 0 15 14 29 0 mirrorV
+part 0 14 14 5 0 14 rot180
+part 73 14 15 5 14 14 rot180
+part 14 14 15 5 43 14 rot180
+part 44 19 15 14 14 19 mirrorV
+part 14 19 15 14 29 19 mirrorV
+part 0 33 14 10 0 33 rot180
+part 73 33 15 10 14 33 rot180
+part 14 33 15 10 43 33 rot180
+part 3 0 1 1 1 0 mirrorV
+part 1 0 1 1 2 0 mirrorV
+part 0 1 1 4 0 1 rot180
+part 5 1 1 4 1 1 rot180
+part 1 1 1 4 3 1 rot180
+gone textures/gui/presets/~
+step 5 5 1.16
+compose gui/checkbox 64 64 gui/checkbox 32 64
+part 0 0 20 20 0 0
+part 0 0 20 20 20 0
+part 0 20 20 20 0 20
+part 0 20 20 20 20 20
+model block/torch_wall block/template_torch_wall
+model block/fire_floor block/template_fire_floor
+model block/fire_side block/template_fire_side
+model block/fire_side_alt block/template_fire_side_alt
+model block/fire_up block/template_fire_up
+model block/fire_up_alt block/template_fire_up_alt
+drop textures/font/accented.png unless 144 900
+drop textures/font/nonlatin_european.png unless 128 536
+gone textures/gui/title/mojang.png
+sound mob/zombiepig/zpig1 mob/zombified_piglin/zpig1
+sound mob/zombiepig/zpig2 mob/zombified_piglin/zpig2
+sound mob/zombiepig/zpig3 mob/zombified_piglin/zpig3
+sound mob/zombiepig/zpig4 mob/zombified_piglin/zpig4
+sound mob/zombiepig/zpigangry1 mob/zombified_piglin/zpigangry1
+sound mob/zombiepig/zpigangry2 mob/zombified_piglin/zpigangry2
+sound mob/zombiepig/zpigangry3 mob/zombified_piglin/zpigangry3
+sound mob/zombiepig/zpigangry4 mob/zombified_piglin/zpigangry4
+sound mob/zombiepig/zpigdeath mob/zombified_piglin/zpigdeath
+sound mob/zombiepig/zpighurt1 mob/zombified_piglin/zpighurt1
+sound mob/zombiepig/zpighurt2 mob/zombified_piglin/zpighurt2
+event entity.parrot.imitate.enderman -
+event entity.parrot.imitate.panda -
+event entity.parrot.imitate.polar_bear -
+event entity.parrot.imitate.wolf -
+event entity.parrot.imitate.zombie_pigman -
+event entity.zombie_pigman.ambient entity.zombified_piglin.ambient
+event entity.zombie_pigman.angry entity.zombified_piglin.angry
+event entity.zombie_pigman.death entity.zombified_piglin.death
+event entity.zombie_pigman.hurt entity.zombified_piglin.hurt
+event music.nether -
+step 7 6 1.17
+tex block/grass_path_side block/dirt_path_side
+tex block/grass_path_top block/dirt_path_top
+tex entity/squid entity/squid/squid
+model block/grass_path block/dirt_path
+model item/grass_path item/dirt_path
+state grass_path dirt_path
+gone textures/entity/arrow.png
+gone textures/entity/zombie/zombie_villager.png
+gone textures/item/ruby.png
+gone textures/particle/footprint.png
+gone textures/models/armor/piglin_leather_layer_1~
+gone texts/credits.txt
+event item.sweet_berries.pick_from_bush block.sweet_berry_bush.pick_berries
+step 8 7 1.18
+gone particles/barrier.json
+gone particles/light.json
+step 9 8 1.19
+model block/door_bottom block/door_bottom_left
+model block/door_bottom_rh block/door_bottom_right
+model block/door_top block/door_top_left
+model block/door_top_rh block/door_top_right
+step 12 9 1.19.3
+tex entity/steve entity/player/wide/steve
+tex entity/alex entity/player/slim/alex
+drop textures/entity/player/wide/steve.png unless 1 1
+drop textures/entity/illager/vex.png
+drop textures/entity/illager/vex_charging.png
+atlas
+stale textures/gui/container/creative_inventory/tabs.png
+gone particles/block.json
+gone particles/block_marker.json
+gone particles/explosion_emitter.json
+gone particles/item_slime.json
+gone particles/item.json
+gone particles/item_snowball.json
+gone particles/elder_guardian.json
+sound block/chest/close block/chest/close1
+sound block/wooden_door/close block/chest/close_locked
+sound block/wooden_door/open block/chest/open_locked
+sound block/wooden_door/open3 block/wooden_door/open1
+step 13 12 1.19.4
+copy misc/enchanted_item_glint misc/enchanted_glint_item
+copy misc/enchanted_item_glint misc/enchanted_glint_entity
+gone textures/misc/enchanted_item_glint.png
+drop textures/gui/container/smithing.png
+sound item/brush/brush_completed1 item/brush/brush_sand_complete1
+sound item/brush/brush_completed2 item/brush/brush_sand_complete2
+sound item/brush/brush_completed3 item/brush/brush_sand_complete3
+sound item/brush/brush_completed4 item/brush/brush_sand_complete4
+sound item/brush/brush_completed5 item/brush/brush_sand_complete5
+sound item/brush/brushing1 item/brush/brushing_sand1
+sound item/brush/brushing2 item/brush/brushing_sand2
+sound item/brush/brushing3 item/brush/brushing_sand3
+sound item/brush/brushing4 item/brush/brushing_sand4
+step 15 13 1.20
+tex entity/decorated_pot/pottery_pattern_archer entity/decorated_pot/archer_pottery_pattern
+tex entity/decorated_pot/pottery_pattern_arms_up entity/decorated_pot/arms_up_pottery_pattern
+tex entity/decorated_pot/pottery_pattern_prize entity/decorated_pot/prize_pottery_pattern
+tex entity/decorated_pot/pottery_pattern_skull entity/decorated_pot/skull_pottery_pattern
+tex item/pottery_shard_archer item/archer_pottery_sherd
+tex item/pottery_shard_arms_up item/arms_up_pottery_sherd
+tex item/pottery_shard_prize item/prize_pottery_sherd
+tex item/pottery_shard_skull item/skull_pottery_sherd
+model item/pottery_shard_prize item/prize_pottery_sherd
+model item/pottery_shard_arms_up item/arms_up_pottery_sherd
+model item/pottery_shard_archer item/archer_pottery_sherd
+model item/pottery_shard_skull item/skull_pottery_sherd
+compose gui/title/minecraft 274 64 gui/title/minecraft 256 256
+part 0 0 155 44 0 0
+part 0 45 119 44 155 0
+drop textures/gui/title/minecraft.png unless 4 1
+unicode
+gone font/glyph_sizes.bin
+event block.sniffer.egg_crack block.sniffer_egg.crack
+event block.sniffer.egg_hatch block.sniffer_egg.hatch
+event music.overworld.jungle_and_forest -
+step 18 15 1.20.2
+meta button {"gui":{"scaling":{"type":"nine_slice","width":200,"height":20,"border":{"left":20,"top":4,"right":20,"bottom":4}}}}
+meta tab {"gui":{"scaling":{"type":"nine_slice","width":130,"height":24,"border":{"left":2,"top":2,"right":2,"bottom":0}}}}
+meta title_box {"gui":{"scaling":{"type":"nine_slice","width":200,"height":26,"border":10}}}
+meta overlay_recipe {"gui":{"scaling":{"type":"nine_slice","width":32,"height":32,"border":4}}}
+meta background {"gui":{"scaling":{"type":"nine_slice","width":236,"height":34,"border":8}}}
+crop gui/chat_tags gui/sprites/icon/chat_modified 0 0 9 9 32 32
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/scroller 232 0 12 15 256 256
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/scroller_disabled 244 0 12 15 256 256
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_1 0 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_2 26 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_3 52 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_4 78 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_5 104 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_6 130 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_unselected_7 156 0 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_1 0 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_2 26 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_3 52 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_4 78 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_5 104 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_6 130 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_top_selected_7 156 32 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_1 0 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_2 26 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_3 52 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_4 78 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_5 104 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_6 130 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_unselected_7 156 64 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_1 0 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_2 26 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_3 52 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_4 78 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_5 104 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_6 130 96 26 32 256 256 from 12
+crop gui/container/creative_inventory/tabs gui/sprites/container/creative_inventory/tab_bottom_selected_7 156 96 26 32 256 256 from 12
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_left_selected 0 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_middle_selected 28 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_right_selected 56 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_left 0 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_middle 28 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_above_right 56 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_left_selected 84 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_middle_selected 112 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_right_selected 140 32 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_left 84 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_middle 112 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_below_right 140 0 28 32 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_top_selected 0 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_middle_selected 32 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_bottom_selected 64 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_top 0 64 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_middle 32 64 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_left_bottom 64 64 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_top_selected 96 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_middle_selected 128 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_bottom_selected 160 92 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_top 96 64 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_middle 128 64 32 28 256 256
+crop gui/advancements/tabs gui/sprites/advancements/tab_right_bottom 160 64 32 28 256 256
+crop gui/checkbox gui/sprites/widget/checkbox_selected_highlighted 20 20 20 20 64 64
+crop gui/checkbox gui/sprites/widget/checkbox_selected 0 20 20 20 64 64
+crop gui/checkbox gui/sprites/widget/checkbox_highlighted 20 0 20 20 64 64
+crop gui/checkbox gui/sprites/widget/checkbox 0 0 20 20 64 64
+crop gui/container/blast_furnace gui/sprites/container/blast_furnace/lit_progress 176 0 14 14 256 256
+crop gui/container/blast_furnace gui/sprites/container/blast_furnace/burn_progress 176 14 24 16 256 256
+crop gui/server_selection gui/sprites/server_list/join_highlighted 0 32 32 32 256 256
+crop gui/server_selection gui/sprites/server_list/join 0 0 32 32 256 256
+crop gui/server_selection gui/sprites/server_list/move_up_highlighted 96 32 32 32 256 256
+crop gui/server_selection gui/sprites/server_list/move_up 96 0 32 32 256 256
+crop gui/server_selection gui/sprites/server_list/move_down_highlighted 64 32 32 32 256 256
+crop gui/server_selection gui/sprites/server_list/move_down 64 0 32 32 256 256
+crop gui/widgets gui/sprites/widget/button 0 66 200 20 256 256 meta button
+crop gui/widgets gui/sprites/widget/button_disabled 0 46 200 20 256 256 meta button
+crop gui/widgets gui/sprites/widget/button_highlighted 0 86 200 20 256 256 meta button
+crop gui/widgets gui/sprites/widget/locked_button 0 146 20 20 256 256
+crop gui/widgets gui/sprites/widget/locked_button_highlighted 0 166 20 20 256 256
+crop gui/widgets gui/sprites/widget/locked_button_disabled 0 186 20 20 256 256
+crop gui/widgets gui/sprites/widget/unlocked_button 20 146 20 20 256 256
+crop gui/widgets gui/sprites/widget/unlocked_button_highlighted 20 166 20 20 256 256
+crop gui/widgets gui/sprites/widget/unlocked_button_disabled 20 186 20 20 256 256
+crop gui/widgets gui/sprites/hud/hotbar 0 0 182 22 256 256
+crop gui/widgets gui/sprites/hud/hotbar_selection 0 22 24 23 256 256
+crop gui/widgets gui/sprites/hud/hotbar_offhand_left 24 22 29 24 256 256 from 2
+crop gui/widgets gui/sprites/hud/hotbar_offhand_right 53 22 29 24 256 256 from 2
+crop gui/widgets gui/sprites/icon/draft_report 182 24 15 15 256 256
+crop gui/info_icon gui/sprites/icon/info 0 0 20 20 20 20
+crop gui/advancements/widgets gui/sprites/advancements/title_box 0 52 200 26 256 256 meta title_box
+crop gui/advancements/widgets gui/sprites/advancements/box_obtained 0 0 200 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/task_frame_obtained 0 128 26 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/challenge_frame_obtained 26 128 26 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/goal_frame_obtained 52 128 26 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/box_unobtained 0 26 200 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/task_frame_unobtained 0 154 26 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/challenge_frame_unobtained 26 154 26 26 256 256
+crop gui/advancements/widgets gui/sprites/advancements/goal_frame_unobtained 52 154 26 26 256 256
+crop gui/tab_button gui/sprites/widget/tab_selected 0 0 130 24 256 256 meta tab
+crop gui/tab_button gui/sprites/widget/tab 0 48 130 24 256 256 meta tab
+crop gui/tab_button gui/sprites/widget/tab_selected_highlighted 0 24 130 24 256 256 meta tab
+crop gui/tab_button gui/sprites/widget/tab_highlighted 0 72 130 24 256 256 meta tab
+crop gui/container/furnace gui/sprites/container/furnace/lit_progress 176 0 14 14 256 256
+crop gui/container/furnace gui/sprites/container/furnace/burn_progress 176 14 24 16 256 256
+crop gui/container/brewing_stand gui/sprites/container/brewing_stand/fuel_length 176 29 18 4 256 256 from 2
+crop gui/container/brewing_stand gui/sprites/container/brewing_stand/brew_progress 176 0 9 28 256 256
+crop gui/container/brewing_stand gui/sprites/container/brewing_stand/bubbles 185 0 12 29 256 256
+crop gui/resource_packs gui/sprites/transferable_list/select_highlighted 0 32 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/select 0 0 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/unselect_highlighted 32 32 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/unselect 32 0 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/move_up_highlighted 96 32 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/move_up 96 0 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/move_down_highlighted 64 32 32 32 256 256
+crop gui/resource_packs gui/sprites/transferable_list/move_down 64 0 32 32 256 256
+crop gui/container/beacon gui/sprites/container/beacon/button_disabled 44 219 22 22 256 256
+crop gui/container/beacon gui/sprites/container/beacon/button_selected 22 219 22 22 256 256
+crop gui/container/beacon gui/sprites/container/beacon/button_highlighted 66 219 22 22 256 256
+crop gui/container/beacon gui/sprites/container/beacon/button 0 219 22 22 256 256
+crop gui/container/beacon gui/sprites/container/beacon/confirm 90 220 18 18 256 256
+crop gui/container/beacon gui/sprites/container/beacon/cancel 112 220 18 18 256 256
+crop gui/toasts gui/sprites/toast/advancement 0 0 160 32 256 256
+crop gui/toasts gui/sprites/toast/recipe 0 32 160 32 256 256
+crop gui/toasts gui/sprites/toast/system 0 64 160 32 256 256
+crop gui/toasts gui/sprites/toast/tutorial 0 96 160 32 256 256
+crop gui/toasts gui/sprites/toast/movement_keys 176 0 20 20 256 256
+crop gui/toasts gui/sprites/toast/mouse 196 0 20 20 256 256
+crop gui/toasts gui/sprites/toast/tree 216 0 20 20 256 256
+crop gui/toasts gui/sprites/toast/recipe_book 176 20 20 20 256 256
+crop gui/toasts gui/sprites/toast/wooden_planks 196 20 20 20 256 256
+crop gui/toasts gui/sprites/toast/social_interactions 216 20 20 20 256 256 from 6
+crop gui/toasts gui/sprites/toast/right_click 236 20 20 20 256 256 from 7
+crop gui/book gui/sprites/widget/page_forward_highlighted 23 192 23 13 256 256
+crop gui/book gui/sprites/widget/page_forward 0 192 23 13 256 256
+crop gui/book gui/sprites/widget/page_backward_highlighted 23 205 23 13 256 256
+crop gui/book gui/sprites/widget/page_backward 0 205 23 13 256 256
+crop gui/report_button gui/sprites/social_interactions/report_button 0 0 20 20 64 64
+crop gui/report_button gui/sprites/social_interactions/report_button_disabled 0 40 20 20 64 64
+crop gui/report_button gui/sprites/social_interactions/report_button_highlighted 0 20 20 20 64 64
+crop gui/container/grindstone gui/sprites/container/grindstone/error 176 0 28 21 256 256
+crop gui/container/villager2 gui/sprites/container/villager/out_of_stock 311 0 28 21 512 256
+crop gui/container/villager2 gui/sprites/container/villager/experience_bar_background 0 186 102 5 512 256
+crop gui/container/villager2 gui/sprites/container/villager/experience_bar_current 0 191 102 5 512 256
+crop gui/container/villager2 gui/sprites/container/villager/experience_bar_result 0 181 102 5 512 256
+crop gui/container/villager2 gui/sprites/container/villager/scroller 0 199 6 27 512 256
+crop gui/container/villager2 gui/sprites/container/villager/scroller_disabled 6 199 6 27 512 256
+crop gui/container/villager2 gui/sprites/container/villager/trade_arrow_out_of_stock 25 171 10 9 512 256
+crop gui/container/villager2 gui/sprites/container/villager/trade_arrow 15 171 10 9 512 256
+crop gui/container/villager2 gui/sprites/container/villager/discount_strikethrough 0 176 9 2 512 256
+crop gui/bars gui/sprites/boss_bar/pink_background 0 0 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/blue_background 0 10 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/red_background 0 20 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/green_background 0 30 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/yellow_background 0 40 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/purple_background 0 50 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/white_background 0 60 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/pink_progress 0 5 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/blue_progress 0 15 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/red_progress 0 25 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/green_progress 0 35 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/yellow_progress 0 45 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/purple_progress 0 55 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/white_progress 0 65 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_6_background 0 80 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_10_background 0 90 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_12_background 0 100 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_20_background 0 110 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_6_progress 0 85 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_10_progress 0 95 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_12_progress 0 105 182 5 256 256
+crop gui/bars gui/sprites/boss_bar/notched_20_progress 0 115 182 5 256 256
+crop gui/container/smithing gui/sprites/container/smithing/error 176 0 28 21 256 256
+crop gui/container/stonecutter gui/sprites/container/stonecutter/scroller 176 0 12 15 256 256
+crop gui/container/stonecutter gui/sprites/container/stonecutter/scroller_disabled 188 0 12 15 256 256
+crop gui/container/stonecutter gui/sprites/container/stonecutter/recipe_selected 0 184 16 18 256 256
+crop gui/container/stonecutter gui/sprites/container/stonecutter/recipe_highlighted 0 202 16 18 256 256
+crop gui/container/stonecutter gui/sprites/container/stonecutter/recipe 0 166 16 18 256 256
+crop gui/slider gui/sprites/widget/slider_highlighted 0 20 200 20 256 256 meta button
+crop gui/slider gui/sprites/widget/slider 0 0 200 20 256 256 meta button
+crop gui/slider gui/sprites/widget/slider_handle_highlighted 0 60 200 20 256 256 meta button
+crop gui/slider gui/sprites/widget/slider_handle 0 40 200 20 256 256 meta button
+crop gui/container/gamemode_switcher gui/sprites/gamemode_switcher/slot 0 75 26 26 128 128 from 7
+crop gui/container/gamemode_switcher gui/sprites/gamemode_switcher/selection 26 75 26 26 128 128 from 7
+crop gui/world_selection gui/sprites/world_list/error_highlighted 96 32 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/error 96 0 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/marked_join_highlighted 32 32 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/marked_join 32 0 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/warning_highlighted 64 32 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/warning 64 0 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/join_highlighted 0 32 32 32 256 256
+crop gui/world_selection gui/sprites/world_list/join 0 0 32 32 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_1 0 223 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_2 16 223 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_3 32 223 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_1_disabled 0 239 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_2_disabled 16 239 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/level_3_disabled 32 239 16 16 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/enchantment_slot_disabled 0 185 108 19 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/enchantment_slot_highlighted 0 204 108 19 256 256
+crop gui/container/enchanting_table gui/sprites/container/enchanting_table/enchantment_slot 0 166 108 19 256 256
+crop gui/checkmark gui/sprites/icon/checkmark 0 0 9 8 9 8
+crop gui/container/bundle gui/sprites/container/bundle/blocked_slot 0 40 18 20 128 128
+crop gui/container/bundle gui/sprites/container/bundle/slot 0 0 18 20 128 128
+crop gui/container/horse gui/sprites/container/horse/chest_slots 0 166 90 54 256 256
+crop gui/container/horse gui/sprites/container/horse/saddle_slot 18 220 18 18 256 256 from 3
+crop gui/container/horse gui/sprites/container/horse/llama_armor_slot 36 220 18 18 256 256 from 3
+crop gui/container/horse gui/sprites/container/horse/armor_slot 0 220 18 18 256 256
+crop gui/container/anvil gui/sprites/container/anvil/text_field 0 166 110 16 256 256
+crop gui/container/anvil gui/sprites/container/anvil/text_field_disabled 0 182 110 16 256 256
+crop gui/container/anvil gui/sprites/container/anvil/error 176 0 28 21 256 256
+crop gui/recipe_book gui/sprites/recipe_book/furnace_filter_enabled 180 182 26 16 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/furnace_filter_disabled 152 182 26 16 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/furnace_filter_enabled_highlighted 180 200 26 16 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/furnace_filter_disabled_highlighted 152 200 26 16 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/overlay_recipe 82 208 32 32 256 256 meta overlay_recipe
+crop gui/recipe_book gui/sprites/recipe_book/furnace_overlay_highlighted 152 156 24 24 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/furnace_overlay 152 130 24 24 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/crafting_overlay_highlighted 152 104 24 24 256 256
+crop gui/recipe_book gui/sprites/recipe_book/crafting_overlay 152 78 24 24 256 256
+crop gui/recipe_book gui/sprites/recipe_book/furnace_overlay_disabled_highlighted 178 156 24 24 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/furnace_overlay_disabled 178 130 24 24 256 256 from 4
+crop gui/recipe_book gui/sprites/recipe_book/crafting_overlay_disabled_highlighted 178 104 24 24 256 256
+crop gui/recipe_book gui/sprites/recipe_book/crafting_overlay_disabled 178 78 24 24 256 256
+crop gui/recipe_book gui/sprites/recipe_book/filter_enabled 180 41 26 16 256 256
+crop gui/recipe_book gui/sprites/recipe_book/filter_disabled 152 41 26 16 256 256
+crop gui/recipe_book gui/sprites/recipe_book/filter_enabled_highlighted 180 59 26 16 256 256
+crop gui/recipe_book gui/sprites/recipe_book/filter_disabled_highlighted 152 59 26 16 256 256
+crop gui/recipe_book gui/sprites/recipe_book/page_forward 1 208 12 17 256 256
+crop gui/recipe_book gui/sprites/recipe_book/page_forward_highlighted 1 226 12 17 256 256
+crop gui/recipe_book gui/sprites/recipe_book/page_backward 14 208 12 17 256 256
+crop gui/recipe_book gui/sprites/recipe_book/page_backward_highlighted 14 226 12 17 256 256
+crop gui/recipe_book gui/sprites/recipe_book/tab 153 2 35 27 256 256
+crop gui/recipe_book gui/sprites/recipe_book/tab_selected 188 2 35 27 256 256
+crop gui/recipe_book gui/sprites/recipe_book/slot_many_craftable 29 231 25 25 256 256
+crop gui/recipe_book gui/sprites/recipe_book/slot_craftable 29 206 25 25 256 256
+crop gui/recipe_book gui/sprites/recipe_book/slot_many_uncraftable 54 231 25 25 256 256
+crop gui/recipe_book gui/sprites/recipe_book/slot_uncraftable 54 206 25 25 256 256
+crop gui/social_interactions gui/sprites/social_interactions/mute_button 0 38 20 20 256 256
+crop gui/social_interactions gui/sprites/social_interactions/mute_button_highlighted 0 58 20 20 256 256
+crop gui/social_interactions gui/sprites/social_interactions/unmute_button 20 38 20 20 256 256
+crop gui/social_interactions gui/sprites/social_interactions/unmute_button_highlighted 20 58 20 20 256 256
+crop gui/social_interactions gui/sprites/social_interactions/background 1 1 236 34 256 256 meta background
+crop gui/social_interactions gui/sprites/icon/search 243 1 12 12 256 256
+crop gui/spectator_widgets gui/sprites/spectator/teleport_to_player 0 0 16 16 256 256
+crop gui/spectator_widgets gui/sprites/spectator/teleport_to_team 16 0 16 16 256 256
+crop gui/spectator_widgets gui/sprites/spectator/close 128 0 16 16 256 256
+crop gui/spectator_widgets gui/sprites/spectator/scroll_left 144 0 16 16 256 256
+crop gui/spectator_widgets gui/sprites/spectator/scroll_right 160 0 16 16 256 256
+crop gui/container/smoker gui/sprites/container/smoker/lit_progress 176 0 14 14 256 256
+crop gui/container/smoker gui/sprites/container/smoker/burn_progress 176 14 24 16 256 256
+crop gui/recipe_button gui/sprites/recipe_book/button 0 0 20 18 256 256
+crop gui/recipe_button gui/sprites/recipe_book/button_highlighted 0 19 20 18 256 256
+crop gui/icons gui/sprites/icon/ping_unknown 0 216 10 8 256 256
+crop gui/icons gui/sprites/icon/ping_5 0 176 10 8 256 256
+crop gui/icons gui/sprites/icon/ping_4 0 184 10 8 256 256
+crop gui/icons gui/sprites/icon/ping_3 0 192 10 8 256 256
+crop gui/icons gui/sprites/icon/ping_2 0 200 10 8 256 256
+crop gui/icons gui/sprites/icon/ping_1 0 208 10 8 256 256
+crop gui/icons gui/sprites/hud/heart/container_blinking 25 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/container 16 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/full_blinking 70 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/half_blinking 79 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_full_blinking 160 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/full 52 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_half_blinking 169 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/half 61 0 9 9 256 256
+crop gui/icons gui/sprites/hud/crosshair 0 0 15 15 256 256
+crop gui/icons gui/sprites/hud/crosshair_attack_indicator_full 68 94 16 16 256 256 from 3
+crop gui/icons gui/sprites/hud/crosshair_attack_indicator_background 36 94 16 4 256 256 from 2
+crop gui/icons gui/sprites/hud/crosshair_attack_indicator_progress 52 94 16 4 256 256 from 2
+crop gui/icons gui/sprites/hud/hotbar_attack_indicator_background 0 94 18 18 256 256 from 2
+crop gui/icons gui/sprites/hud/hotbar_attack_indicator_progress 18 94 18 18 256 256 from 2
+crop gui/icons gui/sprites/hud/jump_bar_background 0 84 182 5 256 256
+crop gui/icons gui/sprites/hud/jump_bar_cooldown 0 74 182 5 256 256
+crop gui/icons gui/sprites/hud/jump_bar_progress 0 89 182 5 256 256
+crop gui/icons gui/sprites/hud/experience_bar_background 0 64 182 5 256 256
+crop gui/icons gui/sprites/hud/experience_bar_progress 0 69 182 5 256 256
+crop gui/icons gui/sprites/hud/armor_full 34 9 9 9 256 256
+crop gui/icons gui/sprites/hud/armor_half 25 9 9 9 256 256
+crop gui/icons gui/sprites/hud/armor_empty 16 9 9 9 256 256
+crop gui/icons gui/sprites/hud/food_empty_hunger 133 27 9 9 256 256
+crop gui/icons gui/sprites/hud/food_half_hunger 97 27 9 9 256 256
+crop gui/icons gui/sprites/hud/food_full_hunger 88 27 9 9 256 256
+crop gui/icons gui/sprites/hud/food_empty 16 27 9 9 256 256
+crop gui/icons gui/sprites/hud/food_half 61 27 9 9 256 256
+crop gui/icons gui/sprites/hud/food_full 52 27 9 9 256 256
+crop gui/icons gui/sprites/hud/air 16 18 9 9 256 256
+crop gui/icons gui/sprites/hud/air_bursting 25 18 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/container_hardcore 16 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/container_hardcore_blinking 25 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/hardcore_full 52 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/hardcore_full_blinking 70 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/hardcore_half 61 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/hardcore_half_blinking 79 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_full 88 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_full_blinking 106 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_half 97 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_half_blinking 115 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_hardcore_full 88 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_hardcore_full_blinking 106 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_hardcore_half 97 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/poisoned_hardcore_half_blinking 115 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_full 124 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_full_blinking 142 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_half 133 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_half_blinking 151 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_hardcore_full 124 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_hardcore_full_blinking 142 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_hardcore_half 133 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/withered_hardcore_half_blinking 151 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_full 160 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_half 169 0 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_hardcore_full 160 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_hardcore_full_blinking 160 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_hardcore_half 169 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/absorbing_hardcore_half_blinking 169 45 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/frozen_full 178 0 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_full_blinking 178 0 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_half 187 0 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_half_blinking 187 0 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_hardcore_full 178 45 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_hardcore_full_blinking 178 45 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_hardcore_half 187 45 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/frozen_hardcore_half_blinking 187 45 9 9 256 256 from 7
+crop gui/icons gui/sprites/hud/heart/vehicle_container 52 9 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/vehicle_full 88 9 9 9 256 256
+crop gui/icons gui/sprites/hud/heart/vehicle_half 97 9 9 9 256 256
+crop gui/icons gui/sprites/server_list/incompatible 0 216 10 8 256 256
+crop gui/icons gui/sprites/server_list/unreachable 0 216 10 8 256 256
+crop gui/icons gui/sprites/server_list/ping_5 0 176 10 8 256 256
+crop gui/icons gui/sprites/server_list/ping_4 0 184 10 8 256 256
+crop gui/icons gui/sprites/server_list/ping_3 0 192 10 8 256 256
+crop gui/icons gui/sprites/server_list/ping_2 0 200 10 8 256 256
+crop gui/icons gui/sprites/server_list/ping_1 0 208 10 8 256 256
+crop gui/icons gui/sprites/server_list/pinging_1 10 176 10 8 256 256
+crop gui/icons gui/sprites/server_list/pinging_2 10 184 10 8 256 256
+crop gui/icons gui/sprites/server_list/pinging_3 10 192 10 8 256 256
+crop gui/icons gui/sprites/server_list/pinging_4 10 200 10 8 256 256
+crop gui/icons gui/sprites/server_list/pinging_5 10 208 10 8 256 256
+crop gui/container/inventory gui/sprites/hud/effect_background_ambient 165 166 24 24 256 256 from 2
+crop gui/container/inventory gui/sprites/hud/effect_background 141 166 24 24 256 256 from 2
+crop gui/container/inventory gui/sprites/container/inventory/effect_background_large 0 166 120 32 256 256
+crop gui/container/inventory gui/sprites/container/inventory/effect_background_small 0 198 32 32 256 256 from 8
+crop gui/unseen_notification gui/sprites/icon/unseen_notification 0 0 10 10 10 10
+crop gui/container/loom gui/sprites/container/loom/banner_slot 176 0 16 16 256 256
+crop gui/container/loom gui/sprites/container/loom/dye_slot 192 0 16 16 256 256
+crop gui/container/loom gui/sprites/container/loom/pattern_slot 208 0 16 16 256 256
+crop gui/container/loom gui/sprites/container/loom/scroller 232 0 12 15 256 256
+crop gui/container/loom gui/sprites/container/loom/scroller_disabled 244 0 12 15 256 256
+crop gui/container/loom gui/sprites/container/loom/pattern_selected 0 180 14 14 256 256
+crop gui/container/loom gui/sprites/container/loom/pattern_highlighted 0 194 14 14 256 256
+crop gui/container/loom gui/sprites/container/loom/pattern 0 166 14 14 256 256
+compose gui/sprites/container/loom/error 26 26 gui/container/loom 256 256
+part 176 17 17 16 3 4
+crop gui/container/cartography_table gui/sprites/container/cartography_table/error 226 132 28 21 256 256
+crop gui/container/cartography_table gui/sprites/container/cartography_table/scaled_map 176 66 66 66 256 256
+crop gui/container/cartography_table gui/sprites/container/cartography_table/duplicated_map 176 132 50 66 256 256
+crop gui/container/cartography_table gui/sprites/container/cartography_table/map 176 0 66 66 256 256
+crop gui/container/cartography_table gui/sprites/container/cartography_table/locked 52 214 10 14 256 256
+crop gui/container/stats_icons gui/sprites/container/slot 0 0 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/block_mined 54 18 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/item_broken 72 18 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/item_crafted 18 18 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/item_used 36 18 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/item_picked_up 90 18 18 18 128 128 from 2
+crop gui/container/stats_icons gui/sprites/statistics/item_dropped 108 18 18 18 128 128 from 2
+crop gui/container/stats_icons gui/sprites/statistics/header 0 18 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/sort_up 36 0 18 18 128 128
+crop gui/container/stats_icons gui/sprites/statistics/sort_down 18 0 18 18 128 128
+drop textures/gui/container/villager.png unless 512 256
+tex gui/container/villager2 gui/container/villager
+gone textures/gui/widgets.png
+gone textures/gui/icons.png
+gone textures/gui/bars.png
+gone textures/gui/toasts.png
+gone textures/gui/checkbox.png
+gone textures/gui/chat_tags.png
+gone textures/gui/accessibility.png
+gone textures/gui/advancements/tabs.png
+gone textures/gui/advancements/widgets.png
+gone textures/gui/recipe_button.png
+gone textures/gui/report_button.png
+gone textures/gui/resource_packs.png
+gone textures/gui/server_selection.png
+gone textures/gui/slider.png
+gone textures/gui/social_interactions.png
+gone textures/gui/spectator_widgets.png
+gone textures/gui/stream_indicator.png
+gone textures/gui/tab_button.png
+gone textures/gui/world_selection.png
+gone textures/gui/checkmark.png
+gone textures/gui/info_icon.png
+gone textures/gui/unseen_notification.png
+gone textures/gui/container/bundle.png
+gone textures/gui/container/legacy_smithing.png
+gone textures/gui/container/stats_icons.png
+gone textures/gui/container/creative_inventory/tabs.png
+step 22 18 1.20.3
+tex block/grass block/short_grass
+model block/grass block/short_grass
+model item/grass item/short_grass
+state grass short_grass
+drop textures/entity/bat.png
+sound music/game/calm1 music/game/minecraft
+sound music/game/calm2 music/game/clark
+sound music/game/calm3 music/game/sweden
+sound music/game/creative/creative1 music/game/creative/biome_fest
+sound music/game/creative/creative2 music/game/creative/blind_spots
+sound music/game/creative/creative3 music/game/creative/haunt_muskie
+sound music/game/creative/creative4 music/game/creative/aria_math
+sound music/game/creative/creative5 music/game/creative/dreiton
+sound music/game/creative/creative6 music/game/creative/taswell
+sound music/game/end/credits music/game/end/alpha
+sound music/game/end/end music/game/end/the_end
+sound music/game/hal1 music/game/subwoofer_lullaby
+sound music/game/hal2 music/game/living_mice
+sound music/game/hal3 music/game/haggstrom
+sound music/game/hal4 music/game/danny
+sound music/game/nether/nether1 music/game/nether/concrete_halls
+sound music/game/nether/nether2 music/game/nether/dead_voxel
+sound music/game/nether/nether3 music/game/nether/warmth
+sound music/game/nether/nether4 music/game/nether/ballad_of_the_cats
+sound music/game/nuance1 music/game/key
+sound music/game/nuance2 music/game/oxygene
+sound music/game/piano1 music/game/dry_hands
+sound music/game/piano2 music/game/wet_hands
+sound music/game/piano3 music/game/mice_on_venus
+sound music/menu/menu1 music/menu/mutation
+sound music/menu/menu2 music/menu/moog_city_2
+sound music/menu/menu3 music/menu/beginning_2
+sound music/menu/menu4 music/menu/floating_trees
+step 32 22 1.20.5
+tex item/scute item/turtle_scute
+model item/scute item/turtle_scute
+crop map/map_icons map/decorations/player 0 0 8 8 32 32 to 3
+crop map/map_icons map/decorations/player 0 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/frame 8 0 8 8 32 32 to 3
+crop map/map_icons map/decorations/frame 8 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/red_marker 16 0 8 8 32 32 to 3
+crop map/map_icons map/decorations/red_marker 16 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/blue_marker 24 0 8 8 32 32 to 3
+crop map/map_icons map/decorations/blue_marker 24 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/target_x 0 8 8 8 32 32 to 3
+crop map/map_icons map/decorations/target_x 32 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/target_point 8 8 8 8 32 32 to 3
+crop map/map_icons map/decorations/target_point 40 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/player_off_map 16 8 8 8 32 32 to 3
+crop map/map_icons map/decorations/player_off_map 48 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/player_off_limits 24 8 8 8 32 32 to 3
+crop map/map_icons map/decorations/player_off_limits 56 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/woodland_mansion 0 16 8 8 32 32 from 3 to 3
+crop map/map_icons map/decorations/woodland_mansion 64 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/ocean_monument 8 16 8 8 32 32 from 3 to 3
+crop map/map_icons map/decorations/ocean_monument 72 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/white_banner 80 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/orange_banner 88 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/magenta_banner 96 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/light_blue_banner 104 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/yellow_banner 112 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/lime_banner 120 0 8 8 128 128 from 4
+crop map/map_icons map/decorations/pink_banner 0 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/gray_banner 8 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/light_gray_banner 16 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/cyan_banner 24 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/purple_banner 32 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/blue_banner 40 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/brown_banner 48 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/green_banner 56 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/red_banner 64 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/black_banner 72 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/red_x 80 8 8 8 128 128 from 4
+crop map/map_icons map/decorations/desert_village 88 8 8 8 128 128 from 18
+crop map/map_icons map/decorations/plains_village 96 8 8 8 128 128 from 18
+crop map/map_icons map/decorations/savanna_village 104 8 8 8 128 128 from 18
+crop map/map_icons map/decorations/snowy_village 112 8 8 8 128 128 from 18
+crop map/map_icons map/decorations/taiga_village 120 8 8 8 128 128 from 18
+crop map/map_icons map/decorations/jungle_temple 0 16 8 8 128 128 from 18
+crop map/map_icons map/decorations/swamp_hut 8 16 8 8 128 128 from 18
+gone textures/gui/options_background.png
+gone textures/gui/light_dirt_background.png
+gone textures/gui/sprites/backup/~
+gone textures/gui/sprites/player_list/~_highlighted.png
+gone particles/gust_dust.json
+sound mob/armadillo/unroll1 mob/armadillo/unroll_finish1
+sound mob/armadillo/unroll2 mob/armadillo/unroll_finish2
+step 34 32 1.21
+sound block/copper_bulb/turn_on block/copper_bulb/toggle
+sound block/trial_spawner/ambient_charged1 block/trial_spawner/ambient_ominous1
+sound block/trial_spawner/ambient_charged2 block/trial_spawner/ambient_ominous2
+sound block/trial_spawner/ambient_charged3 block/trial_spawner/ambient_ominous3
+sound block/trial_spawner/ambient_charged4 block/trial_spawner/ambient_ominous4
+sound block/trial_spawner/ambient_charged5 block/trial_spawner/ambient_ominous5
+sound block/trial_spawner/charge_activate block/trial_spawner/ominous_activate
+gone textures/mob_effect/bad_omen_121.png
+step 42 34 1.21.2
+tex entity/elytra entity/equipment/wings/elytra
+tex entity/horse/armor/horse_armor_diamond entity/equipment/horse_body/diamond
+tex entity/horse/armor/horse_armor_gold entity/equipment/horse_body/gold
+tex entity/horse/armor/horse_armor_iron entity/equipment/horse_body/iron
+tex entity/horse/armor/horse_armor_leather entity/equipment/horse_body/leather
+tex entity/llama/decor/black entity/equipment/llama_body/black
+tex entity/llama/decor/blue entity/equipment/llama_body/blue
+tex entity/llama/decor/brown entity/equipment/llama_body/brown
+tex entity/llama/decor/cyan entity/equipment/llama_body/cyan
+tex entity/llama/decor/gray entity/equipment/llama_body/gray
+tex entity/llama/decor/green entity/equipment/llama_body/green
+tex entity/llama/decor/light_blue entity/equipment/llama_body/light_blue
+tex entity/llama/decor/light_gray entity/equipment/llama_body/light_gray
+tex entity/llama/decor/lime entity/equipment/llama_body/lime
+tex entity/llama/decor/magenta entity/equipment/llama_body/magenta
+tex entity/llama/decor/orange entity/equipment/llama_body/orange
+tex entity/llama/decor/pink entity/equipment/llama_body/pink
+tex entity/llama/decor/purple entity/equipment/llama_body/purple
+tex entity/llama/decor/red entity/equipment/llama_body/red
+tex entity/llama/decor/trader_llama entity/equipment/llama_body/trader_llama
+tex entity/llama/decor/white entity/equipment/llama_body/white
+tex entity/llama/decor/yellow entity/equipment/llama_body/yellow
+tex entity/wolf/wolf_armor entity/equipment/wolf_body/armadillo_scute
+tex entity/wolf/wolf_armor_overlay entity/equipment/wolf_body/armadillo_scute_overlay
+tex models/armor/chainmail_layer_1 entity/equipment/humanoid/chainmail
+tex models/armor/chainmail_layer_2 entity/equipment/humanoid_leggings/chainmail
+tex models/armor/diamond_layer_1 entity/equipment/humanoid/diamond
+tex models/armor/diamond_layer_2 entity/equipment/humanoid_leggings/diamond
+tex models/armor/gold_layer_1 entity/equipment/humanoid/gold
+tex models/armor/gold_layer_2 entity/equipment/humanoid_leggings/gold
+tex models/armor/iron_layer_1 entity/equipment/humanoid/iron
+tex models/armor/iron_layer_2 entity/equipment/humanoid_leggings/iron
+tex models/armor/leather_layer_1 entity/equipment/humanoid/leather
+tex models/armor/leather_layer_1_overlay entity/equipment/humanoid/leather_overlay
+tex models/armor/leather_layer_2 entity/equipment/humanoid_leggings/leather
+tex models/armor/leather_layer_2_overlay entity/equipment/humanoid_leggings/leather_overlay
+tex models/armor/netherite_layer_1 entity/equipment/humanoid/netherite
+tex models/armor/netherite_layer_2 entity/equipment/humanoid_leggings/netherite
+tex models/armor/turtle_layer_1 entity/equipment/humanoid/turtle_scute
+tex trims/models/armor/bolt trims/entity/humanoid/bolt
+tex trims/models/armor/bolt_leggings trims/entity/humanoid_leggings/bolt
+tex trims/models/armor/coast trims/entity/humanoid/coast
+tex trims/models/armor/coast_leggings trims/entity/humanoid_leggings/coast
+tex trims/models/armor/dune trims/entity/humanoid/dune
+tex trims/models/armor/dune_leggings trims/entity/humanoid_leggings/dune
+tex trims/models/armor/eye trims/entity/humanoid/eye
+tex trims/models/armor/eye_leggings trims/entity/humanoid_leggings/eye
+tex trims/models/armor/flow trims/entity/humanoid/flow
+tex trims/models/armor/flow_leggings trims/entity/humanoid_leggings/flow
+tex trims/models/armor/host trims/entity/humanoid/host
+tex trims/models/armor/host_leggings trims/entity/humanoid_leggings/host
+tex trims/models/armor/raiser trims/entity/humanoid/raiser
+tex trims/models/armor/raiser_leggings trims/entity/humanoid_leggings/raiser
+tex trims/models/armor/rib trims/entity/humanoid/rib
+tex trims/models/armor/rib_leggings trims/entity/humanoid_leggings/rib
+tex trims/models/armor/sentry trims/entity/humanoid/sentry
+tex trims/models/armor/sentry_leggings trims/entity/humanoid_leggings/sentry
+tex trims/models/armor/shaper trims/entity/humanoid/shaper
+tex trims/models/armor/shaper_leggings trims/entity/humanoid_leggings/shaper
+tex trims/models/armor/silence trims/entity/humanoid/silence
+tex trims/models/armor/silence_leggings trims/entity/humanoid_leggings/silence
+tex trims/models/armor/snout trims/entity/humanoid/snout
+tex trims/models/armor/snout_leggings trims/entity/humanoid_leggings/snout
+tex trims/models/armor/spire trims/entity/humanoid/spire
+tex trims/models/armor/spire_leggings trims/entity/humanoid_leggings/spire
+tex trims/models/armor/tide trims/entity/humanoid/tide
+tex trims/models/armor/tide_leggings trims/entity/humanoid_leggings/tide
+tex trims/models/armor/vex trims/entity/humanoid/vex
+tex trims/models/armor/vex_leggings trims/entity/humanoid_leggings/vex
+tex trims/models/armor/ward trims/entity/humanoid/ward
+tex trims/models/armor/ward_leggings trims/entity/humanoid_leggings/ward
+tex trims/models/armor/wayfinder trims/entity/humanoid/wayfinder
+tex trims/models/armor/wayfinder_leggings trims/entity/humanoid_leggings/wayfinder
+tex trims/models/armor/wild trims/entity/humanoid/wild
+tex trims/models/armor/wild_leggings trims/entity/humanoid_leggings/wild
+gone textures/models/armor/~
+gone textures/item/bundle_filled.png
+gone models/item/bundle_filled.json
+gone textures/gui/sprites/container/bundle/~
+compose entity/projectiles/arrow 32 32 entity/projectiles/arrow 32 32
+part 0 0 32 32 0 0
+part 0 0 16 5 16 0 mirrorH
+part 0 5 5 5 5 5 mirrorH
+compose entity/projectiles/spectral_arrow 32 32 entity/projectiles/spectral_arrow 32 32
+part 0 0 32 32 0 0
+part 0 0 16 5 16 0 mirrorH
+part 0 5 5 5 5 5 mirrorH
+compose entity/projectiles/tipped_arrow 32 32 entity/projectiles/tipped_arrow 32 32
+part 0 0 32 32 0 0
+part 0 0 16 5 16 0 mirrorH
+part 0 5 5 5 5 5 mirrorH
+drop textures/entity/bee/bee_stinger.png
+gone textures/misc/enchanted_item_glint.png
+step 46 42 1.21.4
+folder models/equipment/ equipment/
+crop gui/sprites/container/horse/armor_slot gui/sprites/container/slot/horse_armor 1 1 16 16 18 18
+crop gui/sprites/container/horse/llama_armor_slot gui/sprites/container/slot/llama_armor 1 1 16 16 18 18
+crop gui/sprites/container/horse/saddle_slot gui/sprites/container/slot/saddle 1 1 16 16 18 18
+tex gui/sprites/container/loom/banner_slot gui/sprites/container/slot/banner
+tex gui/sprites/container/loom/dye_slot gui/sprites/container/slot/dye
+tex gui/sprites/container/loom/pattern_slot gui/sprites/container/slot/banner_pattern
+tex item/broken_elytra item/elytra_broken
+tex item/empty_armor_slot_boots gui/sprites/container/slot/boots
+tex item/empty_armor_slot_chestplate gui/sprites/container/slot/chestplate
+tex item/empty_armor_slot_helmet gui/sprites/container/slot/helmet
+tex item/empty_armor_slot_leggings gui/sprites/container/slot/leggings
+tex item/empty_armor_slot_shield gui/sprites/container/slot/shield
+tex item/empty_slot_amethyst_shard gui/sprites/container/slot/amethyst_shard
+tex item/empty_slot_axe gui/sprites/container/slot/axe
+tex item/empty_slot_diamond gui/sprites/container/slot/diamond
+tex item/empty_slot_emerald gui/sprites/container/slot/emerald
+tex item/empty_slot_hoe gui/sprites/container/slot/hoe
+tex item/empty_slot_ingot gui/sprites/container/slot/ingot
+tex item/empty_slot_lapis_lazuli gui/sprites/container/slot/lapis_lazuli
+tex item/empty_slot_pickaxe gui/sprites/container/slot/pickaxe
+tex item/empty_slot_quartz gui/sprites/container/slot/quartz
+tex item/empty_slot_redstone_dust gui/sprites/container/slot/redstone_dust
+tex item/empty_slot_shovel gui/sprites/container/slot/shovel
+tex item/empty_slot_smithing_template_armor_trim gui/sprites/container/slot/smithing_template_armor_trim
+tex item/empty_slot_smithing_template_netherite_upgrade gui/sprites/container/slot/smithing_template_netherite_upgrade
+tex item/empty_slot_sword gui/sprites/container/slot/sword
+gone textures/gui/sprites/container/horse/~_slot.png
+model item/broken_elytra item/elytra_broken
+model item/iron_helmet_iron_darker_trim item/iron_helmet_iron_trim
+model item/iron_chestplate_iron_darker_trim item/iron_chestplate_iron_trim
+model item/iron_leggings_iron_darker_trim item/iron_leggings_iron_trim
+model item/iron_boots_iron_darker_trim item/iron_boots_iron_trim
+model item/golden_helmet_gold_darker_trim item/golden_helmet_gold_trim
+model item/golden_chestplate_gold_darker_trim item/golden_chestplate_gold_trim
+model item/golden_leggings_gold_darker_trim item/golden_leggings_gold_trim
+model item/golden_boots_gold_darker_trim item/golden_boots_gold_trim
+model item/diamond_helmet_diamond_darker_trim item/diamond_helmet_diamond_trim
+model item/diamond_chestplate_diamond_darker_trim item/diamond_chestplate_diamond_trim
+model item/diamond_leggings_diamond_darker_trim item/diamond_leggings_diamond_trim
+model item/diamond_boots_diamond_darker_trim item/diamond_boots_diamond_trim
+model item/netherite_helmet_netherite_darker_trim item/netherite_helmet_netherite_trim
+model item/netherite_chestplate_netherite_darker_trim item/netherite_chestplate_netherite_trim
+model item/netherite_leggings_netherite_darker_trim item/netherite_leggings_netherite_trim
+model item/netherite_boots_netherite_darker_trim item/netherite_boots_netherite_trim
+compose entity/slime/magmacube 64 64 entity/slime/magmacube 64 32
+part 8 0 16 8 8 0
+part 0 8 32 1 0 8
+part 8 1 16 8 8 9
+part 0 9 32 1 0 17
+part 32 10 16 8 8 18
+part 24 18 32 1 0 26
+part 32 19 16 8 8 27
+part 24 27 32 1 0 35
+part 8 4 16 8 40 0
+part 0 12 32 1 32 8
+part 8 5 16 8 40 9
+part 0 13 32 1 32 17
+part 8 6 16 8 40 18
+part 0 14 32 1 32 26
+part 8 7 16 8 40 27
+part 0 15 32 1 32 35
+part 0 16 16 8 24 40
+meta system {"gui":{"scaling":{"type":"nine_slice","width":160,"height":32,"border":{"left":17,"top":27,"right":4,"bottom":4}}}}
+attach gui/sprites/toast/system 160 32 system
+meta tutorial {"gui":{"scaling":{"type":"nine_slice","width":160,"height":32,"border":3}}}
+attach gui/sprites/toast/tutorial 160 32 tutorial
+meta box {"gui":{"scaling":{"type":"nine_slice","width":200,"height":26,"border":10}}}
+attach gui/sprites/advancements/box_obtained 200 26 box
+attach gui/sprites/advancements/box_unobtained 200 26 box
+items
+metadata
+step 55 46 1.21.5
+tex block/creaking_heart_active block/creaking_heart_awake
+tex block/creaking_heart_top_active block/creaking_heart_top_awake
+tex entity/chicken entity/chicken/temperate_chicken
+tex entity/strider/strider_saddle entity/equipment/strider_saddle/saddle
+tex misc/enchanted_glint_entity misc/enchanted_glint_armor
+tex entity/sheep/sheep_fur entity/sheep/sheep_wool
+model block/creaking_heart_active block/creaking_heart_awake
+model block/creaking_heart_active_horizontal block/creaking_heart_awake_horizontal
+compose entity/cow/temperate_cow 64 64 entity/cow/cow 64 32
+part 0 0 64 32 0 0
+compose entity/cow/red_mooshroom 64 64 entity/cow/red_mooshroom 64 32
+part 0 0 64 32 0 0
+compose entity/cow/brown_mooshroom 64 64 entity/cow/brown_mooshroom 64 32
+part 0 0 64 32 0 0
+compose entity/pig/temperate_pig 64 64 entity/pig/pig 64 32
+part 0 0 64 32 0 0
+compose entity/equipment/pig_saddle/saddle 64 64 entity/pig/pig_saddle 64 32
+part 0 0 64 32 0 0
+stale textures/entity/horse/horse_brown.png
+stale textures/entity/horse/horse_black.png
+stale textures/entity/horse/horse_chestnut.png
+stale textures/entity/horse/horse_creamy.png
+stale textures/entity/horse/horse_darkbrown.png
+stale textures/entity/horse/horse_gray.png
+stale textures/entity/horse/horse_white.png
+stale textures/entity/horse/horse_skeleton.png
+stale textures/entity/horse/horse_zombie.png
+stale textures/entity/horse/donkey.png
+stale textures/entity/horse/mule.png
+stale textures/entity/camel/camel.png
+sound mob/wolf/bark1 mob/wolf/classic/bark1
+sound mob/wolf/bark2 mob/wolf/classic/bark2
+sound mob/wolf/bark3 mob/wolf/classic/bark3
+sound mob/wolf/death mob/wolf/classic/death
+sound mob/wolf/growl1 mob/wolf/classic/growl1
+sound mob/wolf/growl2 mob/wolf/classic/growl2
+sound mob/wolf/growl3 mob/wolf/classic/growl3
+sound mob/wolf/hurt1 mob/wolf/classic/hurt1
+sound mob/wolf/hurt2 mob/wolf/classic/hurt2
+sound mob/wolf/hurt3 mob/wolf/classic/hurt3
+sound mob/wolf/panting mob/wolf/classic/panting
+sound mob/wolf/whine mob/wolf/classic/whine
+event entity.wolf.howl -
+step 63 55 1.21.6
+sound block/sand/wind1 block/dry_grass/wind1
+sound block/sand/wind10 block/dry_grass/wind10
+sound block/sand/wind11 block/dry_grass/wind11
+sound block/sand/wind12 block/dry_grass/wind12
+sound block/sand/wind2 block/dry_grass/wind2
+sound block/sand/wind3 block/dry_grass/wind3
+sound block/sand/wind4 block/dry_grass/wind4
+sound block/sand/wind5 block/dry_grass/wind5
+sound block/sand/wind6 block/dry_grass/wind6
+sound block/sand/wind7 block/dry_grass/wind7
+sound block/sand/wind8 block/dry_grass/wind8
+sound block/sand/wind9 block/dry_grass/wind9
+sound entity/glow_squid/ambient1 mob/glow_squid/ambient1
+sound entity/glow_squid/ambient2 mob/glow_squid/ambient2
+sound entity/glow_squid/ambient3 mob/glow_squid/ambient3
+sound entity/glow_squid/ambient4 mob/glow_squid/ambient4
+sound entity/glow_squid/ambient5 mob/glow_squid/ambient5
+sound entity/glow_squid/death1 mob/glow_squid/death1
+sound entity/glow_squid/death2 mob/glow_squid/death2
+sound entity/glow_squid/death3 mob/glow_squid/death3
+sound entity/glow_squid/hurt1 mob/glow_squid/hurt1
+sound entity/glow_squid/hurt2 mob/glow_squid/hurt2
+sound entity/glow_squid/hurt3 mob/glow_squid/hurt3
+sound entity/glow_squid/hurt4 mob/glow_squid/hurt4
+sound entity/glow_squid/squirt1 mob/glow_squid/squirt1
+sound entity/glow_squid/squirt2 mob/glow_squid/squirt2
+sound entity/glow_squid/squirt3 mob/glow_squid/squirt3
+sound entity/horse/eat1 mob/horse/eat1
+sound entity/horse/eat2 mob/horse/eat2
+sound entity/horse/eat3 mob/horse/eat3
+sound entity/horse/eat4 mob/horse/eat4
+sound entity/horse/eat5 mob/horse/eat5
+sound entity/leashknot/break1 entity/leashknot/unleash1
+sound entity/leashknot/break2 entity/leashknot/unleash2
+sound entity/leashknot/break3 entity/leashknot/unleash3
+sound entity/leashknot/place1 entity/leashknot/leash1
+sound entity/leashknot/place2 entity/leashknot/leash2
+sound entity/leashknot/place3 entity/leashknot/leash3
+sound entity/pufferfish/blow_out1 mob/pufferfish/blow_out1
+sound entity/pufferfish/blow_out2 mob/pufferfish/blow_out2
+sound entity/pufferfish/blow_up1 mob/pufferfish/blow_up1
+sound entity/pufferfish/blow_up2 mob/pufferfish/blow_up2
+sound entity/pufferfish/death1 mob/pufferfish/death1
+sound entity/pufferfish/death2 mob/pufferfish/death2
+sound entity/pufferfish/flop1 mob/pufferfish/flop1
+sound entity/pufferfish/flop2 mob/pufferfish/flop2
+sound entity/pufferfish/flop3 mob/pufferfish/flop3
+sound entity/pufferfish/flop4 mob/pufferfish/flop4
+sound entity/pufferfish/hurt1 mob/pufferfish/hurt1
+sound entity/pufferfish/hurt2 mob/pufferfish/hurt2
+sound entity/pufferfish/sting1 mob/pufferfish/sting1
+sound entity/pufferfish/sting2 mob/pufferfish/sting2
+sound entity/rabbit/attack1 mob/rabbit/attack1
+sound entity/rabbit/attack2 mob/rabbit/attack2
+sound entity/rabbit/attack3 mob/rabbit/attack3
+sound entity/rabbit/attack4 mob/rabbit/attack4
+sound entity/squid/ambient1 mob/squid/ambient1
+sound entity/squid/ambient2 mob/squid/ambient2
+sound entity/squid/ambient3 mob/squid/ambient3
+sound entity/squid/ambient4 mob/squid/ambient4
+sound entity/squid/ambient5 mob/squid/ambient5
+sound entity/squid/death1 mob/squid/death1
+sound entity/squid/death2 mob/squid/death2
+sound entity/squid/death3 mob/squid/death3
+sound entity/squid/hurt1 mob/squid/hurt1
+sound entity/squid/hurt2 mob/squid/hurt2
+sound entity/squid/hurt3 mob/squid/hurt3
+sound entity/squid/hurt4 mob/squid/hurt4
+sound entity/squid/squirt1 mob/squid/squirt1
+sound entity/squid/squirt2 mob/squid/squirt2
+sound entity/squid/squirt3 mob/squid/squirt3
+event block.sand.wind block.dry_grass.ambient
+event entity.leash_knot.break -
+event entity.leash_knot.place item.lead.tied
+event entity.puffer_fish.ambient -
+event entity.wolf_whine.whine -
+gone atlases/mob_effects.json
+step 69 64 1.21.9
+tex block/chain block/iron_chain
+model block/chain block/iron_chain
+tex item/chain item/iron_chain
+model item/chain item/iron_chain
+state chain iron_chain
+gone textures/misc/white.png
+move items/chain.json items/iron_chain.json
+step 75 69 1.21.11
+tex environment/end_flash environment/celestial/end_flash
+tex environment/sun environment/celestial/sun
+tex gui/sprites/container/inventory/effect_background_small gui/sprites/container/inventory/effect_background
+gone textures/gui/sprites/container/inventory/effect_background_large.png
+crop environment/moon_phases environment/celestial/moon/full_moon 0 0 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/waning_gibbous 32 0 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/third_quarter 64 0 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/waning_crescent 96 0 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/new_moon 0 32 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/waxing_crescent 32 32 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/first_quarter 64 32 32 32 128 64
+crop environment/moon_phases environment/celestial/moon/waxing_gibbous 96 32 32 32 128 64
+compose entity/equipment/horse_body/leather_overlay 64 64 entity/equipment/horse_body/leather 64 64
+compose item/leather_horse_armor_overlay 16 16 item/leather_horse_armor 16 16
+itematlas
+step 84 75 26.1
+tex entity/armadillo entity/armadillo/armadillo
+tex entity/armorstand/wood entity/armorstand/armorstand
+tex entity/banner_base entity/banner/banner_base
+tex entity/bat entity/bat/bat
+tex entity/beacon_beam entity/beacon/beacon_beam
+tex entity/blaze entity/blaze/blaze
+tex entity/cat/all_black entity/cat/cat_all_black
+tex entity/cat/black entity/cat/cat_black
+tex entity/cat/british_shorthair entity/cat/cat_british_shorthair
+tex entity/cat/calico entity/cat/cat_calico
+tex entity/cat/jellie entity/cat/cat_jellie
+tex entity/cat/persian entity/cat/cat_persian
+tex entity/cat/ragdoll entity/cat/cat_ragdoll
+tex entity/cat/red entity/cat/cat_red
+tex entity/cat/siamese entity/cat/cat_siamese
+tex entity/cat/tabby entity/cat/cat_tabby
+tex entity/cat/white entity/cat/cat_white
+tex entity/chicken/cold_chicken entity/chicken/chicken_cold
+tex entity/chicken/temperate_chicken entity/chicken/chicken_temperate
+tex entity/chicken/warm_chicken entity/chicken/chicken_warm
+tex entity/copper_golem/exposed_copper_golem entity/copper_golem/copper_golem_exposed
+tex entity/copper_golem/exposed_copper_golem_eyes entity/copper_golem/copper_golem_eyes_exposed
+tex entity/copper_golem/oxidized_copper_golem entity/copper_golem/copper_golem_oxidized
+tex entity/copper_golem/oxidized_copper_golem_eyes entity/copper_golem/copper_golem_eyes_oxidized
+tex entity/copper_golem/weathered_copper_golem entity/copper_golem/copper_golem_weathered
+tex entity/copper_golem/weathered_copper_golem_eyes entity/copper_golem/copper_golem_eyes_weathered
+tex entity/cow/brown_mooshroom entity/cow/mooshroom_brown
+tex entity/cow/cold_cow entity/cow/cow_cold
+tex entity/cow/red_mooshroom entity/cow/mooshroom_red
+tex entity/cow/temperate_cow entity/cow/cow_temperate
+tex entity/cow/warm_cow entity/cow/cow_warm
+tex entity/dolphin entity/dolphin/dolphin
+tex entity/enchanting_table_book entity/enchantment/enchanting_table_book
+tex entity/end_gateway_beam entity/end_portal/end_gateway_beam
+tex entity/end_portal entity/end_portal/end_portal
+tex entity/endermite entity/endermite/endermite
+tex entity/experience_orb entity/experience/experience_orb
+tex entity/fishing_hook entity/fishing/fishing_hook
+tex entity/fox/snow_fox entity/fox/fox_snow
+tex entity/fox/snow_fox_sleep entity/fox/fox_snow_sleep
+tex entity/frog/cold_frog entity/frog/frog_cold
+tex entity/frog/temperate_frog entity/frog/frog_temperate
+tex entity/frog/warm_frog entity/frog/frog_warm
+tex entity/guardian entity/guardian/guardian
+tex entity/guardian_beam entity/guardian/guardian_beam
+tex entity/guardian_elder entity/guardian/guardian_elder
+tex entity/lead_knot entity/lead_knot/lead_knot
+tex entity/llama/brown entity/llama/llama_brown
+tex entity/llama/creamy entity/llama/llama_creamy
+tex entity/llama/gray entity/llama/llama_gray
+tex entity/llama/spit entity/llama/llama_spit
+tex entity/llama/white entity/llama/llama_white
+tex entity/minecart entity/minecart/minecart
+tex entity/panda/aggressive_panda entity/panda/panda_aggressive
+tex entity/panda/brown_panda entity/panda/panda_brown
+tex entity/panda/lazy_panda entity/panda/panda_lazy
+tex entity/panda/playful_panda entity/panda/panda_playful
+tex entity/panda/weak_panda entity/panda/panda_weak
+tex entity/panda/worried_panda entity/panda/panda_worried
+tex entity/phantom entity/phantom/phantom
+tex entity/phantom_eyes entity/phantom/phantom_eyes
+tex entity/pig/cold_pig entity/pig/pig_cold
+tex entity/pig/temperate_pig entity/pig/pig_temperate
+tex entity/pig/warm_pig entity/pig/pig_warm
+tex entity/projectiles/spectral_arrow entity/projectiles/arrow_spectral
+tex entity/projectiles/tipped_arrow entity/projectiles/arrow_tipped
+tex entity/shield_base entity/shield/shield_base
+tex entity/shield_base_nopattern entity/shield/shield_base_nopattern
+tex entity/silverfish entity/silverfish/silverfish
+tex entity/snow_golem entity/snow_golem/snow_golem
+tex entity/spider_eyes entity/spider/spider_eyes
+tex entity/trident entity/trident/trident
+tex entity/trident_riptide entity/trident/trident_riptide
+tex entity/turtle/big_sea_turtle entity/turtle/turtle
+tex entity/wandering_trader entity/wandering_trader/wandering_trader
+tex entity/witch entity/witch/witch
+gone textures/gui/demo_background.png
+step 88 84 26.2
+tex block/purpur_pillar block/purpur_pillar_side
+tex block/quartz_pillar block/quartz_pillar_side
+compose block/bed_down 16 16 entity/bed/black 64 64
+part 28 6 16 16 0 0 rot180
+compose block/bed_head_north 16 16 entity/bed/black 64 64
+part 6 0 16 6 0 7 rot180
+part 53 21 3 3 0 13
+part 56 21 3 3 3 13
+part 59 9 3 3 10 13
+part 50 9 3 3 13 13
+crop entity/bed/white block/white_bed_head_up 6 6 16 16 64 64
+crop entity/bed/white block/white_bed_foot_up 6 28 16 16 64 64
+compose block/white_bed_foot_south 16 16 entity/bed/white 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/white_bed_foot_west 16 16 entity/bed/white 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/white_bed_foot_east 16 16 entity/bed/white 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/white_bed_head_east 16 16 entity/bed/white 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/white_bed_head_west 16 16 entity/bed/white 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/orange block/orange_bed_head_up 6 6 16 16 64 64
+crop entity/bed/orange block/orange_bed_foot_up 6 28 16 16 64 64
+compose block/orange_bed_foot_south 16 16 entity/bed/orange 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/orange_bed_foot_west 16 16 entity/bed/orange 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/orange_bed_foot_east 16 16 entity/bed/orange 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/orange_bed_head_east 16 16 entity/bed/orange 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/orange_bed_head_west 16 16 entity/bed/orange 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/magenta block/magenta_bed_head_up 6 6 16 16 64 64
+crop entity/bed/magenta block/magenta_bed_foot_up 6 28 16 16 64 64
+compose block/magenta_bed_foot_south 16 16 entity/bed/magenta 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/magenta_bed_foot_west 16 16 entity/bed/magenta 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/magenta_bed_foot_east 16 16 entity/bed/magenta 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/magenta_bed_head_east 16 16 entity/bed/magenta 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/magenta_bed_head_west 16 16 entity/bed/magenta 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/light_blue block/light_blue_bed_head_up 6 6 16 16 64 64
+crop entity/bed/light_blue block/light_blue_bed_foot_up 6 28 16 16 64 64
+compose block/light_blue_bed_foot_south 16 16 entity/bed/light_blue 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/light_blue_bed_foot_west 16 16 entity/bed/light_blue 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/light_blue_bed_foot_east 16 16 entity/bed/light_blue 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/light_blue_bed_head_east 16 16 entity/bed/light_blue 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/light_blue_bed_head_west 16 16 entity/bed/light_blue 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/yellow block/yellow_bed_head_up 6 6 16 16 64 64
+crop entity/bed/yellow block/yellow_bed_foot_up 6 28 16 16 64 64
+compose block/yellow_bed_foot_south 16 16 entity/bed/yellow 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/yellow_bed_foot_west 16 16 entity/bed/yellow 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/yellow_bed_foot_east 16 16 entity/bed/yellow 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/yellow_bed_head_east 16 16 entity/bed/yellow 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/yellow_bed_head_west 16 16 entity/bed/yellow 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/lime block/lime_bed_head_up 6 6 16 16 64 64
+crop entity/bed/lime block/lime_bed_foot_up 6 28 16 16 64 64
+compose block/lime_bed_foot_south 16 16 entity/bed/lime 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/lime_bed_foot_west 16 16 entity/bed/lime 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/lime_bed_foot_east 16 16 entity/bed/lime 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/lime_bed_head_east 16 16 entity/bed/lime 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/lime_bed_head_west 16 16 entity/bed/lime 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/pink block/pink_bed_head_up 6 6 16 16 64 64
+crop entity/bed/pink block/pink_bed_foot_up 6 28 16 16 64 64
+compose block/pink_bed_foot_south 16 16 entity/bed/pink 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/pink_bed_foot_west 16 16 entity/bed/pink 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/pink_bed_foot_east 16 16 entity/bed/pink 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/pink_bed_head_east 16 16 entity/bed/pink 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/pink_bed_head_west 16 16 entity/bed/pink 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/gray block/gray_bed_head_up 6 6 16 16 64 64
+crop entity/bed/gray block/gray_bed_foot_up 6 28 16 16 64 64
+compose block/gray_bed_foot_south 16 16 entity/bed/gray 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/gray_bed_foot_west 16 16 entity/bed/gray 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/gray_bed_foot_east 16 16 entity/bed/gray 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/gray_bed_head_east 16 16 entity/bed/gray 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/gray_bed_head_west 16 16 entity/bed/gray 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/light_gray block/light_gray_bed_head_up 6 6 16 16 64 64
+crop entity/bed/light_gray block/light_gray_bed_foot_up 6 28 16 16 64 64
+compose block/light_gray_bed_foot_south 16 16 entity/bed/light_gray 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/light_gray_bed_foot_west 16 16 entity/bed/light_gray 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/light_gray_bed_foot_east 16 16 entity/bed/light_gray 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/light_gray_bed_head_east 16 16 entity/bed/light_gray 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/light_gray_bed_head_west 16 16 entity/bed/light_gray 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/cyan block/cyan_bed_head_up 6 6 16 16 64 64
+crop entity/bed/cyan block/cyan_bed_foot_up 6 28 16 16 64 64
+compose block/cyan_bed_foot_south 16 16 entity/bed/cyan 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/cyan_bed_foot_west 16 16 entity/bed/cyan 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/cyan_bed_foot_east 16 16 entity/bed/cyan 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/cyan_bed_head_east 16 16 entity/bed/cyan 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/cyan_bed_head_west 16 16 entity/bed/cyan 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/purple block/purple_bed_head_up 6 6 16 16 64 64
+crop entity/bed/purple block/purple_bed_foot_up 6 28 16 16 64 64
+compose block/purple_bed_foot_south 16 16 entity/bed/purple 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/purple_bed_foot_west 16 16 entity/bed/purple 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/purple_bed_foot_east 16 16 entity/bed/purple 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/purple_bed_head_east 16 16 entity/bed/purple 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/purple_bed_head_west 16 16 entity/bed/purple 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/blue block/blue_bed_head_up 6 6 16 16 64 64
+crop entity/bed/blue block/blue_bed_foot_up 6 28 16 16 64 64
+compose block/blue_bed_foot_south 16 16 entity/bed/blue 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/blue_bed_foot_west 16 16 entity/bed/blue 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/blue_bed_foot_east 16 16 entity/bed/blue 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/blue_bed_head_east 16 16 entity/bed/blue 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/blue_bed_head_west 16 16 entity/bed/blue 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/brown block/brown_bed_head_up 6 6 16 16 64 64
+crop entity/bed/brown block/brown_bed_foot_up 6 28 16 16 64 64
+compose block/brown_bed_foot_south 16 16 entity/bed/brown 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/brown_bed_foot_west 16 16 entity/bed/brown 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/brown_bed_foot_east 16 16 entity/bed/brown 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/brown_bed_head_east 16 16 entity/bed/brown 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/brown_bed_head_west 16 16 entity/bed/brown 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/green block/green_bed_head_up 6 6 16 16 64 64
+crop entity/bed/green block/green_bed_foot_up 6 28 16 16 64 64
+compose block/green_bed_foot_south 16 16 entity/bed/green 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/green_bed_foot_west 16 16 entity/bed/green 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/green_bed_foot_east 16 16 entity/bed/green 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/green_bed_head_east 16 16 entity/bed/green 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/green_bed_head_west 16 16 entity/bed/green 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/red block/red_bed_head_up 6 6 16 16 64 64
+crop entity/bed/red block/red_bed_foot_up 6 28 16 16 64 64
+compose block/red_bed_foot_south 16 16 entity/bed/red 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/red_bed_foot_west 16 16 entity/bed/red 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/red_bed_foot_east 16 16 entity/bed/red 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/red_bed_head_east 16 16 entity/bed/red 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/red_bed_head_west 16 16 entity/bed/red 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+crop entity/bed/black block/black_bed_head_up 6 6 16 16 64 64
+crop entity/bed/black block/black_bed_foot_up 6 28 16 16 64 64
+compose block/black_bed_foot_south 16 16 entity/bed/black 64 64
+part 22 22 16 6 0 7 mirrorV
+part 53 3 3 3 0 13
+part 56 3 3 3 3 13
+part 59 15 3 3 10 13
+part 50 15 3 3 13 13
+compose block/black_bed_foot_west 16 16 entity/bed/black 64 64
+part 0 28 6 16 0 7 rot270
+part 56 0 3 3 7 13 mirrorV
+part 59 3 3 3 10 13
+part 50 3 3 3 13 13
+compose block/black_bed_foot_east 16 16 entity/bed/black 64 64
+part 22 28 6 16 0 7 rot90
+part 53 15 3 3 0 13
+part 56 15 3 3 3 13
+part 56 12 3 3 6 13 rot270,mirrorV
+compose block/black_bed_head_east 16 16 entity/bed/black 64 64
+part 22 6 6 16 0 7 rot90
+part 56 18 3 3 7 13 rot180,mirrorV
+part 59 21 3 3 10 13
+part 50 21 3 3 13 13
+compose block/black_bed_head_west 16 16 entity/bed/black 64 64
+part 0 6 6 16 0 7 rot270
+part 53 9 3 3 0 13
+part 56 9 3 3 3 13
+part 56 6 3 3 6 13 rot90,mirrorV
+compose gui/signs/oak 24 26 entity/signs/oak 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/oak_sign 32 32 entity/signs/oak 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/oak_hanging_sign 32 32 entity/signs/hanging/oak 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/spruce 24 26 entity/signs/spruce 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/spruce_sign 32 32 entity/signs/spruce 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/spruce_hanging_sign 32 32 entity/signs/hanging/spruce 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/birch 24 26 entity/signs/birch 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/birch_sign 32 32 entity/signs/birch 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/birch_hanging_sign 32 32 entity/signs/hanging/birch 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/jungle 24 26 entity/signs/jungle 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/jungle_sign 32 32 entity/signs/jungle 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/jungle_hanging_sign 32 32 entity/signs/hanging/jungle 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/acacia 24 26 entity/signs/acacia 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/acacia_sign 32 32 entity/signs/acacia 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/acacia_hanging_sign 32 32 entity/signs/hanging/acacia 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/dark_oak 24 26 entity/signs/dark_oak 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/dark_oak_sign 32 32 entity/signs/dark_oak 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/dark_oak_hanging_sign 32 32 entity/signs/hanging/dark_oak 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/mangrove 24 26 entity/signs/mangrove 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/mangrove_sign 32 32 entity/signs/mangrove 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/mangrove_hanging_sign 32 32 entity/signs/hanging/mangrove 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/cherry 24 26 entity/signs/cherry 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/cherry_sign 32 32 entity/signs/cherry 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/cherry_hanging_sign 32 32 entity/signs/hanging/cherry 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/pale_oak 24 26 entity/signs/pale_oak 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/pale_oak_sign 32 32 entity/signs/pale_oak 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/pale_oak_hanging_sign 32 32 entity/signs/hanging/pale_oak 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/bamboo 24 26 entity/signs/bamboo 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/bamboo_sign 32 32 entity/signs/bamboo 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/bamboo_hanging_sign 32 32 entity/signs/hanging/bamboo 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/crimson 24 26 entity/signs/crimson 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/crimson_sign 32 32 entity/signs/crimson 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/crimson_hanging_sign 32 32 entity/signs/hanging/crimson 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+compose gui/signs/warped 24 26 entity/signs/warped 64 32
+part 2 2 24 12 0 0
+part 2 16 2 14 11 12
+compose block/warped_sign 32 32 entity/signs/warped 64 32
+part 2 0 24 14 0 0
+part 26 2 2 12 24 2
+part 28 2 24 12 0 16
+part 0 2 2 12 24 16
+part 26 0 24 2 0 28 mirrorV
+part 2 16 4 14 28 0
+part 6 16 2 14 28 16
+part 0 16 2 14 30 16
+part 4 14 2 2 28 30 mirrorV
+compose block/warped_hanging_sign 32 32 entity/signs/hanging/warped 64 32
+part 0 14 32 10 0 16
+part 2 12 14 2 2 14
+part 16 12 14 2 2 26 mirrorV
+part 4 0 16 6 0 0
+part 20 0 16 4 0 9 rot180
+part 20 4 4 2 16 4
+part 24 4 16 2 0 7
+part 0 4 4 2 16 7
+part 14 6 12 6 20 0
+part 0 6 9 6 22 7
+gone textures/entity/bed/~
+gone textures/entity/signs/~
+gone atlases/beds.json
+gone atlases/signs.json
+step 97 88 26.3
+tex trims/color_palettes/amethyst palettes/trim/amethyst
+tex trims/color_palettes/copper palettes/trim/copper
+tex trims/color_palettes/copper_darker palettes/trim/copper_darker
+tex trims/color_palettes/diamond palettes/trim/diamond
+tex trims/color_palettes/diamond_darker palettes/trim/diamond_darker
+tex trims/color_palettes/emerald palettes/trim/emerald
+tex trims/color_palettes/gold palettes/trim/gold
+tex trims/color_palettes/gold_darker palettes/trim/gold_darker
+tex trims/color_palettes/iron palettes/trim/iron
+tex trims/color_palettes/iron_darker palettes/trim/iron_darker
+tex trims/color_palettes/lapis palettes/trim/lapis
+tex trims/color_palettes/netherite palettes/trim/netherite
+tex trims/color_palettes/netherite_darker palettes/trim/netherite_darker
+tex trims/color_palettes/quartz palettes/trim/quartz
+tex trims/color_palettes/redstone palettes/trim/redstone
+tex trims/color_palettes/resin palettes/trim/resin
+tex trims/color_palettes/trim_palette palettes/trim_base
+palettes
+shade
+gone textures/item/filled_map_markings.png
+gone textures/item/light.png
+gone atlases/armor_trims.json
+step 104 97 26.4
+tex gui/sprites/friends/button gui/sprites/friends/tab
+tex gui/sprites/friends/button_highlighted gui/sprites/friends/tab_highlighted
+tex gui/sprites/friends/loading gui/sprites/widget/loading
+tex gui/sprites/pause_menu/social_interactions gui/sprites/pause_menu/feedback
+gone textures/gui/sprites/friends/~
+gone textures/gui/sprites/pause_menu/~
+gone textures/gui/sprites/toast/social_interactions.png

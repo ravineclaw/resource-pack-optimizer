@@ -307,7 +307,14 @@ public final class SpriteCache {
 	}
 
 	private static @Nullable SourceKey sourceKey(final Resource resource) {
-		IoSupplier<InputStream> supplier = ((ResourceAccessor)resource).rpo$getStreamSupplier();
+		return sourceKey(((ResourceAccessor)resource).rpo$getStreamSupplier());
+	}
+
+	static @Nullable SourceKey sourceKey(final IoSupplier<InputStream> supplier) {
+		if (supplier instanceof LegacySupplier legacy) {
+			return legacy.sourceKey();
+		}
+
 		if (supplier instanceof FixedFileSupplier fixed) {
 			return new SourceKey(fixed.origin(), fixed.name(), -1L, -1L, -1L, -1L);
 		}
