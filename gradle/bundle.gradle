@@ -1,0 +1,61 @@
+import groovy.json.JsonOutput
+
+// Rules for the published jars in bundles/. Such a jar has no classes, only fabric.mod.json and the module jars of its
+// ranges. Fabric Loader loads the one module whose "minecraft" and "java" dependencies fit. The bundle's build.gradle sets:
+//   ranges       modules to include
+//   depends      Minecraft releases of all of them, as written in fabric.mod.json
+//   javaVersion  lowest Java version
+
+apply plugin: 'base'
+
+configurations {
+	nested {
+		canBeConsumed = false
+		canBeResolved = true
+		transitive = false
+	}
+	outerJar {
+		canBeConsumed = true
+		canBeResolved = false
+	}
+}
+
+project.ext.ranges.each {
+	dependencies.add('nested', dependencies.project(path: ":ranges:$it", configuration: 'moduleJar'))
+}
+
+def bundle = tasks.register('bundle', Jar) {
+	def values = [
+		version: mod_version,
+		minecraft: JsonOutput.toJson(project.ext.depends).replace(',', ', '),
+		java: project.ext.javaVersion,
+		jars: project.ext.ranges.collect {
+			"{ \"file\": \"META-INF/jars/${archives_base_name}-${mod_version}+mc${it}.jar\" }"
+		}.join(',\n\t\t'),
+	]
+	inputs.properties values
+	from(rootProject.file('bundles/fabric.mod.json')) {
+		expand values
+	}
+	from(rootProject.file('bundles/assets')) {
+		into 'assets'
+	}
+	from(rootProject.file('LICENSE')) {
+		rename { "LICENSE_${archives_base_name}" }
+	}
+	from(configurations.nested) {
+		into 'META-INF/jars'
+	}
+	archiveBaseName = archives_base_name
+	archiveVersion = "${mod_version}+mc${project.name}"
+	destinationDirectory = rootProject.layout.buildDirectory.dir('release')
+	preserveFileTimestamps = false
+	reproducibleFileOrder = true
+}
+
+artifacts {
+	outerJar bundle
+}
+tasks.named('assemble') {
+	dependsOn bundle
+}

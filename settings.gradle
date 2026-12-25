@@ -26,3 +26,8 @@ rootProject.name = 'resource-pack-optimizer'
 ].each {
 	include "ranges:$it"
 }
+
+// The published jars, each with several modules inside.
+['1.21.x', '26.x'].each {
+	include "bundles:$it"
+}

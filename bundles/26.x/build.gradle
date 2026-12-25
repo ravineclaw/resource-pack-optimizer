@@ -1,0 +1,4 @@
+ext.ranges = ['26.2', '26.3']
+ext.depends = ['26.2', '26.3']
+ext.javaVersion = 25
+apply from: rootProject.file('gradle/bundle.gradle')
