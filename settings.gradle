@@ -14,6 +14,14 @@ rootProject.name = 'resource-pack-optimizer'
 // One module per group of Minecraft releases that share a binary, oldest first.
 // New group: add it here, add ranges/<range>/ with a build.gradle, and list it in bundles/1.21.x or bundles/26.x.
 [
+	'1.21-1.21.1',
+	'1.21.2-1.21.3',
+	'1.21.4',
+	'1.21.5',
+	'1.21.6-1.21.8',
+	'1.21.9-1.21.10',
+	'1.21.11',
+	'26.2',
 	'26.3',
 ].each {
 	include "ranges:$it"

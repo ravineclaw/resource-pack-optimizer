@@ -1,0 +1,10 @@
+ext.obfuscated = true
+ext.minecraft = '1.21.4'
+ext.depends = '1.21.4'
+ext.modmenu = '13.0.4'
+ext.renames = [
+	Identifier: 'ResourceLocation',
+	'net.minecraft.util.Util': 'net.minecraft.Util',
+	'org.jspecify.annotations.Nullable': 'org.jetbrains.annotations.Nullable',
+]
+apply from: rootProject.file('gradle/range.gradle')
