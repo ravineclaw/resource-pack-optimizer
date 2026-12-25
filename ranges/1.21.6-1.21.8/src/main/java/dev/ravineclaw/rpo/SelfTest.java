@@ -17,11 +17,13 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.LoadingOverlay;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -202,6 +204,7 @@ public final class SelfTest {
 		folderProbe(minecraft);
 		checkSpriteFinders(minecraft);
 		chunkProbe(minecraft);
+		olderPackProbe(minecraft);
 
 		int mipmaps = minecraft.options.mipmapLevels().get();
 		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
@@ -313,6 +316,49 @@ public final class SelfTest {
 		log("folder probe removed: block atlas rebuilt = {} (expected true)", !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS));
 		reload(minecraft, "world folder probe unchanged", true);
 		log("folder probe unchanged: block atlas rebuilt = {} (expected false)", !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS));
+	}
+
+	private static void olderPackProbe(final Minecraft minecraft) throws Exception {
+		String id = "file/rpo-older.zip";
+		Path file = minecraft.getResourcePackDirectory().resolve("rpo-older.zip");
+		int size = spriteSize(minecraft, "block/stone");
+		try (ZipOutputStream zip = new ZipOutputStream(Files.newOutputStream(file))) {
+			zip.putNextEntry(new ZipEntry("pack.mcmeta"));
+			zip.write("{\"pack\":{\"description\":\"\",\"pack_format\":3}}".getBytes(StandardCharsets.UTF_8));
+			zip.putNextEntry(new ZipEntry("assets/minecraft/textures/blocks/stone.png"));
+			zip.write(image(size * 2, 0xFF40FF40, 0xFF40FF40));
+		}
+
+		PackRepository repository = minecraft.getResourcePackRepository();
+		List<String> selected = CompletableFuture.supplyAsync(() -> {
+			repository.reload();
+			List<String> before = new ArrayList<>(repository.getSelectedIds());
+			before.remove(id);
+			List<String> after = new ArrayList<>(before);
+			after.add(id);
+			repository.setSelected(after);
+			return before;
+		}, minecraft).join();
+		reload(minecraft, "older pack added", true);
+		int shown = spriteSize(minecraft, "block/stone");
+		boolean compatible = false;
+		for (int i = 0; i < 200 && !compatible; i++) {
+			compatible = CompletableFuture.supplyAsync(() -> repository.getPack(id) != null && ((TranslatedPack)(Object)repository.getPack(id)).rpo$isTranslated(), minecraft).join();
+			Thread.sleep(20L);
+		}
+
+		CompletableFuture.runAsync(() -> repository.setSelected(selected), minecraft).join();
+		reload(minecraft, "older pack removed", true);
+		int restored = spriteSize(minecraft, "block/stone");
+		log(
+			"OLDER PACK {}: stone was {} px, {} with the pack (expected {}), {} without it, listed as compatible {}",
+			shown == size * 2 && restored == size && compatible ? "OK" : "WRONG",
+			size,
+			shown,
+			size * 2,
+			restored,
+			compatible
+		);
 	}
 
 	private static void chunkProbe(final Minecraft minecraft) throws Exception {

@@ -108,6 +108,7 @@ tasks.withType(JavaCompile).configureEach {
 def testFolder = layout.buildDirectory.dir('test-run').get().asFile
 test {
 	workingDir = testFolder
+	systemProperty 'org.lwjgl.system.SharedLibraryExtractPath', new File(testFolder, 'natives').path
 	doFirst {
 		testFolder.mkdirs()
 	}
