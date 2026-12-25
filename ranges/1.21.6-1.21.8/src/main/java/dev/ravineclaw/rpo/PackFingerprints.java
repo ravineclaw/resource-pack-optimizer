@@ -293,14 +293,9 @@ public final class PackFingerprints {
 
 	private record ImmutableSource(WeakReference<PackResources> pack, long present) implements Source {
 		@Override
-<<<<<<< mine
 		public void append(final PackType type, final ResourceLocation id, final String path, final LongArrayList out) {
 			PackResources pack = this.pack.get();
 			out.add(pack == null ? UNKNOWN : pack.getResource(type, id) != null ? this.present : ABSENT);
-=======
-		public void append(final PackType type, final Identifier id, final String path, final LongArrayList out) {
-			out.add(this.pack.get() == null ? UNKNOWN : this.present);
->>>>>>> v1.5-26.2
 		}
 
 		@Override
@@ -410,21 +405,9 @@ public final class PackFingerprints {
 		}
 
 		@Override
-<<<<<<< mine
 		public void append(final PackType type, final ResourceLocation id, final String path, final LongArrayList out) {
-			Map<String, List<Path>> index = this.indexes.computeIfAbsent(type, this::walk);
-			if (index == FAILED_INDEX) {
-				out.add(UNKNOWN);
-				return;
-			}
-
-			List<Path> files = index.get(path.toLowerCase(Locale.ROOT));
-			if (files == null) {
-=======
-		public void append(final PackType type, final Identifier id, final String path, final LongArrayList out) {
 			long[] tokens = this.index(type).tokens(path);
 			if (tokens == null) {
->>>>>>> v1.5-26.2
 				out.add(ABSENT);
 				return;
 			}

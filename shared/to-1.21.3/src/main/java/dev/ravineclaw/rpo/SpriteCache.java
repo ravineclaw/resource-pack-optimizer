@@ -568,7 +568,7 @@ public final class SpriteCache {
 		}
 
 		int size = Math.toIntExact(size(a));
-		return MemoryUtil.memByteBuffer(a.getPointer(), size).equals(MemoryUtil.memByteBuffer(b.getPointer(), size));
+		return MemoryUtil.memByteBuffer(ImagePixels.address(a), size).equals(MemoryUtil.memByteBuffer(ImagePixels.address(b), size));
 	}
 
 	public static long size(final NativeImage image) {

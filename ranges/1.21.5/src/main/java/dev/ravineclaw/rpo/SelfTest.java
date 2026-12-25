@@ -19,12 +19,9 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-<<<<<<< mine
-import net.minecraft.client.gui.screens.GenericMessageScreen;
-=======
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.LoadingOverlay;
->>>>>>> v1.5-26.2
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.worldselection.SelectWorldScreen;
 import net.minecraft.network.chat.Component;
@@ -79,13 +76,8 @@ public final class SelfTest {
 		try {
 			long start = System.nanoTime();
 			Minecraft minecraft = waitFor(Minecraft::getInstance);
-<<<<<<< mine
 			waitUntil(minecraft, () -> minecraft.getOverlay() == null && BackgroundReload.current() == null && minecraft.screen instanceof TitleScreen);
 			log("startup until title screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
-=======
-			waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null && minecraft.gui.screen() != null);
-			log("startup until first screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
->>>>>>> v1.5-26.2
 			ReloadTimeline.log("startup reload");
 			reachTitleScreen(minecraft);
 
@@ -121,15 +113,7 @@ public final class SelfTest {
 			log("dumped atlases to {}", dumpDir);
 
 			if (minecraft.level != null) {
-<<<<<<< mine
-				CompletableFuture.runAsync(() -> {
-					minecraft.level.disconnect();
-					minecraft.disconnect(new GenericMessageScreen(Component.translatable("menu.savingLevel")));
-				}, minecraft).join();
-				waitUntil(minecraft, () -> minecraft.level == null);
-=======
 				disconnectDuringReload(minecraft);
->>>>>>> v1.5-26.2
 			}
 
 			SpriteDiskCache.flush();
@@ -147,12 +131,12 @@ public final class SelfTest {
 	private static void reachTitleScreen(final Minecraft minecraft) throws InterruptedException {
 		for (int i = 0; i < 20; i++) {
 			String shown = CompletableFuture.supplyAsync(() -> {
-				if (minecraft.gui.screen() instanceof TitleScreen) {
+				if (minecraft.screen instanceof TitleScreen) {
 					return null;
 				}
 
-				String name = minecraft.gui.screen() == null ? "no screen" : minecraft.gui.screen().getClass().getName();
-				minecraft.gui.setScreen(new TitleScreen());
+				String name = minecraft.screen == null ? "no screen" : minecraft.screen.getClass().getName();
+				minecraft.setScreen(new TitleScreen());
 				return name;
 			}, minecraft).join();
 			if (shown == null) {
@@ -331,8 +315,6 @@ public final class SelfTest {
 		log("folder probe unchanged: block atlas rebuilt = {} (expected false)", !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS));
 	}
 
-<<<<<<< mine
-=======
 	private static void chunkProbe(final Minecraft minecraft) throws Exception {
 		Path pack = minecraft.getResourcePackDirectory().resolve("rpo-probe");
 		Files.createDirectories(pack);
@@ -387,7 +369,7 @@ public final class SelfTest {
 		boolean kept = ReloadChanges.wereChunksKept();
 		String shot = System.getProperty("rpo.selftest.tag", "run") + "-probe-" + label.replace(' ', '-');
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
-		CompletableFuture.runAsync(minecraft.levelExtractor::allChanged, minecraft).join();
+		CompletableFuture.runAsync(minecraft.levelRenderer::allChanged, minecraft).join();
 		waitForChunks(minecraft, 60_000L);
 		Thread.sleep(2_500L);
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
@@ -403,7 +385,7 @@ public final class SelfTest {
 
 	private static int spriteSize(final Minecraft minecraft, final String name) {
 		return CompletableFuture.supplyAsync(
-			() -> minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(Identifier.withDefaultNamespace(name)).contents().width(), minecraft
+			() -> minecraft.getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).getSprite(ResourceLocation.withDefaultNamespace(name)).contents().width(), minecraft
 		).join();
 	}
 
@@ -432,13 +414,14 @@ public final class SelfTest {
 				Thread.currentThread().interrupt();
 			}
 
-			minecraft.disconnectWithSavingScreen();
+			minecraft.level.disconnect();
+			minecraft.disconnect(new GenericMessageScreen(Component.translatable("menu.savingLevel")));
 		}, minecraft).join();
 		waitUntil(minecraft, () -> minecraft.level == null);
 		long start = System.nanoTime();
 		boolean done = false;
 		while (!done && System.nanoTime() - start < 30_000_000_000L) {
-			done = CompletableFuture.supplyAsync(() -> minecraft.gui.overlay() == null && BackgroundReload.current() == null, minecraft).join();
+			done = CompletableFuture.supplyAsync(() -> minecraft.getOverlay() == null && BackgroundReload.current() == null, minecraft).join();
 			Thread.sleep(20L);
 		}
 
@@ -448,50 +431,6 @@ public final class SelfTest {
 		}
 	}
 
-	private static void moveDuringHandoff(final Minecraft minecraft, final int mipmaps) throws InterruptedException {
-		Vec3 home = CompletableFuture.supplyAsync(() -> minecraft.player != null ? minecraft.player.position() : null, minecraft).join();
-		if (home == null) {
-			return;
-		}
-
-		String handoff = TerrainHandoff.lastResult();
-		setMipmaps(minecraft, mipmaps == 4 ? 2 : 4);
-		CompletableFuture.runAsync(minecraft::reloadResourcePacks, minecraft).join();
-		long start = System.nanoTime();
-		boolean moved = false;
-		while (!moved && System.nanoTime() - start < 10_000_000_000L) {
-			moved = CompletableFuture.supplyAsync(() -> {
-				if (!TerrainHandoff.active() || minecraft.player == null) {
-					return false;
-				}
-
-				minecraft.player.setPos(home.x + 160.0, home.y, home.z + 160.0);
-				return true;
-			}, minecraft).join();
-			if (!moved) {
-				Thread.sleep(1L);
-			}
-		}
-
-		waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null);
-		waitForChunks(minecraft, 60_000L);
-		long deadline = System.currentTimeMillis() + 10_000L;
-		while (TerrainHandoff.active() && System.currentTimeMillis() < deadline) {
-			Thread.sleep(5L);
-		}
-
-		String result = TerrainHandoff.lastResult();
-		log("world moved 160 blocks during the chunk handoff: moved = {}, chunk handoff {}", moved, result != null && !result.equals(handoff) ? result : "none");
-		CompletableFuture.runAsync(() -> {
-			if (minecraft.player != null) {
-				minecraft.player.setPos(home.x, home.y, home.z);
-			}
-		}, minecraft).join();
-		setMipmaps(minecraft, mipmaps);
-		reload(minecraft, "world mipmap restore after moving", true);
-	}
-
->>>>>>> v1.5-26.2
 	private static void setMipmaps(final Minecraft minecraft, final int levels) {
 		CompletableFuture.runAsync(() -> {
 			minecraft.options.mipmapLevels().set(levels);
@@ -689,13 +628,13 @@ public final class SelfTest {
 				log(
 					"still waiting after {} s: overlay {}, background reload {}, screen {}, {} tasks waiting, unfinished: {}",
 					(System.nanoTime() - start) / 1_000_000_000L,
-					minecraft.gui.overlay(),
+					minecraft.getOverlay(),
 					background,
-					minecraft.gui.screen(),
+					minecraft.screen,
 					minecraft.getPendingTasksCount(),
 					ReloadTimeline.unfinished()
 				);
-				log("reload state: {}", reloadState(background != null ? background : minecraft.gui.overlay()));
+				log("reload state: {}", reloadState(background != null ? background : minecraft.getOverlay()));
 				if (System.nanoTime() - start > 90_000_000_000L) {
 					throw new IllegalStateException("Gave up waiting");
 				}

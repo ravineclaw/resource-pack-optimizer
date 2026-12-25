@@ -1,10 +1,7 @@
 package dev.ravineclaw.rpo.mixin;
 
-<<<<<<< mine
 import dev.ravineclaw.rpo.CurrentResources;
-=======
 import dev.ravineclaw.rpo.InputRecording;
->>>>>>> v1.5-26.2
 import dev.ravineclaw.rpo.PackFingerprints;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ReloadTasks;

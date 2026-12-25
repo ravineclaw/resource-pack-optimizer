@@ -1,12 +1,8 @@
 package dev.ravineclaw.rpo.mixin;
 
 import dev.ravineclaw.rpo.PostChainReset;
-<<<<<<< mine
-import dev.ravineclaw.rpo.ShaderCacheOwner;
-=======
 import dev.ravineclaw.rpo.ReloadOrigin;
-import dev.ravineclaw.rpo.ResourcePackOptimizer;
->>>>>>> v1.5-26.2
+import dev.ravineclaw.rpo.ShaderCacheOwner;
 import dev.ravineclaw.rpo.RpoSettings;
 import net.minecraft.client.renderer.ShaderManager;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -41,11 +37,7 @@ public abstract class ShaderManagerMixin implements ShaderCacheOwner {
 		this.rpo$currentCache = null;
 		boolean same;
 		try {
-<<<<<<< mine
-			same = last != null && current != null && last.equals(preparations);
-=======
-			same = last != null && !ReloadOrigin.everything() && last.equals(preparations);
->>>>>>> v1.5-26.2
+			same = last != null && current != null && !ReloadOrigin.everything() && last.equals(preparations);
 		} catch (RuntimeException e) {
 			same = false;
 		}

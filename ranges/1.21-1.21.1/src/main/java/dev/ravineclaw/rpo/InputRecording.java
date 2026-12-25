@@ -82,15 +82,11 @@ public final class InputRecording {
 	}
 
 	public static boolean isTrackable(final ResourceManager manager) {
-<<<<<<< mine
-		return unwrap(manager) instanceof PackStack stack && stack.rpo$type() != null && stack.rpo$filters() != null;
-=======
-		return manager instanceof PackStack stack && stack.rpo$type() != null && stack.rpo$filters() != null && !ModCompat.packFilesCanChange();
+		return unwrap(manager) instanceof PackStack stack && stack.rpo$type() != null && stack.rpo$filters() != null && !ModCompat.packFilesCanChange();
 	}
 
 	private static boolean isLocal(final PackResources pack) {
 		return pack.packId().startsWith("file/");
->>>>>>> v1.5-26.2
 	}
 
 	public static InputRecording start(final ResourceManager manager) {
@@ -108,12 +104,8 @@ public final class InputRecording {
 
 	public boolean matches(final ResourceManager current) {
 		try {
-<<<<<<< mine
 			ResourceManager other = unwrap(current);
-			if (this.untrackable || !isTrackable(other)) {
-=======
 			if (this.untrackable || this.failures != FAILURES.get() || ReloadOrigin.everything() || !isTrackable(other)) {
->>>>>>> v1.5-26.2
 				return false;
 			}
 

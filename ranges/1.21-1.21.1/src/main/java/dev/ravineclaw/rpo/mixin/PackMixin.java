@@ -44,13 +44,8 @@ public abstract class PackMixin {
 				return null;
 			}
 
-<<<<<<< mine
-			return kind + '|' + fingerprinted.toAbsolutePath() + '|' + attributes.size() + '|' + attributes.lastModifiedTime().toMillis() + '|'
-				+ currentPackVersion;
-=======
 			return kind + '|' + fingerprinted.toAbsolutePath() + '|' + attributes.size() + '|' + FileIdentity.of(fingerprinted, attributes) + '|'
-				+ type.name() + '|' + currentPackVersion;
->>>>>>> v1.5-26.2
+				+ currentPackVersion;
 		} catch (IOException | RuntimeException e) {
 			return null;
 		}

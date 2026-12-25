@@ -2,7 +2,6 @@ package dev.ravineclaw.rpo;
 
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.ravineclaw.rpo.mixin.SpriteContentsAccessor;
-import dev.ravineclaw.rpo.mixin.TextureAtlasSpriteAccessor;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -135,9 +134,9 @@ public final class BlockTextures {
 			sprite.getY(),
 			contents.width(),
 			contents.height(),
-			((TextureAtlasSpriteAccessor)sprite).rpo$getPadding(),
-			contents.isAnimated(),
-			alphaPattern(image.getPointer(), image.getWidth(), image.getHeight())
+			SpritePadding.of(sprite),
+			SpriteAnimation.has(contents),
+			alphaPattern(ImagePixels.address(image), image.getWidth(), image.getHeight())
 		);
 	}
 

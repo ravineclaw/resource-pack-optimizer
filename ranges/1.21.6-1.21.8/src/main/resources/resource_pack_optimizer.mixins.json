@@ -5,25 +5,23 @@
 	"plugin": "dev.ravineclaw.rpo.mixin.RpoMixinPlugin",
 	"client": [
 		"AbstractTextureMixin",
+		"BlockAtlasMixin",
+		"BlockPositionsMixin",
+		"ChunkSectionLayerAtlasMixin",
 		"ColorMapListenerMixin",
 		"CompilationCacheMixin",
-		"CompositePackResourcesAccessor",
 		"CompiledSectionMeshMixin",
+		"CompositePackResourcesAccessor",
 		"DownloadedPackSourceMixin",
 		"FilePackResourcesMixin",
 		"FileResourcesSupplierAccessor",
 		"FontManagerMixin",
-<<<<<<< mine
-		"GameRendererReloadMixin",
-=======
 		"FontSetMixin",
-		"GuiMixin",
->>>>>>> v1.5-26.2
+		"GameRendererReloadMixin",
 		"HttpUtilMixin",
 		"I18nInvoker",
 		"LanguageManagerMixin",
 		"LanguageSelectScreenMixin",
-		"ChunkSectionLayerAtlasMixin",
 		"LevelRendererMixin",
 		"LoadingOverlayMixin",
 		"MinecraftMixin",
@@ -33,16 +31,17 @@
 		"PackMixin",
 		"PathPackResourcesAccessor",
 		"PathResourcesSupplierAccessor",
+		"ReloadRequestMixin",
 		"ReloadableResourceManagerMixin",
 		"ReloadableTextureMixin",
 		"RenderSectionMixin",
 		"ResourceAccessor",
 		"SectionCompileTaskMixin",
+		"SectionRenderDispatcherAccessor",
 		"ShaderManagerMixin",
 		"SharedZipFileAccessMixin",
 		"SimpleReloadInstanceMixin",
 		"SoundEngineMixin",
-		"SectionRenderDispatcherAccessor",
 		"SoundManagerMixin",
 		"SpriteContentsAccessor",
 		"SpriteContentsMixin",
@@ -50,17 +49,10 @@
 		"StitchResultAccessor",
 		"TextureAtlasAccessor",
 		"TextureAtlasMixin",
-<<<<<<< mine
-		"TextureManagerMixin",
-		"VanillaPackResourcesMixin"
-=======
-		"TextureAtlasSpriteAccessor",
 		"TextureAtlasSpriteMixin",
 		"TextureManagerMixin",
 		"TextureSlotValueAccessor",
-		"VanillaPackResourcesMixin",
-		"ViewAreaMixin"
->>>>>>> v1.5-26.2
+		"VanillaPackResourcesMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

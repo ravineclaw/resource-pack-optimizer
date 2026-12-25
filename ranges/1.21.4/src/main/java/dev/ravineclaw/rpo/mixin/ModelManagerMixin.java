@@ -33,17 +33,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ModelManager.class)
-<<<<<<< mine
-public abstract class ModelManagerMixin {
+public abstract class ModelManagerMixin implements ParsedModels.Holder {
 	@Shadow
 	@Final
 	private AtlasSet atlases;
 	@Shadow
 	private int maxMipmapLevels;
 
-=======
-public abstract class ModelManagerMixin implements ParsedModels.Holder {
->>>>>>> v1.5-26.2
 	@Unique
 	private volatile @Nullable InputRecording rpo$applied;
 	@Unique
@@ -89,13 +85,8 @@ public abstract class ModelManagerMixin implements ParsedModels.Holder {
 		ModelManager self = (ModelManager)(Object)this;
 		Map<ResourceLocation, CompletableFuture<AtlasSet.StitchResult>> atlasFutures = this.atlases.scheduleLoad(manager, this.maxMipmapLevels, taskExecutor);
 		InputRecording applied = this.rpo$applied;
-<<<<<<< mine
-		ParsedModels parsed = this.rpo$appliedParsed;
-		cir.setReturnValue(ListenerReuse.inputsMatch(applied, manager, taskExecutor).thenCompose(same -> {
-=======
 		ParsedModels parsed = this.rpo$parsedModels();
-		cir.setReturnValue(ListenerReuse.inputsMatch(applied, currentReload, taskExecutor).thenCompose(same -> {
->>>>>>> v1.5-26.2
+		cir.setReturnValue(ListenerReuse.inputsMatch(applied, manager, taskExecutor).thenCompose(same -> {
 			if (!same) {
 				return CompletableFuture.completedFuture(Boolean.FALSE);
 			}

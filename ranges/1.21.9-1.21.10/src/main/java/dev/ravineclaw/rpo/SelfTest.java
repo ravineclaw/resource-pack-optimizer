@@ -72,13 +72,8 @@ public final class SelfTest {
 		try {
 			long start = System.nanoTime();
 			Minecraft minecraft = waitFor(Minecraft::getInstance);
-<<<<<<< mine
 			waitUntil(minecraft, () -> minecraft.getOverlay() == null && BackgroundReload.current() == null && minecraft.screen instanceof TitleScreen);
 			log("startup until title screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
-=======
-			waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null && minecraft.gui.screen() != null);
-			log("startup until first screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
->>>>>>> v1.5-26.2
 			ReloadTimeline.log("startup reload");
 			reachTitleScreen(minecraft);
 
@@ -114,12 +109,7 @@ public final class SelfTest {
 			log("dumped atlases to {}", dumpDir);
 
 			if (minecraft.level != null) {
-<<<<<<< mine
-				CompletableFuture.runAsync(() -> minecraft.disconnectFromWorld(ClientLevel.DEFAULT_QUIT_MESSAGE), minecraft).join();
-				waitUntil(minecraft, () -> minecraft.level == null);
-=======
 				disconnectDuringReload(minecraft);
->>>>>>> v1.5-26.2
 			}
 
 			SpriteDiskCache.flush();
@@ -137,12 +127,12 @@ public final class SelfTest {
 	private static void reachTitleScreen(final Minecraft minecraft) throws InterruptedException {
 		for (int i = 0; i < 20; i++) {
 			String shown = CompletableFuture.supplyAsync(() -> {
-				if (minecraft.gui.screen() instanceof TitleScreen) {
+				if (minecraft.screen instanceof TitleScreen) {
 					return null;
 				}
 
-				String name = minecraft.gui.screen() == null ? "no screen" : minecraft.gui.screen().getClass().getName();
-				minecraft.gui.setScreen(new TitleScreen());
+				String name = minecraft.screen == null ? "no screen" : minecraft.screen.getClass().getName();
+				minecraft.setScreen(new TitleScreen());
 				return name;
 			}, minecraft).join();
 			if (shown == null) {
@@ -369,7 +359,7 @@ public final class SelfTest {
 		boolean kept = ReloadChanges.wereChunksKept();
 		String shot = System.getProperty("rpo.selftest.tag", "run") + "-probe-" + label.replace(' ', '-');
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
-		CompletableFuture.runAsync(minecraft.levelExtractor::allChanged, minecraft).join();
+		CompletableFuture.runAsync(minecraft.levelRenderer::allChanged, minecraft).join();
 		waitForChunks(minecraft, 60_000L);
 		Thread.sleep(2_500L);
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
@@ -385,7 +375,7 @@ public final class SelfTest {
 
 	private static int spriteSize(final Minecraft minecraft, final String name) {
 		return CompletableFuture.supplyAsync(
-			() -> minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(Identifier.withDefaultNamespace(name)).contents().width(), minecraft
+			() -> minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(ResourceLocation.withDefaultNamespace(name)).contents().width(), minecraft
 		).join();
 	}
 
@@ -420,7 +410,7 @@ public final class SelfTest {
 		long start = System.nanoTime();
 		boolean done = false;
 		while (!done && System.nanoTime() - start < 30_000_000_000L) {
-			done = CompletableFuture.supplyAsync(() -> minecraft.gui.overlay() == null && BackgroundReload.current() == null, minecraft).join();
+			done = CompletableFuture.supplyAsync(() -> minecraft.getOverlay() == null && BackgroundReload.current() == null, minecraft).join();
 			Thread.sleep(20L);
 		}
 
@@ -681,13 +671,13 @@ public final class SelfTest {
 				log(
 					"still waiting after {} s: overlay {}, background reload {}, screen {}, {} tasks waiting, unfinished: {}",
 					(System.nanoTime() - start) / 1_000_000_000L,
-					minecraft.gui.overlay(),
+					minecraft.getOverlay(),
 					background,
-					minecraft.gui.screen(),
+					minecraft.screen,
 					minecraft.getPendingTasksCount(),
 					ReloadTimeline.unfinished()
 				);
-				log("reload state: {}", reloadState(background != null ? background : minecraft.gui.overlay()));
+				log("reload state: {}", reloadState(background != null ? background : minecraft.getOverlay()));
 				if (System.nanoTime() - start > 90_000_000_000L) {
 					throw new IllegalStateException("Gave up waiting");
 				}

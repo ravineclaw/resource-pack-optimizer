@@ -33,6 +33,7 @@
 		"PathResourcesSupplierAccessor",
 		"PendingStitchResultsAccessor",
 		"PostChainCacheMixin",
+		"ReloadRequestMixin",
 		"ReloadableResourceManagerMixin",
 		"ReloadableTextureMixin",
 		"RenderSectionMixin",

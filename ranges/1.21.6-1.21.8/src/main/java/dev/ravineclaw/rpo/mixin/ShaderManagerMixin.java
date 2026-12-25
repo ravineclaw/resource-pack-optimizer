@@ -29,11 +29,7 @@ public abstract class ShaderManagerMixin {
 		this.rpo$currentCache = null;
 		boolean same;
 		try {
-<<<<<<< mine
-			same = last != null && current != null && last.equals(preparations);
-=======
-			same = last != null && !ReloadOrigin.everything() && last.equals(preparations);
->>>>>>> v1.5-26.2
+			same = last != null && current != null && !ReloadOrigin.everything() && last.equals(preparations);
 		} catch (RuntimeException e) {
 			same = false;
 		}

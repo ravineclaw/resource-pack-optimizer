@@ -9,7 +9,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.client.gui.font.FontOption;
-import net.minecraft.client.gui.font.FontSet;
 import org.jspecify.annotations.Nullable;
 
 public final class FontSelection {
@@ -36,7 +35,7 @@ public final class FontSelection {
 		try {
 			List<GlyphProvider.Conditional> providers = List.copyOf(Lists.reverse(loaded));
 			Set<FontOption> chosen = Set.copyOf(options);
-			PREPARED.put(new Key(providers, chosen), ((Source)new FontSet(null)).rpo$select(providers, chosen));
+			PREPARED.put(new Key(providers, chosen), ((Source)EmptyFontSet.create()).rpo$select(providers, chosen));
 		} catch (RuntimeException | LinkageError e) {
 			ResourcePackOptimizer.LOGGER.debug("Couldn't prepare a font ahead of time", e);
 		}

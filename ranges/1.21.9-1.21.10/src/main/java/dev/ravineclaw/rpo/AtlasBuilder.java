@@ -60,11 +60,12 @@ public final class AtlasBuilder {
 			}
 		}
 
+		CompletableFuture<Void> ready = BlockAtlas.describeAfter(mipmapsReady, atlas, regions, width, height, mipLevel, executor);
 		if ((long)width * height > MAX_ATLAS_PIXELS || width <= 0 || height <= 0) {
-			return mipmapsReady;
+			return ready;
 		}
 
-		return mipmapsReady.thenComposeAsync(unused -> {
+		return ready.thenComposeAsync(unused -> {
 			List<TextureAtlasSprite> sprites = staticSprites(regions, mipLevel);
 			if (sprites == null) {
 				return CompletableFuture.completedFuture(null);

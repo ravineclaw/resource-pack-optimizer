@@ -3,42 +3,21 @@ package dev.ravineclaw.rpo.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import dev.ravineclaw.rpo.AtlasBuilder;
 import dev.ravineclaw.rpo.AtlasReuse;
-<<<<<<< mine
 import dev.ravineclaw.rpo.DeferredMipmaps;
-=======
-import dev.ravineclaw.rpo.BlockTextures;
->>>>>>> v1.5-26.2
 import dev.ravineclaw.rpo.InputRecording;
 import dev.ravineclaw.rpo.ReuseGuard;
 import java.util.ArrayList;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.SpriteCache;
-<<<<<<< mine
 import java.util.Collection;
-=======
-import dev.ravineclaw.rpo.StableAtlas;
-import dev.ravineclaw.rpo.StableStitcher;
-import java.util.ArrayList;
->>>>>>> v1.5-26.2
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
-<<<<<<< mine
-=======
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
-import net.minecraft.client.TextureFilteringMethod;
-import net.minecraft.client.renderer.texture.SpriteContents;
->>>>>>> v1.5-26.2
 import net.minecraft.client.renderer.texture.SpriteLoader;
-import net.minecraft.client.renderer.texture.Stitcher;
-import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
 import net.minecraft.resources.ResourceLocation;
@@ -139,40 +118,6 @@ public abstract class SpriteLoaderMixin {
 		return SpriteCache.wrap(original.call(additionalMetadata));
 	}
 
-	@WrapOperation(method = "stitch", at = @At(value = "NEW", target = "(IIII)Lnet/minecraft/client/renderer/texture/Stitcher;"))
-	private Stitcher<SpriteContents> rpo$keepPositions(
-		final int maxWidth,
-		final int maxHeight,
-		final int mipLevel,
-		final int anisotropyBit,
-		final Operation<Stitcher<SpriteContents>> original,
-		@Share("stitcher") final LocalRef<StableStitcher> stable
-	) {
-		if (!RpoSettings.active() || !this.rpo$isBlockAtlas() || !ReuseGuard.untouched("block texture positions", ReuseGuard.LAYOUT)) {
-			return original.call(maxWidth, maxHeight, mipLevel, anisotropyBit);
-		}
-
-		StableStitcher stitcher = new StableStitcher(maxWidth, maxHeight, mipLevel, anisotropyBit);
-		stable.set(stitcher);
-		return stitcher;
-	}
-
-	@Inject(method = "stitch", at = @At("RETURN"))
-	private void rpo$rememberPositions(
-		final CallbackInfoReturnable<SpriteLoader.Preparations> cir, @Share("stitcher") final LocalRef<StableStitcher> stable
-	) {
-		StableStitcher stitcher = stable.get();
-		if (stitcher != null) {
-			StableAtlas.built(cir.getReturnValue(), stitcher);
-		}
-	}
-
-	@Unique
-	@SuppressWarnings("deprecation")
-	private boolean rpo$isBlockAtlas() {
-		return this.location.equals(TextureAtlas.LOCATION_BLOCKS);
-	}
-
 	@WrapOperation(
 		method = "stitch",
 		at = @At(
@@ -254,14 +199,6 @@ public abstract class SpriteLoaderMixin {
 			}, executor);
 		}
 
-<<<<<<< mine
 		return CompletableFuture.allOf(tasks);
-=======
-		if (this.rpo$isBlockAtlas()) {
-			mipmaps = BlockTextures.describeAfter(mipmaps, result, width, height, mipLevel, executor);
-		}
-
-		return AtlasBuilder.buildAfter(mipmaps, this.location, result, width, height, mipLevel, executor);
->>>>>>> v1.5-26.2
 	}
 }

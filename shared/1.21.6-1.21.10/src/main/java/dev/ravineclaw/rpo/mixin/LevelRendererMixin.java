@@ -1,23 +1,13 @@
 package dev.ravineclaw.rpo.mixin;
 
-<<<<<<< mine
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
+import dev.ravineclaw.rpo.StableAtlas;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.client.Minecraft;
-=======
-import dev.ravineclaw.rpo.MeshKeeper;
-import dev.ravineclaw.rpo.TerrainHandoff;
-import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.client.Camera;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.Options;
-import net.minecraft.client.color.block.BlockColors;
->>>>>>> v1.5-26.2
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.CloudRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
@@ -34,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin implements MeshKeeper {
+public abstract class LevelRendererMixin {
 	@Shadow
 	@Final
 	private Minecraft minecraft;
@@ -58,14 +48,23 @@ public abstract class LevelRendererMixin implements MeshKeeper {
 			&& this.viewArea != null
 			&& this.sectionRenderDispatcher != null
 			&& ReloadChanges.isFinishingReload()
+			&& !TerrainHandoff.active()
 			&& ReloadChanges.meshInputsUnchanged()
 			&& ReuseGuard.untouched("chunk meshes", ReuseGuard.CHUNKS)) {
 			ResourcePackOptimizer.LOGGER.debug("Nothing chunk meshes depend on changed; keeping the built chunks");
+			TerrainHandoff.withdraw();
+			this.cloudRenderer.markForRebuild();
+			StableAtlas.meshesRebuilt();
+			ReloadChanges.chunksKept();
 			ci.cancel();
 			return;
 		}
 
 		TerrainHandoff.request(RpoSettings.active() && ReloadChanges.isFinishingReload());
+		if (!TerrainHandoff.requested()) {
+			StableAtlas.meshesRebuilt();
+		}
+
 		ClientLevel current = this.level;
 		SectionRenderDispatcher sections = this.sectionRenderDispatcher;
 		ViewArea area = this.viewArea;
@@ -86,30 +85,7 @@ public abstract class LevelRendererMixin implements MeshKeeper {
 		ci.cancel();
 	}
 
-<<<<<<< mine
 	@Inject(method = "setLevel", at = @At("HEAD"))
-=======
-	@Override
-	public void rpo$keepMeshes() {
-		if (this.sectionRenderDispatcher == null || FabricLoader.getInstance().isModLoaded("sodium")) {
-			return;
-		}
-
-		Minecraft minecraft = Minecraft.getInstance();
-		this.sectionRenderDispatcher.setCompiler(
-			new SectionCompiler(
-				minecraft.options.ambientOcclusion().get(),
-				minecraft.options.cutoutLeaves().get(),
-				this.modelManager.getBlockStateModelSet(),
-				this.modelManager.getFluidStateModelSet(),
-				minecraft.getBlockColors()
-			)
-		);
-		this.cloudRenderer().markForRebuild();
-	}
-
-	@Inject(method = "resetLevelRenderData", at = @At("HEAD"))
->>>>>>> v1.5-26.2
 	private void rpo$abortHandoff(final CallbackInfo ci) {
 		TerrainHandoff.abort();
 	}

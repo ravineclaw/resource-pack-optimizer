@@ -4,22 +4,16 @@
 	"compatibilityLevel": "JAVA_21",
 	"plugin": "dev.ravineclaw.rpo.mixin.RpoMixinPlugin",
 	"client": [
+		"BlockAtlasMixin",
+		"BlockPositionsMixin",
 		"ColorMapListenerMixin",
 		"CompositePackResourcesAccessor",
-<<<<<<< mine
-=======
-		"CompiledSectionMeshMixin",
 		"DownloadedPackSourceMixin",
->>>>>>> v1.5-26.2
 		"FilePackResourcesMixin",
 		"FileResourcesSupplierAccessor",
 		"FontManagerMixin",
-<<<<<<< mine
-		"GameRendererReloadMixin",
-=======
 		"FontSetMixin",
-		"GuiMixin",
->>>>>>> v1.5-26.2
+		"GameRendererReloadMixin",
 		"HttpUtilMixin",
 		"I18nAccessor",
 		"LanguageManagerMixin",
@@ -33,6 +27,7 @@
 		"PackMixin",
 		"PathPackResourcesAccessor",
 		"PathResourcesSupplierAccessor",
+		"ReloadRequestMixin",
 		"ReloadableResourceManagerMixin",
 		"ReloadableTextureMixin",
 		"ResourceAccessor",
@@ -47,17 +42,10 @@
 		"StitchResultAccessor",
 		"TextureAtlasAccessor",
 		"TextureAtlasMixin",
-<<<<<<< mine
-		"TextureManagerMixin",
-		"VanillaPackResourcesMixin"
-=======
-		"TextureAtlasSpriteAccessor",
 		"TextureAtlasSpriteMixin",
 		"TextureManagerMixin",
 		"TextureSlotValueAccessor",
-		"VanillaPackResourcesMixin",
-		"ViewAreaMixin"
->>>>>>> v1.5-26.2
+		"VanillaPackResourcesMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

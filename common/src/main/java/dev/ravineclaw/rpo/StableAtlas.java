@@ -1,6 +1,5 @@
 package dev.ravineclaw.rpo;
 
-import dev.ravineclaw.rpo.mixin.TextureAtlasSpriteAccessor;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -77,7 +76,7 @@ public final class StableAtlas {
 		for (Map.Entry<Identifier, TextureAtlasSprite> entry : preparations.regions().entrySet()) {
 			TextureAtlasSprite sprite = entry.getValue();
 			SpriteContents contents = sprite.contents();
-			if (((TextureAtlasSpriteAccessor)sprite).rpo$getPadding() != padding) {
+			if (SpritePadding.of(sprite) != padding) {
 				return null;
 			}
 
