@@ -95,13 +95,13 @@ public final class SpriteDiskCache {
 
 	public static void prefetch() {
 		prefetchStarted = true;
-		Thread thread = new Thread(SpriteDiskCache::runPrefetch, "RPO sprite cache");
+		Thread thread = new Thread(SpriteDiskCache::prefetchNow, "RPO sprite cache");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.NORM_PRIORITY - 1);
 		thread.start();
 	}
 
-	private static void runPrefetch() {
+	static void prefetchNow() {
 		try {
 			Path file = file();
 			if (!Files.isRegularFile(file)) {

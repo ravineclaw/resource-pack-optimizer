@@ -2,9 +2,12 @@ package dev.ravineclaw.rpo.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
+import dev.ravineclaw.rpo.MeshKeeper;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -25,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin {
+public abstract class LevelRendererMixin implements MeshKeeper {
 	@Shadow
 	@Final
 	private ModelManager modelManager;
@@ -68,6 +71,25 @@ public abstract class LevelRendererMixin {
 		ci.cancel();
 	}
 
+	@Override
+	public void rpo$keepMeshes() {
+		if (this.sectionRenderDispatcher == null || FabricLoader.getInstance().isModLoaded("sodium")) {
+			return;
+		}
+
+		Minecraft minecraft = Minecraft.getInstance();
+		this.sectionRenderDispatcher.setCompiler(
+			new SectionCompiler(
+				minecraft.options.ambientOcclusion().get(),
+				minecraft.options.cutoutLeaves().get(),
+				this.modelManager.getBlockStateModelSet(),
+				this.modelManager.getFluidStateModelSet(),
+				minecraft.getBlockColors()
+			)
+		);
+		this.cloudRenderer().markForRebuild();
+	}
+
 	@Inject(method = "resetLevelRenderData", at = @At("HEAD"))
 	private void rpo$abortHandoff(final CallbackInfo ci) {
 		TerrainHandoff.abort();
@@ -79,7 +101,7 @@ public abstract class LevelRendererMixin {
 	}
 
 	@ModifyExpressionValue(
-		method = {"executeSolid", "executeOit", "prepareChunkRenders", "prepareChunkRendersIndirect"},
+		method = {"executeSolid", "executeClassicTransparency", "executeOit", "prepareChunkRenders", "prepareChunkRendersIndirect"},
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/AbstractTexture;getTextureView()Lcom/mojang/renderpearl/api/textures/GpuTextureView;")
 	)
 	private GpuTextureView rpo$terrainAtlas(final GpuTextureView atlas) {

@@ -17,7 +17,7 @@ public final class ListenerReuse {
 		final @Nullable InputRecording previous, final PreparableReloadListener.SharedState currentReload, final Executor executor
 	) {
 		if (previous == null) {
-			return CompletableFuture.completedFuture(Boolean.FALSE);
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
 		}
 
 		return CompletableFuture.supplyAsync(() -> previous.matches(currentReload.resourceManager()), executor).exceptionally(t -> Boolean.FALSE);
@@ -27,7 +27,7 @@ public final class ListenerReuse {
 		final @Nullable InputRecording previous, final PreparableReloadListener.SharedState currentReload, final Executor executor
 	) {
 		if (previous == null) {
-			return CompletableFuture.completedFuture(Boolean.FALSE);
+			return CompletableFuture.supplyAsync(() -> Boolean.FALSE, executor);
 		}
 
 		return CompletableFuture.supplyAsync(() -> previous.matches(currentReload.resourceManager()), executor).thenCompose(same -> {

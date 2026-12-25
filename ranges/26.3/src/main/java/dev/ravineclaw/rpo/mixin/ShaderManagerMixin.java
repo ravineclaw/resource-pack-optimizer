@@ -1,6 +1,7 @@
 package dev.ravineclaw.rpo.mixin;
 
 import dev.ravineclaw.rpo.PostChainReset;
+import dev.ravineclaw.rpo.ReloadOrigin;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.io.IOException;
@@ -58,7 +59,7 @@ public abstract class ShaderManagerMixin {
 		ResourceManager manager = currentReload.resourceManager();
 		cir.setReturnValue(CompletableFuture.supplyAsync(() -> rpo$fingerprint(manager), taskExecutor).thenCompose(fingerprint -> {
 			Map<Identifier, String> last = this.rpo$lastFingerprint;
-			if (fingerprint != null && fingerprint.equals(last)) {
+			if (fingerprint != null && !ReloadOrigin.everything() && fingerprint.equals(last)) {
 				return preparationBarrier.wait(Unit.INSTANCE).thenAcceptAsync(unused -> this.rpo$resetPostChains(), reloadExecutor);
 			}
 

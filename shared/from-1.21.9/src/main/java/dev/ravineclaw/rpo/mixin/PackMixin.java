@@ -1,5 +1,6 @@
 package dev.ravineclaw.rpo.mixin;
 
+import dev.ravineclaw.rpo.FileIdentity;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -45,7 +46,7 @@ public abstract class PackMixin {
 				return null;
 			}
 
-			return kind + '|' + fingerprinted.toAbsolutePath() + '|' + attributes.size() + '|' + attributes.lastModifiedTime().toMillis() + '|'
+			return kind + '|' + fingerprinted.toAbsolutePath() + '|' + attributes.size() + '|' + FileIdentity.of(fingerprinted, attributes) + '|'
 				+ type.name() + '|' + currentPackVersion;
 		} catch (IOException | RuntimeException e) {
 			return null;

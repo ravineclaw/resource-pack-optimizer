@@ -77,8 +77,22 @@ public final class ReloadTimeline {
 		done.whenComplete((result, error) -> times[1] = System.nanoTime() - start);
 	}
 
+	private static String name(final PreparableReloadListener listener) {
+		String type = listener.getClass().getName();
+		return type.startsWith("net.minecraft.") ? listener.getName() : listener.getName() + " " + type + "@" + Integer.toHexString(System.identityHashCode(listener));
+	}
+
 	private static long[] times(final PreparableReloadListener listener) {
-		return TIMES.computeIfAbsent(listener.getName(), name -> new long[] {-1L, -1L, 0L, 0L});
+		return TIMES.computeIfAbsent(name(listener), name -> new long[] {-1L, -1L, 0L, 0L});
+	}
+
+	public static String unfinished() {
+		return TIMES.entrySet()
+			.stream()
+			.filter(entry -> entry.getValue()[1] == -1L)
+			.map(entry -> entry.getKey() + (entry.getValue()[0] == -1L ? " (preparing)" : " (applying)"))
+			.sorted()
+			.toList() + " of " + TIMES.size();
 	}
 
 	public static void log(final String label) {

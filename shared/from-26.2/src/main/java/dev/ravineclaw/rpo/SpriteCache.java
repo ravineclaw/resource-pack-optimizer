@@ -46,7 +46,6 @@ public final class SpriteCache {
 	private static final int MAX_SOURCES = 1 << 17;
 	private static final Map<ZipFile, String> ZIP_IDS = new WeakHashMap<>();
 	private static final String NO_ZIP_ID = "";
-	private static final long RACY_MILLIS = 3000L;
 	private static final AtomicLong BYTES = new AtomicLong();
 	private static final AtomicInteger GENERATION = new AtomicInteger();
 	private static final AtomicInteger HITS = new AtomicInteger();
@@ -72,13 +71,16 @@ public final class SpriteCache {
 		private final Key key;
 		private final NativeImage original;
 		private final Map<MipKey, NativeImage[]> chains = new ConcurrentHashMap<>();
+		private final int idleSessions;
 		private volatile int lastUsed;
+		private volatile boolean used;
 		private boolean closed;
 
-		Entry(final Key key, final NativeImage original, final int generation) {
+		Entry(final Key key, final NativeImage original, final int generation, final int idleSessions) {
 			this.key = key;
 			this.original = original;
 			this.lastUsed = generation;
+			this.idleSessions = idleSessions;
 		}
 
 		public Key key() {
@@ -91,6 +93,15 @@ public final class SpriteCache {
 
 		public int lastUsed() {
 			return this.lastUsed;
+		}
+
+		public int idleSessions() {
+			return this.used ? 0 : this.idleSessions;
+		}
+
+		private void use() {
+			this.lastUsed = GENERATION.get();
+			this.used = true;
 		}
 
 		public synchronized long withImages(final ImageVisitor visitor) throws IOException {
@@ -108,10 +119,11 @@ public final class SpriteCache {
 
 			this.closed = true;
 			long freed = size(this.original);
-			this.original.close();
 			for (NativeImage[] chain : this.chains.values()) {
-				freed += closeChain(chain);
+				freed += closeChain(chain, this.original);
 			}
+
+			this.original.close();
 
 			this.chains.clear();
 			return freed;
@@ -329,9 +341,8 @@ public final class SpriteCache {
 		try {
 			Path path = Path.of(zipFile.getName());
 			BasicFileAttributes attributes = Files.readAttributes(path, BasicFileAttributes.class);
-			long modified = attributes.lastModifiedTime().toMillis();
-			id = System.currentTimeMillis() - modified > RACY_MILLIS
-				? "zip|" + path.toAbsolutePath().normalize() + "|" + attributes.size() + "|" + modified
+			id = FileIdentity.isSettled(path, attributes)
+				? "zip|" + path.toAbsolutePath().normalize() + "|" + attributes.size() + "|" + FileIdentity.of(path, attributes)
 				: NO_ZIP_ID;
 		} catch (IOException | RuntimeException e) {
 			id = NO_ZIP_ID;
@@ -360,7 +371,7 @@ public final class SpriteCache {
 				return null;
 			}
 
-			entry.lastUsed = GENERATION.get();
+			entry.use();
 			return copy(entry.original);
 		}
 	}
@@ -370,7 +381,7 @@ public final class SpriteCache {
 			return null;
 		}
 
-		Entry entry = new Entry(key, copy(image), GENERATION.get());
+		Entry entry = new Entry(key, copy(image), GENERATION.get(), 0);
 		Entry previous = ENTRIES.putIfAbsent(key, entry);
 		if (previous != null) {
 			BYTES.addAndGet(-entry.close());
@@ -381,17 +392,17 @@ public final class SpriteCache {
 		return entry;
 	}
 
-	public static boolean adopt(final Key key, final NativeImage original, final Map<MipKey, NativeImage[]> chains) {
+	public static boolean adopt(final Key key, final NativeImage original, final Map<MipKey, NativeImage[]> chains, final int idleSessions) {
 		long size = size(original);
 		for (NativeImage[] chain : chains.values()) {
-			size += chainSize(chain);
+			size += chainSize(chain, original);
 		}
 
 		if (ENTRIES.containsKey(key) || !reserve(size)) {
 			return false;
 		}
 
-		Entry entry = new Entry(key, original, GENERATION.get() - 1);
+		Entry entry = new Entry(key, original, GENERATION.get() - 1, idleSessions);
 		entry.chains.putAll(chains);
 		if (ENTRIES.putIfAbsent(key, entry) != null) {
 			BYTES.addAndGet(-size);
@@ -421,7 +432,7 @@ public final class SpriteCache {
 				result[level] = copy(chain[level]);
 			}
 
-			entry.lastUsed = GENERATION.get();
+			entry.use();
 			MIP_HITS.incrementAndGet();
 			return true;
 		}
@@ -442,13 +453,22 @@ public final class SpriteCache {
 			size += size(mip);
 		}
 
+		boolean sharesOriginal;
+		synchronized (entry) {
+			sharesOriginal = !entry.closed && samePixels(entry.original, mips[0]);
+		}
+
+		if (sharesOriginal) {
+			size -= size(mips[0]);
+		}
+
 		if (!reserve(size)) {
 			return;
 		}
 
 		NativeImage[] chain = new NativeImage[mips.length];
 		for (int level = 0; level < mips.length; level++) {
-			chain[level] = copy(mips[level]);
+			chain[level] = level == 0 && sharesOriginal ? entry.original : copy(mips[level]);
 		}
 
 		long release = size;
@@ -458,12 +478,12 @@ public final class SpriteCache {
 				entry.chains.put(mipKey, chain);
 				SpriteDiskCache.markDirty();
 				chain = current;
-				release = current == null ? 0L : chainSize(current);
+				release = current == null ? 0L : chainSize(current, entry.original);
 			}
 		}
 
 		if (chain != null) {
-			closeChain(chain);
+			closeChain(chain, entry.original);
 		}
 
 		BYTES.addAndGet(-release);
@@ -535,6 +555,15 @@ public final class SpriteCache {
 		return a.format() == b.format() && a.getWidth() == b.getWidth() && a.getHeight() == b.getHeight();
 	}
 
+	private static boolean samePixels(final NativeImage a, final NativeImage b) {
+		if (!sameShape(a, b)) {
+			return false;
+		}
+
+		int size = Math.toIntExact(size(a));
+		return MemoryUtil.memByteBuffer(a.getPointer(), size).equals(MemoryUtil.memByteBuffer(b.getPointer(), size));
+	}
+
 	public static long size(final NativeImage image) {
 		return (long)image.getWidth() * image.getHeight() * image.format().components();
 	}
@@ -545,20 +574,22 @@ public final class SpriteCache {
 		return copy;
 	}
 
-	private static long chainSize(final NativeImage[] chain) {
+	private static long chainSize(final NativeImage[] chain, final NativeImage original) {
 		long size = 0L;
 		for (NativeImage image : chain) {
-			size += size(image);
+			size += image == original ? 0L : size(image);
 		}
 
 		return size;
 	}
 
-	private static long closeChain(final NativeImage[] chain) {
+	private static long closeChain(final NativeImage[] chain, final NativeImage original) {
 		long size = 0L;
 		for (NativeImage image : chain) {
-			size += size(image);
-			image.close();
+			if (image != original) {
+				size += size(image);
+				image.close();
+			}
 		}
 
 		return size;

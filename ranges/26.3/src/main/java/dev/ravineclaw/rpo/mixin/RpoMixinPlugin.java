@@ -1,5 +1,6 @@
 package dev.ravineclaw.rpo.mixin;
 
+import dev.ravineclaw.rpo.MergedCalls;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.util.List;
 import java.util.Set;
@@ -39,5 +40,6 @@ public class RpoMixinPlugin implements IMixinConfigPlugin {
 
 	@Override
 	public void postApply(final String targetClassName, final ClassNode targetClass, final String mixinClassName, final IMixinInfo mixinInfo) {
+		MergedCalls.capture(targetClassName, targetClass);
 	}
 }

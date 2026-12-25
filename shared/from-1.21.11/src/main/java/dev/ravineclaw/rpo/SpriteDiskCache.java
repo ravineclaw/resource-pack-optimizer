@@ -40,7 +40,9 @@ import org.lwjgl.system.MemoryUtil;
 
 public final class SpriteDiskCache {
 	private static final long MAGIC = 0x5250_4F53_5052_5431L;
-	private static final int FORMAT = 2;
+	private static final int FORMAT = 3;
+	private static final int MAX_IDLE_SESSIONS = 5;
+	private static final int FOOTER = 24;
 	private static final long DISK_BUDGET = 256L << 20;
 	private static final long SAVE_DELAY_MILLIS = 2000L;
 	private static final int PREFETCH_THREADS = Math.clamp(Runtime.getRuntime().availableProcessors() / 4, 1, 4);
@@ -69,20 +71,22 @@ public final class SpriteDiskCache {
 	private record Chain(SpriteCache.MipKey key, Image[] levels) {
 	}
 
-	private record Written(SpriteCache.Key key, Image original, List<Chain> chains) {
+	private record Written(SpriteCache.Key key, Image original, List<Chain> chains, int idleSessions) {
 	}
 
 	private static final class Stored {
 		private final SpriteCache.Key key;
 		private final Image original;
 		private final Chain[] chains;
+		private final int idleSessions;
 		private final AtomicBoolean claimed = new AtomicBoolean();
 		private final CompletableFuture<Void> loaded = new CompletableFuture<>();
 
-		private Stored(final SpriteCache.Key key, final Image original, final Chain[] chains) {
+		private Stored(final SpriteCache.Key key, final Image original, final Chain[] chains, final int idleSessions) {
 			this.key = key;
 			this.original = original;
 			this.chains = chains;
+			this.idleSessions = idleSessions;
 		}
 	}
 
@@ -96,13 +100,13 @@ public final class SpriteDiskCache {
 
 	public static void prefetch() {
 		prefetchStarted = true;
-		Thread thread = new Thread(SpriteDiskCache::runPrefetch, "RPO sprite cache");
+		Thread thread = new Thread(SpriteDiskCache::prefetchNow, "RPO sprite cache");
 		thread.setDaemon(true);
 		thread.setPriority(Thread.NORM_PRIORITY - 1);
 		thread.start();
 	}
 
-	private static void runPrefetch() {
+	static void prefetchNow() {
 		try {
 			Path file = file();
 			if (!Files.isRegularFile(file)) {
@@ -177,16 +181,21 @@ public final class SpriteDiskCache {
 			return false;
 		}
 
-		ByteBuffer footer = ByteBuffer.allocate(16);
-		readFully(opened, footer, size - 16L);
+		ByteBuffer footer = ByteBuffer.allocate(FOOTER);
+		readFully(opened, footer, size - FOOTER);
 		footer.flip();
 		long indexOffset = footer.getLong();
-		if (footer.getLong() != MAGIC || indexOffset < 0L || indexOffset > size - 16L) {
+		long indexChecksum = footer.getLong();
+		if (footer.getLong() != MAGIC || indexOffset < 0L || indexOffset > size - FOOTER) {
 			return false;
 		}
 
-		ByteBuffer indexBytes = ByteBuffer.allocate(Math.toIntExact(size - 16L - indexOffset));
+		ByteBuffer indexBytes = ByteBuffer.allocate(Math.toIntExact(size - FOOTER - indexOffset));
 		readFully(opened, indexBytes, indexOffset);
+		if (hasher().hash(indexBytes.array(), 0, indexBytes.capacity(), 0L) != indexChecksum) {
+			return false;
+		}
+
 		try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(indexBytes.array()))) {
 			if (in.readLong() != MAGIC || !in.readUTF().equals(version())) {
 				return false;
@@ -195,6 +204,7 @@ public final class SpriteDiskCache {
 			int count = in.readInt();
 			for (int i = 0; i < count; i++) {
 				SpriteCache.Key key = new SpriteCache.Key(in.readLong(), in.readLong(), in.readInt());
+				int idleSessions = in.readUnsignedByte();
 				Image original = readImage(in);
 				Chain[] chains = new Chain[in.readUnsignedByte()];
 				for (int c = 0; c < chains.length; c++) {
@@ -209,7 +219,7 @@ public final class SpriteDiskCache {
 					chains[c] = new Chain(new SpriteCache.MipKey(item, strategy, bias), levels);
 				}
 
-				STORED.put(key, new Stored(key, original, chains));
+				STORED.put(key, new Stored(key, original, chains, idleSessions));
 			}
 
 			int sources = in.readInt();
@@ -277,13 +287,13 @@ public final class SpriteDiskCache {
 			for (Chain chain : stored.chains) {
 				NativeImage[] levels = new NativeImage[chain.levels().length];
 				for (int l = 0; l < levels.length; l++) {
-					levels[l] = readImage(opened, chain.levels()[l], made);
+					levels[l] = chain.levels()[l].equals(stored.original) ? original : readImage(opened, chain.levels()[l], made);
 				}
 
 				chains.put(chain.key(), levels);
 			}
 
-			if (SpriteCache.adopt(stored.key, original, chains)) {
+			if (SpriteCache.adopt(stored.key, original, chains, stored.idleSessions + 1)) {
 				made.clear();
 			}
 		} catch (Throwable t) {
@@ -376,7 +386,7 @@ public final class SpriteDiskCache {
 		}
 
 		Path file = file();
-		Path temp = file.resolveSibling("sprites.bin.tmp");
+		Path temp = file.resolveSibling("sprites." + ProcessHandle.current().pid() + ".tmp");
 		try {
 			Files.createDirectories(file.getParent());
 			List<SpriteCache.Entry> entries = SpriteCache.snapshot();
@@ -393,6 +403,10 @@ public final class SpriteDiskCache {
 						break;
 					}
 
+					if (entry.idleSessions() > MAX_IDLE_SESSIONS) {
+						continue;
+					}
+
 					List<Chain> chains = new ArrayList<>();
 					Image[] original = new Image[1];
 					long[] at = {position};
@@ -402,6 +416,11 @@ public final class SpriteDiskCache {
 						for (Map.Entry<SpriteCache.MipKey, NativeImage[]> chain : mips.entrySet()) {
 							Image[] levels = new Image[chain.getValue().length];
 							for (int l = 0; l < levels.length; l++) {
+								if (chain.getValue()[l] == image) {
+									levels[l] = original[0];
+									continue;
+								}
+
 								levels[l] = writeCompressed(out, chain.getValue()[l], at);
 								bytes += SpriteCache.size(chain.getValue()[l]);
 							}
@@ -414,7 +433,7 @@ public final class SpriteDiskCache {
 					position = at[0];
 					if (size >= 0L) {
 						total += size;
-						pending.add(new Written(entry.key(), original[0], chains));
+						pending.add(new Written(entry.key(), original[0], chains, entry.idleSessions()));
 					}
 				}
 
@@ -425,6 +444,7 @@ public final class SpriteDiskCache {
 					index.writeLong(record.key().first());
 					index.writeLong(record.key().second());
 					index.writeInt(record.key().length());
+					index.writeByte(record.idleSessions());
 					writeImage(index, record.original());
 					index.writeByte(record.chains().size());
 					for (Chain chain : record.chains()) {
@@ -465,9 +485,11 @@ public final class SpriteDiskCache {
 				}
 
 				index.flush();
-				writeFully(out, ByteBuffer.wrap(indexBytes.toByteArray()));
-				ByteBuffer footer = ByteBuffer.allocate(16);
+				byte[] finishedIndex = indexBytes.toByteArray();
+				writeFully(out, ByteBuffer.wrap(finishedIndex));
+				ByteBuffer footer = ByteBuffer.allocate(FOOTER);
 				footer.putLong(position);
+				footer.putLong(hasher().hash(finishedIndex, 0, finishedIndex.length, 0L));
 				footer.putLong(MAGIC);
 				footer.flip();
 				writeFully(out, footer);

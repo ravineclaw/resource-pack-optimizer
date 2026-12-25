@@ -6,11 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.attribute.FileTime;
+import java.time.Instant;
 import java.util.Collections;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -72,5 +76,74 @@ class ZipIndexTest {
 		}
 
 		return new ZipFile(path.toFile());
+	}
+
+	@Test
+	void sameContentHasTheSameHash(@TempDir final Path folder) throws IOException {
+		assertEquals(hash(zip(folder, "a.zip", "one", false), 60), hash(zip(folder, "b.zip", "one", false), 90));
+		assertNotEquals(hash(zip(folder, "a2.zip", "one", false), 60), hash(zip(folder, "c.zip", "two", false), 60));
+	}
+
+	@Test
+	void falseChecksumsFallBackToTheWholeFile(@TempDir final Path folder) throws IOException {
+		Path pack = zip(folder, "a.zip", "one", true);
+		long first = hash(pack, 60);
+		assertEquals(first, hash(pack, 60, false));
+		Files.move(zip(folder, "b.zip", "two", true), pack, StandardCopyOption.REPLACE_EXISTING);
+		assertNotEquals(first, hash(pack, 30));
+		assertEquals(PackFingerprints.UNKNOWN, hash(pack, 0));
+	}
+
+	@Test
+	void entriesReadFromANewlyOpenedFile(@TempDir final Path folder) throws IOException {
+		Path pack = zip(folder, "a.zip", "one", false);
+		Files.setLastModifiedTime(pack, FileTime.from(Instant.now().minusSeconds(60)));
+		ZipIndex index;
+		try (ZipFile zip = new ZipFile(pack.toFile())) {
+			index = ZipIndex.of(zip);
+			assertFalse(index.isMisleading());
+		}
+
+		try (ZipFile zip = new ZipFile(pack.toFile())) {
+			assertTrue(index == ZipIndex.of(zip));
+			ZipEntry entry = ZipIndex.of(zip).entry(zip, "assets/a.txt");
+			assertEquals("one", new String(zip.getInputStream(entry).readAllBytes(), StandardCharsets.UTF_8));
+		}
+	}
+
+	private static long hash(final Path pack, final long secondsAgo) throws IOException {
+		return hash(pack, secondsAgo, true);
+	}
+
+	private static long hash(final Path pack, final long secondsAgo, final boolean touch) throws IOException {
+		if (touch) {
+			Files.setLastModifiedTime(pack, FileTime.from(Instant.now().minusSeconds(secondsAgo)));
+		}
+
+		try (ZipFile zip = new ZipFile(pack.toFile())) {
+			return ZipIndex.of(zip).contentHash();
+		}
+	}
+
+	private static Path zip(final Path folder, final String name, final String content, final boolean falseChecksums) throws IOException {
+		Path file = folder.resolve(name);
+		try (ZipOutputStream out = new ZipOutputStream(Files.newOutputStream(file))) {
+			out.putNextEntry(new ZipEntry("assets/a.txt"));
+			out.write(content.getBytes(StandardCharsets.UTF_8));
+			out.closeEntry();
+		}
+
+		if (falseChecksums) {
+			byte[] bytes = Files.readAllBytes(file);
+			for (int i = 0; i < bytes.length - 20; i++) {
+				if (bytes[i] == 'P' && bytes[i + 1] == 'K' && bytes[i + 2] == 1 && bytes[i + 3] == 2) {
+					bytes[i + 16] = bytes[i + 17] = bytes[i + 18] = bytes[i + 19] = 0;
+				}
+			}
+
+			Files.write(file, bytes);
+		}
+
+		return file;
 	}
 }

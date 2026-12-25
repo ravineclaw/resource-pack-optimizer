@@ -48,6 +48,9 @@ public final class RpoSettings {
 			AtlasReuse.clear();
 			AtlasBuilder.clear();
 			AtlasStaging.discardAll();
+			StableAtlas.clear();
+			BlockTextures.clear();
+			MeshFootprint.clear();
 			SpriteCache.clear();
 			SpriteDiskCache.deleteLater();
 		}

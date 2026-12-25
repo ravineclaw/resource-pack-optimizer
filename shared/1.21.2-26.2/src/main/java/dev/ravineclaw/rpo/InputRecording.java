@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.resources.Identifier;
@@ -18,7 +19,11 @@ import org.jspecify.annotations.Nullable;
 
 public final class InputRecording {
 	private static final long PACK_END = -8L;
+	private static final long LOCAL_PACK_END = -9L;
 	private static final long FILTER_MARKER = -1_000_000L;
+	private static final AtomicInteger FAILURES = new AtomicInteger();
+	private static volatile boolean recovering;
+	private final int failures = FAILURES.get();
 	private final PackType type;
 	private final List<String> filters;
 	private final Map<Identifier, long[]> lookups = new ConcurrentHashMap<>();
@@ -33,6 +38,7 @@ public final class InputRecording {
 		this.filters = nonEmpty(stack.rpo$filters());
 		this.versions = versions(stack);
 		this.manager = new RecordingResourceManager(delegate, this);
+		this.untrackable = recovering;
 	}
 
 	private static long @Nullable [] versions(final PackStack stack) {
@@ -46,6 +52,10 @@ public final class InputRecording {
 					versions = PackStack.UNVERSIONED;
 					break;
 				}
+
+				if (isLocal(packs.get(i))) {
+					versions[i] = versions[i] * 0x9E3779B97F4A7C15L + 1L;
+				}
 			}
 
 			stack.rpo$setVersions(versions);
@@ -54,8 +64,25 @@ public final class InputRecording {
 		return versions == PackStack.UNVERSIONED ? null : versions;
 	}
 
+	public static void reloadFailed() {
+		recovering = true;
+		FAILURES.incrementAndGet();
+	}
+
+	public static void reloadSucceeded() {
+		recovering = false;
+	}
+
+	public static boolean isRecovering() {
+		return recovering;
+	}
+
 	public static boolean isTrackable(final ResourceManager manager) {
-		return manager instanceof PackStack stack && stack.rpo$type() != null && stack.rpo$filters() != null;
+		return manager instanceof PackStack stack && stack.rpo$type() != null && stack.rpo$filters() != null && !ModCompat.packFilesCanChange();
+	}
+
+	private static boolean isLocal(final PackResources pack) {
+		return pack.packId().startsWith("file/");
 	}
 
 	public static InputRecording start(final ResourceManager manager) {
@@ -72,7 +99,7 @@ public final class InputRecording {
 
 	public boolean matches(final ResourceManager other) {
 		try {
-			if (this.untrackable || !isTrackable(other)) {
+			if (this.untrackable || this.failures != FAILURES.get() || ReloadOrigin.everything() || !isTrackable(other)) {
 				return false;
 			}
 
@@ -199,7 +226,7 @@ public final class InputRecording {
 			}
 
 			if (present) {
-				out.add(PACK_END);
+				out.add(isLocal(stack.rpo$packs().get(i)) ? LOCAL_PACK_END : PACK_END);
 			} else {
 				out.size(mark);
 			}

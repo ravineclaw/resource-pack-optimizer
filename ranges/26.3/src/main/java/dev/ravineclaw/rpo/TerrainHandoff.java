@@ -78,7 +78,13 @@ public final class TerrainHandoff {
 	}
 
 	public static void request(final boolean reload) {
-		requested = reload && RpoSettings.active() && (offeredView != null || compiler != null);
+		requested = reload && RpoSettings.active() && (offeredView != null || compiler != null || sameAtlas());
+	}
+
+	private static boolean sameAtlas() {
+		return ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS)
+			&& Minecraft.getInstance().level != null
+			&& ReuseGuard.untouched("chunk meshes until rebuilt", CLASSES);
 	}
 
 	public static boolean start(final SectionCompiler next, final SectionRenderDispatcher sections, final ViewArea viewArea) {
@@ -108,7 +114,7 @@ public final class TerrainHandoff {
 			return true;
 		}
 
-		if (offeredView == null || offeredTexture == null) {
+		if ((offeredView == null || offeredTexture == null) && !ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS)) {
 			return false;
 		}
 
@@ -230,6 +236,14 @@ public final class TerrainHandoff {
 		finish();
 	}
 
+	public static void withdraw() {
+		closeOffer();
+	}
+
+	public static boolean requested() {
+		return requested;
+	}
+
 	public static boolean active() {
 		return compiler != null;
 	}
@@ -313,6 +327,7 @@ public final class TerrainHandoff {
 		dispatcher = null;
 		area = null;
 		FramePump.closeLater(old);
+		StableAtlas.meshesRebuilt();
 	}
 
 	private static void closeOffer() {

@@ -89,6 +89,7 @@ dependencies {
 	}
 	testImplementation "org.junit.jupiter:junit-jupiter:${junit_version}"
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+	testImplementation "net.fabricmc:fabric-loader-junit:${loader_version}"
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
@@ -98,7 +99,12 @@ tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 }
 
+def testFolder = layout.buildDirectory.dir('test-run').get().asFile
 test {
+	workingDir = testFolder
+	doFirst {
+		testFolder.mkdirs()
+	}
 	useJUnitPlatform()
 	failOnNoDiscoveredTests = false
 }

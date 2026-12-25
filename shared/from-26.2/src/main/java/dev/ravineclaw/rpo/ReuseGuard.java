@@ -18,14 +18,14 @@ import org.objectweb.asm.tree.MethodNode;
 import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
 
 public final class ReuseGuard {
-	private record Foreign(String mixin, @Nullable String method, boolean overwrite) {
+	private record Foreign(String mixin, @Nullable String method, boolean overwrite, @Nullable String merged) {
 	}
 
 	private static final String OWN_MIXINS = "dev.ravineclaw.rpo.mixin.";
 	private static final Pattern INJECTED_HANDLER = Pattern.compile("^[A-Za-z]+\\$[a-z]{3}[0-9a-f]{3}\\$");
 	private static final Set<String> REPORTED = ConcurrentHashMap.newKeySet();
 	private static final Map<String, List<Foreign>> FOREIGN = new ConcurrentHashMap<>();
-	private static final List<Foreign> UNKNOWN = List.of(new Foreign("an unknown mixin", null, false));
+	private static final List<Foreign> UNKNOWN = List.of(new Foreign("an unknown mixin", null, false, null));
 
 	public static final String[] ATLASES = {
 		"net.minecraft.client.renderer.texture.SpriteLoader",
@@ -38,6 +38,11 @@ public final class ReuseGuard {
 		"net.minecraft.client.renderer.texture.atlas.SpriteSourceList",
 		"net.minecraft.client.renderer.texture.atlas.SpriteSources",
 		"net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader"
+	};
+	public static final String[] LAYOUT = {
+		"net.minecraft.client.renderer.texture.SpriteLoader",
+		"net.minecraft.client.renderer.texture.Stitcher",
+		"net.minecraft.client.renderer.texture.TextureAtlasSprite"
 	};
 	public static final String[] MODELS = {
 		"net.minecraft.client.resources.model.ModelManager",
@@ -65,13 +70,34 @@ public final class ReuseGuard {
 		"net.minecraft.client.renderer.extract.LevelExtractor"
 	};
 
+	private static final Map<String, List<String>> SKIPPED_METHODS = Map.of(
+		"net.minecraft.client.renderer.extract.LevelExtractor",
+		List.of("allChanged"),
+		"net.minecraft.client.sounds.SoundManager",
+		List.of("<init>", "prepare", "apply"),
+		"net.minecraft.client.sounds.SoundEngine",
+		List.of("<init>", "reload", "loadLibrary", "destroy"),
+		"net.minecraft.client.renderer.texture.TextureManager",
+		List.of("<init>", "reload", "loadContents")
+	);
+
 	private ReuseGuard() {
+	}
+
+	public static boolean checksSingleMethods(final String className) {
+		return SKIPPED_METHODS.containsKey(className);
 	}
 
 	public static boolean untouched(final String what, final String... classNames) {
 		try {
 			for (String className : classNames) {
+				List<String> skipped = SKIPPED_METHODS.get(className);
+				Set<String> used = skipped != null ? MergedCalls.reachable(className, skipped) : null;
 				for (Foreign foreign : FOREIGN.computeIfAbsent(className, ReuseGuard::findForeignMixins)) {
+					if (used != null && foreign.merged() != null && !used.contains(foreign.merged())) {
+						continue;
+					}
+
 					if (foreign.method() != null && ModCompat.tolerates(foreign.mixin(), foreign.method(), foreign.overwrite())) {
 						continue;
 					}
@@ -113,7 +139,7 @@ public final class ReuseGuard {
 				}
 
 				if (INJECTED_HANDLER.matcher(method.getName()).find()) {
-					found.add(new Foreign(merged.mixin(), handlerName(method.getName()), false));
+					found.add(new Foreign(merged.mixin(), handlerName(method.getName()), false, method.getName()));
 					continue;
 				}
 
@@ -122,7 +148,7 @@ public final class ReuseGuard {
 				}
 
 				if (vanilla.contains(method.getName() + Type.getMethodDescriptor(method))) {
-					found.add(new Foreign(merged.mixin(), method.getName(), true));
+					found.add(new Foreign(merged.mixin(), method.getName(), true, method.getName()));
 				}
 			}
 

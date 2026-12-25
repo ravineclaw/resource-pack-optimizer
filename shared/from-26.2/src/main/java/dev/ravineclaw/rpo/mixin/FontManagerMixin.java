@@ -2,16 +2,23 @@ package dev.ravineclaw.rpo.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.mojang.blaze3d.font.GlyphProvider;
+import dev.ravineclaw.rpo.FontSelection;
 import dev.ravineclaw.rpo.GlyphCacheReset;
 import dev.ravineclaw.rpo.InputRecording;
 import dev.ravineclaw.rpo.ListenerReuse;
 import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Options;
 import net.minecraft.client.gui.font.AtlasGlyphProvider;
 import net.minecraft.client.gui.font.FontManager;
+import net.minecraft.client.gui.font.FontOption;
 import net.minecraft.client.resources.model.sprite.AtlasManager;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -36,6 +43,11 @@ public abstract class FontManagerMixin {
 	@Final
 	private AtlasManager atlasManager;
 
+	@Shadow
+	private static Set<FontOption> getFontOptions(final Options options) {
+		throw new AssertionError();
+	}
+
 	@Unique
 	private volatile @Nullable InputRecording rpo$applied;
 	@Unique
@@ -56,6 +68,7 @@ public abstract class FontManagerMixin {
 			return;
 		}
 
+		FontSelection.clear();
 		ResourceManager manager = currentReload.resourceManager();
 		if (!RpoSettings.active() || !InputRecording.isTrackable(manager) || !ReuseGuard.untouched("fonts", ReuseGuard.FONTS)) {
 			this.rpo$applied = null;
@@ -97,6 +110,11 @@ public abstract class FontManagerMixin {
 		return pending != null ? pending.manager() : manager;
 	}
 
+	@Inject(method = "finalizeProviderLoading", at = @At("RETURN"))
+	private void rpo$selectEarly(final List<GlyphProvider.Conditional> list, final GlyphProvider.Conditional fallback, final CallbackInfo ci) {
+		FontSelection.prepare(list, getFontOptions(Minecraft.getInstance().options));
+	}
+
 	@Inject(method = "apply", at = @At("HEAD"))
 	private void rpo$forgetApplied(final CallbackInfo ci) {
 		this.rpo$applied = null;
@@ -104,6 +122,7 @@ public abstract class FontManagerMixin {
 
 	@Inject(method = "apply", at = @At("RETURN"))
 	private void rpo$rememberApplied(final CallbackInfo ci) {
+		FontSelection.clear();
 		this.rpo$applied = this.rpo$pending;
 		this.rpo$pending = null;
 	}

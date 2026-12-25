@@ -1,8 +1,11 @@
 package dev.ravineclaw.rpo.mixin;
 
+import dev.ravineclaw.rpo.MeshKeeper;
 import dev.ravineclaw.rpo.TerrainHandoff;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -23,7 +26,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LevelRenderer.class)
-public abstract class LevelRendererMixin {
+public abstract class LevelRendererMixin implements MeshKeeper {
 	@Shadow
 	@Final
 	private ModelManager modelManager;
@@ -64,6 +67,25 @@ public abstract class LevelRendererMixin {
 		LeavesBlock.setCutoutLeaves(options.cutoutLeaves().get());
 		sections.clearCompileQueue();
 		ci.cancel();
+	}
+
+	@Override
+	public void rpo$keepMeshes() {
+		if (this.sectionRenderDispatcher == null || FabricLoader.getInstance().isModLoaded("sodium")) {
+			return;
+		}
+
+		Minecraft minecraft = Minecraft.getInstance();
+		this.sectionRenderDispatcher.setCompiler(
+			new SectionCompiler(
+				minecraft.options.ambientOcclusion().get(),
+				minecraft.options.cutoutLeaves().get(),
+				this.modelManager.getBlockStateModelSet(),
+				this.modelManager.getFluidStateModelSet(),
+				minecraft.getBlockColors()
+			)
+		);
+		this.cloudRenderer().markForRebuild();
 	}
 
 	@Inject(method = "resetLevelRenderData", at = @At("HEAD"))
