@@ -66,17 +66,22 @@ public final class ReuseGuard {
 		"net.minecraft.client.sounds.SoundEngine",
 		"net.minecraft.client.sounds.SoundBufferLibrary"
 	};
-	public static final String[] CHUNKS = {
-		"net.minecraft.client.renderer.extract.LevelExtractor"
-	};
 
 	private ReuseGuard() {
 	}
 
 	public static boolean untouched(final String what, final String... classNames) {
+		return untouched(what, true, classNames);
+	}
+
+	public static boolean wholeClassesUntouched(final String what, final String... classNames) {
+		return untouched(what, false, classNames);
+	}
+
+	private static boolean untouched(final String what, final boolean onlySkippedMethods, final String... classNames) {
 		try {
 			for (String className : classNames) {
-				List<String> skipped = SkippedMethods.of(className);
+				List<String> skipped = onlySkippedMethods ? SkippedMethods.of(className) : null;
 				Set<String> used = skipped != null ? MergedCalls.reachable(className, skipped) : null;
 				for (Foreign foreign : FOREIGN.computeIfAbsent(className, ReuseGuard::findForeignMixins)) {
 					if (used != null && foreign.merged() != null && !used.contains(foreign.merged())) {

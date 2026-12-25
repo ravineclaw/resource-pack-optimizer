@@ -15,16 +15,6 @@ import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
 import org.jspecify.annotations.Nullable;
 
 public final class TerrainHandoff {
-	public static final String[] CLASSES = {
-		"net.minecraft.client.renderer.LevelRenderer",
-		"net.minecraft.client.renderer.ViewArea",
-		"net.minecraft.client.renderer.chunk.SectionRenderDispatcher",
-		"net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection",
-		"net.minecraft.client.renderer.chunk.SectionRenderDispatcher$RenderSection$CompileTask",
-		"net.minecraft.client.renderer.chunk.CompiledSectionMesh",
-		"net.minecraft.client.renderer.chunk.ChunkSectionsToRender",
-		"net.minecraft.client.renderer.extract.LevelExtractor"
-	};
 	private static final long TIMEOUT_NANOS = 3_000_000_000L;
 	private static final long OFFER_NANOS = 10_000_000_000L;
 	private static final Object LOCK = new Object();
@@ -66,7 +56,7 @@ public final class TerrainHandoff {
 	}
 
 	public static boolean offer(final GpuTexture oldTexture, final GpuTextureView oldView) {
-		if (!RpoSettings.active() || compiler != null || Minecraft.getInstance().level == null || !ReuseGuard.untouched("chunk meshes until rebuilt", CLASSES)) {
+		if (!RpoSettings.active() || compiler != null || Minecraft.getInstance().level == null || !ChunkGuard.canHandOff()) {
 			return false;
 		}
 
@@ -84,7 +74,7 @@ public final class TerrainHandoff {
 	private static boolean sameAtlas() {
 		return ReloadChanges.isUnchanged(ReloadChanges.BLOCK_ATLAS)
 			&& Minecraft.getInstance().level != null
-			&& ReuseGuard.untouched("chunk meshes until rebuilt", CLASSES);
+			&& ChunkGuard.canHandOff();
 	}
 
 	public static boolean start(final SectionCompiler next, final SectionRenderDispatcher sections, final ViewArea viewArea) {

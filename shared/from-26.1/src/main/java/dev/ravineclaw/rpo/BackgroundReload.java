@@ -51,6 +51,6 @@ public final class BackgroundReload {
 	}
 
 	public static boolean isReloading() {
-		return current() != null || Minecraft.getInstance().gui.overlay() != null;
+		return current() != null || GameAccess.overlay(Minecraft.getInstance()) != null;
 	}
 }

@@ -69,7 +69,7 @@ public final class SelfTest {
 		try {
 			long start = System.nanoTime();
 			Minecraft minecraft = waitFor(Minecraft::getInstance);
-			waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null && minecraft.gui.screen() != null);
+			waitUntil(minecraft, () -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null && GameAccess.screen(minecraft) != null);
 			log("startup until first screen: {} ms", (System.nanoTime() - start) / 1_000_000L);
 			ReloadTimeline.log("startup reload");
 			reachTitleScreen(minecraft);
@@ -124,12 +124,12 @@ public final class SelfTest {
 	private static void reachTitleScreen(final Minecraft minecraft) throws InterruptedException {
 		for (int i = 0; i < 20; i++) {
 			String shown = CompletableFuture.supplyAsync(() -> {
-				if (minecraft.gui.screen() instanceof TitleScreen) {
+				if (GameAccess.screen(minecraft) instanceof TitleScreen) {
 					return null;
 				}
 
-				String name = minecraft.gui.screen() == null ? "no screen" : minecraft.gui.screen().getClass().getName();
-				minecraft.gui.setScreen(new TitleScreen());
+				String name = GameAccess.screen(minecraft) == null ? "no screen" : GameAccess.screen(minecraft).getClass().getName();
+				GameAccess.setScreen(minecraft, new TitleScreen());
 				return name;
 			}, minecraft).join();
 			if (shown == null) {
@@ -147,14 +147,14 @@ public final class SelfTest {
 		long start = System.nanoTime();
 		CompletableFuture.runAsync(() -> {
 			if (minecraft.getLevelSource().levelExists(WORLD)) {
-				minecraft.createWorldOpenFlows().openWorld(WORLD, () -> minecraft.gui.setScreen(new TitleScreen()));
+				minecraft.createWorldOpenFlows().openWorld(WORLD, () -> GameAccess.setScreen(minecraft, new TitleScreen()));
 			} else {
 				LevelSettings settings = new LevelSettings(WORLD, GameType.SPECTATOR, LevelSettings.DifficultySettings.DEFAULT, true, WorldDataConfiguration.DEFAULT);
 				minecraft.createWorldOpenFlows()
 					.createFreshLevel(WORLD, settings, SelectWorldScreen.TEST_OPTIONS, WorldPresets::createNormalWorldDimensions, new TitleScreen());
 			}
 		}, minecraft).join();
-		waitUntil(minecraft, () -> minecraft.level != null && minecraft.player != null && minecraft.gui.screen() == null && minecraft.gui.overlay() == null && BackgroundReload.current() == null);
+		waitUntil(minecraft, () -> minecraft.level != null && minecraft.player != null && GameAccess.screen(minecraft) == null && GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
 		waitForChunks(minecraft, 180_000L);
 		log("world open with all chunks built: {} ms ({} sections)", (System.nanoTime() - start) / 1_000_000L, sections(minecraft));
 
@@ -355,7 +355,7 @@ public final class SelfTest {
 		boolean kept = ReloadChanges.wereChunksKept();
 		String shot = System.getProperty("rpo.selftest.tag", "run") + "-probe-" + label.replace(' ', '-');
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot), minecraft).join().join();
-		CompletableFuture.runAsync(minecraft.levelExtractor::allChanged, minecraft).join();
+		CompletableFuture.runAsync(() -> GameAccess.rebuildChunks(minecraft), minecraft).join();
 		waitForChunks(minecraft, 60_000L);
 		Thread.sleep(2_500L);
 		CompletableFuture.supplyAsync(() -> screenshotNow(minecraft, shot + "-rebuilt"), minecraft).join().join();
@@ -406,7 +406,7 @@ public final class SelfTest {
 		long start = System.nanoTime();
 		boolean done = false;
 		while (!done && System.nanoTime() - start < 30_000_000_000L) {
-			done = CompletableFuture.supplyAsync(() -> minecraft.gui.overlay() == null && BackgroundReload.current() == null, minecraft).join();
+			done = CompletableFuture.supplyAsync(() -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null, minecraft).join();
 			Thread.sleep(20L);
 		}
 
@@ -441,7 +441,7 @@ public final class SelfTest {
 			}
 		}
 
-		waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null);
+		waitUntil(minecraft, () -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
 		waitForChunks(minecraft, 60_000L);
 		long deadline = System.currentTimeMillis() + 10_000L;
 		while (TerrainHandoff.active() && System.currentTimeMillis() < deadline) {
@@ -478,7 +478,7 @@ public final class SelfTest {
 	private static CompletableFuture<Void> screenshotNow(final Minecraft minecraft, final String name) {
 		Path file = minecraft.gameDirectory.toPath().resolve("rpo-dump").resolve(name + ".png");
 		CompletableFuture<Void> written = new CompletableFuture<>();
-		Screenshot.takeScreenshot(minecraft.gameRenderer.mainRenderTarget(), image -> {
+		Screenshot.takeScreenshot(GameAccess.mainRenderTarget(minecraft), image -> {
 			try (image) {
 				Files.createDirectories(file.getParent());
 				image.writeToFile(file);
@@ -513,7 +513,7 @@ public final class SelfTest {
 		long start = System.nanoTime();
 		boolean blocking = CompletableFuture.supplyAsync(() -> {
 			minecraft.reloadResourcePacks();
-			return minecraft.gui.overlay() != null;
+			return GameAccess.overlay(minecraft) != null;
 		}, minecraft).join();
 		if (blocking) {
 			log("{}: reload shows a blocking overlay", label);
@@ -523,7 +523,7 @@ public final class SelfTest {
 		while (shot != null) {
 			shotWritten = CompletableFuture.supplyAsync(() -> state.getAsBoolean() ? screenshotNow(minecraft, shot) : null, minecraft).join();
 			boolean finished = CompletableFuture.supplyAsync(
-				() -> minecraft.gui.overlay() == null && BackgroundReload.current() == null && !TerrainHandoff.offered() && !TerrainHandoff.active(), minecraft
+				() -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null && !TerrainHandoff.offered() && !TerrainHandoff.active(), minecraft
 			).join();
 			if (shotWritten != null || finished || System.nanoTime() - start > 10_000_000_000L) {
 				break;
@@ -536,7 +536,7 @@ public final class SelfTest {
 			log("{}: screenshot {} taken: {}", label, shot, shotWritten != null);
 		}
 
-		waitUntil(minecraft, () -> minecraft.gui.overlay() == null && BackgroundReload.current() == null);
+		waitUntil(minecraft, () -> GameAccess.overlay(minecraft) == null && BackgroundReload.current() == null);
 		long overlay = (System.nanoTime() - start) / 1_000_000L;
 		if (shotWritten != null) {
 			shotWritten.join();
@@ -600,7 +600,7 @@ public final class SelfTest {
 		int quietChecks = 0;
 		while (quietChecks < 5 && System.currentTimeMillis() < deadline) {
 			boolean done = CompletableFuture.supplyAsync(
-				() -> minecraft.levelExtractor.countRenderedSections() > 0 && minecraft.levelRenderer.hasRenderedAllSections(), minecraft
+				() -> GameAccess.renderedSections(minecraft) > 0 && minecraft.levelRenderer.hasRenderedAllSections(), minecraft
 			).join();
 			quietChecks = done ? quietChecks + 1 : 0;
 			Thread.sleep(done ? 2L : 5L);
@@ -608,7 +608,7 @@ public final class SelfTest {
 	}
 
 	private static int sections(final Minecraft minecraft) {
-		return CompletableFuture.supplyAsync(minecraft.levelExtractor::countRenderedSections, minecraft).join();
+		return CompletableFuture.supplyAsync(() -> GameAccess.renderedSections(minecraft), minecraft).join();
 	}
 
 	private static void log(final String message, final Object... args) {
@@ -667,13 +667,13 @@ public final class SelfTest {
 				log(
 					"still waiting after {} s: overlay {}, background reload {}, screen {}, {} tasks waiting, unfinished: {}",
 					(System.nanoTime() - start) / 1_000_000_000L,
-					minecraft.gui.overlay(),
+					GameAccess.overlay(minecraft),
 					background,
-					minecraft.gui.screen(),
+					GameAccess.screen(minecraft),
 					minecraft.getPendingTasksCount(),
 					ReloadTimeline.unfinished()
 				);
-				log("reload state: {}", reloadState(background != null ? background : minecraft.gui.overlay()));
+				log("reload state: {}", reloadState(background != null ? background : GameAccess.overlay(minecraft)));
 				if (System.nanoTime() - start > 90_000_000_000L) {
 					throw new IllegalStateException("Gave up waiting");
 				}

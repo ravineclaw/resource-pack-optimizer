@@ -13,7 +13,7 @@ public final class ToggleScreen {
 		Component title = Component.literal("Resource Pack Optimizer");
 		if (RpoSettings.mixinsDisabled()) {
 			return new ConfirmScreen(
-				change -> Minecraft.getInstance().gui.setScreen(parent),
+				change -> GameAccess.setScreen(Minecraft.getInstance(), parent),
 				title,
 				Component.literal("It is turned off for this session by -Drpo.disable=true."),
 				Component.literal("Done"),
@@ -28,10 +28,10 @@ public final class ToggleScreen {
 				if (change) {
 					RpoSettings.setEnabled(!on);
 					RpoSettings.request(!on);
-					minecraft.gui.setScreen(create(parent));
+					GameAccess.setScreen(minecraft, create(parent));
 					minecraft.reloadResourcePacks();
 				} else {
-					minecraft.gui.setScreen(parent);
+					GameAccess.setScreen(minecraft, parent);
 				}
 			},
 			title,

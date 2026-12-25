@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.ravineclaw.rpo.BackgroundReload;
+import dev.ravineclaw.rpo.GameAccess;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.RpoSettings;
 import java.util.Optional;
@@ -95,22 +96,22 @@ public abstract class LoadingOverlayMixin {
 				return;
 			}
 
-			if (this.minecraft.gui.overlay() == (Object)this) {
-				this.minecraft.gui.setOverlay(null);
+			if (GameAccess.overlay(this.minecraft) == (Object)this) {
+				GameAccess.setOverlay(this.minecraft, null);
 			}
 
-			if (this.minecraft.gui.screen() != null) {
-				this.minecraft.gui.screen().extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, a);
+			if (GameAccess.screen(this.minecraft) != null) {
+				GameAccess.screen(this.minecraft).extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, a);
 			}
 
 			return;
 		}
 
 		if (!BackgroundReload.isCurrent(this)) {
-			if (this.minecraft.gui.screen() != null) {
-				this.minecraft.gui.screen().extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, a);
+			if (GameAccess.screen(this.minecraft) != null) {
+				GameAccess.screen(this.minecraft).extractRenderStateWithTooltipAndSubtitles(graphics, mouseX, mouseY, a);
 			} else {
-				this.minecraft.gui.hud.extractDeferredSubtitles();
+				GameAccess.extractSubtitles(this.minecraft);
 			}
 		}
 

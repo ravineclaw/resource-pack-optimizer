@@ -1,9 +1,9 @@
 package dev.ravineclaw.rpo.mixin;
 
+import dev.ravineclaw.rpo.ChunkGuard;
 import dev.ravineclaw.rpo.MeshKeeper;
 import dev.ravineclaw.rpo.ReloadChanges;
 import dev.ravineclaw.rpo.ResourcePackOptimizer;
-import dev.ravineclaw.rpo.ReuseGuard;
 import dev.ravineclaw.rpo.RpoSettings;
 import dev.ravineclaw.rpo.StableAtlas;
 import dev.ravineclaw.rpo.TerrainHandoff;
@@ -29,7 +29,7 @@ public abstract class LevelExtractorMixin {
 			&& ReloadChanges.isFinishingReload()
 			&& !TerrainHandoff.active()
 			&& ReloadChanges.meshInputsUnchanged()
-			&& ReuseGuard.untouched("chunk meshes", ReuseGuard.CHUNKS)) {
+			&& ChunkGuard.canKeepChunks()) {
 			ResourcePackOptimizer.LOGGER.debug("Nothing chunk meshes depend on changed; keeping the built chunks");
 			TerrainHandoff.withdraw();
 			((MeshKeeper)this.levelRenderer).rpo$keepMeshes();

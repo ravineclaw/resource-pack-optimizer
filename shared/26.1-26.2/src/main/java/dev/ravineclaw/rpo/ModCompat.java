@@ -15,12 +15,12 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.jspecify.annotations.Nullable;
 
 public final class ModCompat {
-	private interface Check {
+	interface Check {
 		boolean allowed() throws ReflectiveOperationException;
 	}
 
-	private record Rule(Set<String> handlers, Set<String> overwrites, Check check) {
-		private Rule(final Set<String> handlers, final Check check) {
+	record Rule(Set<String> handlers, Set<String> overwrites, Check check) {
+		Rule(final Set<String> handlers, final Check check) {
 			this(handlers, Set.of(), check);
 		}
 	}
@@ -54,40 +54,6 @@ public final class ModCompat {
 			"net.fabricmc.fabric.mixin.client.model.loading.ModelBakeryMixin",
 			new Rule(Set.of("onReturnInit", "hookBlockModelBake", "withExtraModels", "wrapBlockModelBake", "wrapItemModelBake"), ModCompat::noModelPlugins)
 		),
-		Map.entry(
-			"net.fabricmc.fabric.mixin.client.renderer.block.particle.LevelExtractorMixin",
-			new Rule(Set.of("getParticleMaterialProxy", "captureViewBlockingPosition"), () -> true)
-		),
-		Map.entry("net.fabricmc.fabric.mixin.client.renderer.block.render.LevelExtractorMixin", new Rule(Set.of("hasMaterialFlagProxy"), () -> true)),
-		Map.entry(
-			"net.fabricmc.fabric.mixin.client.rendering.LevelExtractorMixin",
-			new Rule(Set.of("afterBlockOutlineExtraction", "afterExtractLevel", "onReload"), ModCompat::noInvalidateListeners)
-		),
-		Map.entry(
-			"net.fabricmc.fabric.mixin.client.renderer.block.render.LevelRendererMixin",
-			new Rule(Set.of("beforeCreateRandom", "cancelCollectParts", "submitBreakingBlockModelProxy"), () -> true)
-		),
-		Map.entry(
-			"net.fabricmc.fabric.mixin.client.rendering.LevelRendererMixin",
-			new Rule(
-				Set.of(
-					"beforeRender",
-					"prepareChunkRenders",
-					"wrapRenderOpaqueTerrain",
-					"onCreatePoseStack",
-					"afterCollectSubmits",
-					"afterRenderSolidFeatures",
-					"afterRenderTranslucentFeatures",
-					"afterRenderClassicTranslucentFeatures",
-					"afterRenderOitTranslucentFeatures",
-					"beforeRenderBlockOutline",
-					"beforeCollectGizmos",
-					"wrapRenderTranslucentTerrain",
-					"endMainRender"
-				),
-				() -> true
-			)
-		),
 		Map.entry("net.fabricmc.fabric.mixin.client.sound.SoundEngineMixin", new Rule(Set.of("getStream"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.core.render.TextureAtlasMixin", new Rule(Set.of("deleteSpriteFinder"), () -> sodiumSpriteFinder() != null)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.animations.tracking.TextureAtlasMixin", new Rule(Set.of("preReturnSprite"), () -> true)),
@@ -98,14 +64,6 @@ public final class ModCompat {
 		),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.animations.tracking.TextureAtlasSpriteMixin", new Rule(Set.of("markSpriteAsActive"), () -> true)),
 		Map.entry("net.caffeinemc.mods.sodium.mixin.features.textures.scan.TextureAtlasSpriteMixin", new Rule(Set.of("hookTickerInstantiation"), () -> true)),
-		Map.entry(
-			"net.caffeinemc.mods.sodium.mixin.core.render.world.LevelExtractorMixin",
-			new Rule(
-				Set.of("setRenderer", "extractVisibleBlockEntities", "replaceBlockEntityIteration", "cullTerrain", "cancel"),
-				Set.of("sectionStatistics", "setBlocksDirty", "setSectionDirtyWithNeighbors", "setBlockDirty", "setSectionDirty", "countRenderedSections"),
-				() -> true
-			)
-		),
 		Map.entry("net.irisshaders.iris.mixin.texture.MixinSpriteContents", new Rule(Set.of("redirectMipmapGeneration"), () -> true)),
 		Map.entry("net.irisshaders.iris.mixin.texture.pbr.MixinSpriteContents", new Rule(Set.of("onTailClose", "onTailMarkActive"), () -> true)),
 		Map.entry("net.irisshaders.iris.mixin.texture.MixinTextureManager", new Rule(Set.of("onTailReloadLambda", "onInnerDumpTextures", "onTailClose"), () -> true)),
@@ -123,8 +81,7 @@ public final class ModCompat {
 			"org.embeddedt.modernfix.common.mixin.perf.faster_texture_stitching.StitcherMixin",
 			new Rule(Set.of("stitchFast", "gatherSpritesFast"), () -> true)
 		),
-		Map.entry("ca.fxco.moreculling.mixin.models.cullshape.ModelManager_cullShapeMixin", new Rule(Set.of("enableModelShape"), () -> true)),
-		Map.entry("net.irisshaders.iris.mixin.MixinLevelRenderer_SkipRendering", new Rule(Set.of("skipRenderEntities"), () -> true))
+		Map.entry("ca.fxco.moreculling.mixin.models.cullshape.ModelManager_cullShapeMixin", new Rule(Set.of("enableModelShape"), () -> true))
 	);
 
 	private static volatile @Nullable Field fabricSpriteFinder;
@@ -147,7 +104,7 @@ public final class ModCompat {
 	}
 
 	public static boolean tolerates(final String mixin, final String method, final boolean overwrite) {
-		Rule rule = RULES.get(mixin);
+		Rule rule = RULES.getOrDefault(mixin, ChunkRules.RULES.get(mixin));
 		if (rule == null || !(overwrite ? rule.overwrites() : rule.handlers()).contains(method)) {
 			return false;
 		}
@@ -328,7 +285,7 @@ public final class ModCompat {
 		return isEmpty(staticField(plugins, "PLUGINS")) && isEmpty(staticField(plugins, "PREPARABLE_PLUGINS")) && isEmpty(staticField(deserializers, "DESERIALIZERS"));
 	}
 
-	private static boolean noInvalidateListeners() throws ReflectiveOperationException {
+	static boolean noInvalidateListeners() throws ReflectiveOperationException {
 		Class<?> callback = Class.forName("net.fabricmc.fabric.api.client.rendering.v1.InvalidateRenderStateCallback", false, ModCompat.class.getClassLoader());
 		Object event = staticField(callback, "EVENT");
 		Field handlers = event.getClass().getDeclaredField("handlers");
